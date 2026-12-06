@@ -25,3 +25,33 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 06.12.2026 14:52:00  [sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
 06.12.2026 14:52:06  Yeni adres: wss://aruba-searched-educational-quizzes.trycloudflare.com
 06.12.2026 14:52:09  GitHub gÃ¼ncellendi.
+06.12.2026 14:53:33  === robloxgo yayÄ±n programÄ± baÅŸlÄ±yor ===
+06.12.2026 14:53:34  [sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 14:53:34  [sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+06.12.2026 14:53:34  [sunucu hata] Node.js v26.13.0
+06.12.2026 14:53:34  Sunucu kapandÄ± (kod 1), 5 sn sonra yeniden aÃ§Ä±lÄ±yor.
+06.12.2026 14:53:36  TÃ¼nel kapandÄ± (kod 4294967295), 5 sn sonra yeniden aÃ§Ä±lÄ±yor.
