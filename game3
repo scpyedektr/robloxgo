@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>robloxgo - PvP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#111;color:#fff;font-family:system-ui,Arial,sans-serif;user-select:none}
+.ekran{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:#15181f}
+.ekran.aktif{display:flex}
+h1{font-size:32px;font-weight:800;margin-bottom:22px;text-align:center}
+h1 span{color:#e53935}
+.kart{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #333;background:#22262f;color:#fff;font-size:15px;outline:none}
+input:focus{border-color:#e53935}
+button{width:100%;padding:12px;border:none;border-radius:10px;background:#e53935;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+button.ikincil{background:#2d3340}
+.hata{color:#ff8a80;font-size:14px;min-height:18px;text-align:center}
+.ayrac{text-align:center;color:#777;font-size:13px}
+
+#tuval{position:fixed;inset:0;width:100%;height:100%;display:block;background:#2b2f38}
+.hud{position:fixed;z-index:5;pointer-events:none}
+.hud>*{pointer-events:auto}
+.etiket{background:rgba(0,0,0,.6);padding:6px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
+#sol{top:58px;left:8px;display:flex;flex-direction:column;gap:6px}
+#orta{top:58px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.6);padding:8px 16px;border-radius:10px;font-size:18px;font-weight:800;white-space:nowrap}
+#orta .k{color:#ff5252}
+#orta .m{color:#64b5f6}
+#sag{top:58px;right:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.kucuk{width:auto;padding:8px 12px;font-size:13px;background:rgba(0,0,0,.6)}
+#liste{background:rgba(0,0,0,.5);border-radius:8px;padding:8px 10px;font-size:13px;min-width:190px}
+#liste div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+#sohbet-alani{left:8px;bottom:8px;width:min(300px,55vw)}
+#sohbet{display:flex;flex-direction:column;gap:3px;margin-bottom:6px;pointer-events:none}
+#sohbet div{background:rgba(0,0,0,.5);padding:3px 8px;border-radius:6px;font-size:13px;width:fit-content;max-width:100%;word-break:break-word}
+#mesaj{padding:8px 10px;font-size:14px;background:rgba(0,0,0,.65);border:1px solid #444;border-radius:8px}
+#bildirim{top:24%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);padding:8px 16px;border-radius:10px;font-size:16px;font-weight:700;display:none;white-space:nowrap}
+#olu{inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;z-index:6}
+#bitis{inset:0;background:rgba(0,0,0,.7);display:none;flex-direction:column;align-items:center;justify-content:center;font-size:28px;font-weight:800;z-index:7;text-align:center;gap:10px}
+#alt-sag{right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#ates-btn{width:86px;height:86px;border-radius:50%;background:rgba(229,57,53,.85);font-size:15px;touch-action:none;display:none}
+#mermi{background:rgba(0,0,0,.6);padding:6px 10px;border-radius:8px;font-size:14px;font-weight:700}
+#joystick{left:20px;bottom:20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);touch-action:none;display:none}
+#knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(255,255,255,.4)}
+@media (pointer:coarse){#ates-btn{display:block}#joystick{display:block}}
+</style>
+</head>
+<body>
+
+<!-- Giriş -->
+<div id="menu" class="ekran aktif">
+  <h1>robloxgo <span>PvP</span></h1>
+  <div class="kart">
+    <input id="isim" maxlength="14" placeholder="Adın">
+    <button id="olustur-btn">Oda Oluştur</button>
+    <div class="ayrac">veya</div>
+    <input id="kod" maxlength="5" placeholder="Oda kodu (5 karakter)" style="text-transform:uppercase">
+    <button id="katil-btn" class="ikincil">Odaya Katıl</button>
+    <div id="menu-hata" class="hata"></div>
+  </div>
+</div>
+
+<!-- Oyun -->
+<div id="oyun" class="ekran">
+  <canvas id="tuval"></canvas>
+
+  <div id="sol" class="hud">
+    <div class="etiket">Oda: <b id="h-oda"></b></div>
+    <div class="etiket">Takım: <b id="h-takim"></b></div>
+    <div class="etiket">Can: <b id="h-can">100</b></div>
+    <div class="etiket" id="mermi">Mermi: 20/20</div>
+  </div>
+
+  <div id="orta" class="hud">
+    <span class="k">Kırmızı <b id="s-k">0</b></span>
+    <span>-</span>
+    <span class="m"><b id="s-m">0</b> Mavi</span>
+  </div>
+
+  <div id="sag" class="hud">
+    <button class="kucuk" id="cik-btn">Çık</button>
+    <div id="liste"></div>
+  </div>
+
+  <div id="sohbet-alani" class="hud">
+    <div id="sohbet"></div>
+    <input id="mesaj" maxlength="200" placeholder="Mesaj (Enter)">
+  </div>
+
+  <div id="alt-sag" class="hud">
+    <button id="ates-btn">ATEŞ</button>
+  </div>
+  <div id="joystick" class="hud"><div id="knob"></div></div>
+
+  <div id="bildirim" class="hud"></div>
+  <div id="olu" class="hud"><div id="olu-yazi">Öldün</div></div>
+  <div id="bitis" class="hud"><div id="bitis-yazi"></div></div>
+</div>
+
+<script>
+// Erişim kontrolü: oyun sadece robloxgo ekranının içinden açılabilir
+if (window.top === window.self) {
+  document.body.innerHTML =
+    '<div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#15181f;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:24px">' +
+    '<div style="font-size:26px;font-weight:800;margin-bottom:14px">Bu oyun doğrudan açılamaz</div>' +
+    '<div style="color:#bbb;font-size:16px">Lütfen robloxgo ekranından oyuna gir.</div></div>';
+  throw new Error("Doğrudan açılış engellendi.");
+}
+
+const ADRES_URL = "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/adres-pvp.txt";
+const R = 14, HIZ = 220, ATES_MS = 150, MENZIL = 750;
+const RENK = { kirmizi: "#e53935", mavi: "#1e88e5" };
+const dokunma = window.matchMedia("(pointer:coarse)").matches;
+
+const $ = id => document.getElementById(id);
+const screens = { menu: $("menu"), oyun: $("oyun") };
+const tuval = $("tuval");
+const ctx = tuval.getContext("2d");
+const mesajKutusu = $("mesaj");
+const sohbetEl = $("sohbet");
+const joyEl = $("joystick");
+const knob = $("knob");
+
+let ws = null, token = null, roomCode = "", myId = null, myName = "", takim = "", sonMesaj = 0;
+let running = false, lastT = 0, lastSend = 0, lastAtes = 0, yenidenCalisiyor = false, bildirimZaman = null;
+let dunya = 1600, engeller = [], skor = { kirmizi: 0, mavi: 0 }, durum = "oyun", kazanan = null, bitisKalan = 0;
+let lastAim = 0, touchFire = false;
+const me = { x: 0, y: 0, aci: 0, hp: 100, olu: false, doguma: 0, kill: 0, olum: 0, mermi: 20 };
+const players = new Map();
+const keys = {};
+const mouse = { x: 0, y: 0, basili: false };
+const joy = { on: false, dx: 0, dy: 0 };
+
+$("kod").addEventListener("input", () => { $("kod").value = $("kod").value.toUpperCase(); });
+
+// ---------- Yardımcılar ----------
+function ekran(ad) { for (const k in screens) screens[k].classList.toggle("aktif", k === ad); }
+function hataYaz(m) { $("menu-hata").textContent = m; }
+function gonder(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+function bildir(metin) {
+  const b = $("bildirim");
+  b.textContent = metin;
+  b.style.display = "block";
+  clearTimeout(bildirimZaman);
+  bildirimZaman = setTimeout(() => { b.style.display = "none"; }, 2200);
+}
+function sohbetYaz(g, metin, t) {
+  const d = document.createElement("div");
+  d.textContent = g ? g + ": " + metin : metin;
+  if (t) d.style.color = RENK[t] || "#fff";
+  sohbetEl.appendChild(d);
+  while (sohbetEl.children.length > 8) sohbetEl.firstChild.remove();
+  setTimeout(() => { if (d.parentNode) d.remove(); }, 12000);
+}
+function sinirla(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function boyutla() { tuval.width = window.innerWidth; tuval.height = window.innerHeight; }
+window.addEventListener("resize", boyutla);
+
+function engelIcinde(x, y) {
+  return engeller.some(o => x >= o.x - R && x <= o.x + o.w + R && y >= o.y - R && y <= o.y + o.h + R);
+}
+function pushOut() {
+  for (const o of engeller) {
+    const cx = sinirla(me.x, o.x, o.x + o.w), cy = sinirla(me.y, o.y, o.y + o.h);
+    const dx = me.x - cx, dy = me.y - cy, d = Math.hypot(dx, dy);
+    if (d > 0 && d < R) { const it = (R - d) / d; me.x += dx * it; me.y += dy * it; }
+  }
+}
+
+// ---------- Bağlantı ----------
+async function sunucuAdresi() {
+  try {
+    const r = await fetch(ADRES_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) {
+      const m = (await r.text()).trim();
+      if (m.startsWith("wss://")) return m;
+    }
+  } catch (_) {}
+  return null;
+}
+
+function baglan(url) {
+  return new Promise((resolve, reject) => {
+    let s;
+    try { s = new WebSocket(url); } catch (e) { return reject(new Error("Geçersiz adres.")); }
+    ws = s;
+    let acildi = false;
+    s.onopen = () => { acildi = true; sonMesaj = Date.now(); resolve(); };
+    s.onerror = () => { if (!acildi) reject(new Error("Sunucuya bağlanılamadı.")); };
+    s.onmessage = e => { sonMesaj = Date.now(); try { mesajIsle(JSON.parse(e.data)); } catch (_) {} };
+    s.onclose = () => {
+      if (ws !== s) return;
+      ws = null; running = false;
+      if (!acildi) return;
+      if (token && roomCode) yenidenBaglan(); else ekran("menu");
+    };
+  });
+}
+
+async function yenidenBaglan() {
+  if (yenidenCalisiyor) return;
+  yenidenCalisiyor = true;
+  let basarili = false;
+  for (let i = 0; i < 15 && !basarili; i++) {
+    const adres = await sunucuAdresi();
+    if (adres) {
+      try { await baglan(adres); gonder({ type: "rejoin", code: roomCode, token }); basarili = true; }
+      catch (_) {}
+    }
+    if (!basarili) await new Promise(r => setTimeout(r, 2000));
+  }
+  yenidenCalisiyor = false;
+  if (!basarili) { token = null; roomCode = ""; ekran("menu"); hataYaz("Bağlantı kurulamadı."); }
+}
+
+async function odayaBaglan(tip, kod) {
+  hataYaz("");
+  myName = $("isim").value.trim().slice(0, 14) || "Oyuncu";
+  token = null; roomCode = "";
+  const adres = await sunucuAdresi();
+  if (!adres) return hataYaz("Oyun şu an kapalı. Daha sonra tekrar dene.");
+  try { await baglan(adres); } catch (e) { return hataYaz(e.message); }
+  gonder(tip === "create" ? { type: "create", name: myName } : { type: "join", name: myName, code: kod });
+}
+
+$("olustur-btn").onclick = () => odayaBaglan("create");
+$("katil-btn").onclick = () => {
+  const kod = $("kod").value.trim().toUpperCase();
+  if (kod.length !== 5) return hataYaz("Oda kodu 5 karakter olmalı.");
+  odayaBaglan("join", kod);
+};
+
+function cik() {
+  if (ws && ws.readyState === 1) gonder({ type: "leave" });
+  const s = ws; ws = null; running = false;
+  if (s) { try { s.close(); } catch (_) {} }
+  token = null; roomCode = "";
+  players.clear(); sohbetEl.innerHTML = "";
+  ekran("menu");
+}
+$("cik-btn").onclick = cik;
+
+// ---------- Sunucu mesajları ----------
+function mesajIsle(m) {
+  switch (m.type) {
+    case "joined":
+      myId = m.id; token = m.token; roomCode = m.code; takim = m.takim;
+      dunya = m.dunya; engeller = m.engeller;
+      me.x = m.self.x; me.y = m.self.y;
+      players.clear();
+      skor = m.skor; durum = m.durum; kazanan = m.kazanan;
+      $("h-oda").textContent = roomCode;
+      $("h-takim").textContent = takim === "kirmizi" ? "Kırmızı" : "Mavi";
+      $("h-takim").style.color = RENK[takim];
+      boyutla();
+      ekran("oyun");
+      if (!running) { running = true; lastT = performance.now(); requestAnimationFrame(guvenliDongu); }
+      break;
+    case "snap":
+      snapIsle(m);
+      break;
+    case "bildir":
+      bildir(m.mesaj);
+      break;
+    case "ayrildi":
+      if (m.katildi) sohbetYaz("", m.katildi + " odaya girdi");
+      else sohbetYaz("", (m.ad || "Biri") + " odadan ayrıldı");
+      break;
+    case "olay":
+      olayIsle(m);
+      break;
+    case "chat":
+      sohbetYaz(m.from, m.text, m.takim);
+      break;
+    case "error":
+      token = null; roomCode = "";
+      if (ws) { const s = ws; ws = null; try { s.close(); } catch (_) {} }
+      running = false;
+      ekran("menu");
+      hataYaz(m.message);
+      break;
+  }
+}
+
+function snapIsle(m) {
+  durum = m.durum; skor = m.skor; kazanan = m.kazanan; bitisKalan = m.bitisKalan;
+  const gelen = new Set();
+  for (const p of m.oyuncular) {
+    gelen.add(p.id);
+    if (p.id === myId) {
+      Object.assign(me, { hp: p.hp, olu: p.olu, doguma: p.doguma, kill: p.kill, olum: p.olum, mermi: p.mermi });
+      continue;
+    }
+    let q = players.get(p.id);
+    if (!q) { q = { x: p.x, y: p.y }; players.set(p.id, q); }
+    q.tx = p.x; q.ty = p.y;
+    Object.assign(q, { name: p.name, takim: p.takim, aci: p.aci, hp: p.hp, olu: p.olu, kill: p.kill, olum: p.olum });
+  }
+  for (const id of [...players.keys()]) if (!gelen.has(id)) players.delete(id);
+  hudGuncelle();
+}
+
+function olayIsle(m) {
+  if (m.kind === "oldu") {
+    sohbetYaz("", m.katil + " → " + m.kurban + " öldürdü", m.katilTakim);
+  } else if (m.kind === "bitti") {
+    bildir((m.kazanan === "kirmizi" ? "Kırmızı" : "Mavi") + " takım kazandı!");
+  } else if (m.kind === "yeniTur") {
+    bildir("Yeni tur başladı!");
+  }
+}
+
+function hudGuncelle() {
+  $("s-k").textContent = skor.kirmizi;
+  $("s-m").textContent = skor.mavi;
+  $("h-can").textContent = Math.max(0, me.hp);
+  $("mermi").textContent = "Mermi: " + me.mermi + "/20";
+
+  const liste = [{ id: myId, name: myName, takim, kill: me.kill, olum: me.olum, ben: true }];
+  for (const p of players.values()) liste.push({ name: p.name, takim: p.takim, kill: p.kill || 0, olum: p.olum || 0 });
+  liste.sort((a, b) => b.kill - a.kill);
+  const el = $("liste");
+  el.innerHTML = "";
+  for (const o of liste.slice(0, 8)) {
+    const d = document.createElement("div");
+    const a = document.createElement("span");
+    a.textContent = o.name + (o.ben ? " (sen)" : "");
+    a.style.color = RENK[o.takim] || "#fff";
+    const b = document.createElement("b");
+    b.textContent = o.kill + " / " + o.olum;
+    d.append(a, b);
+    el.appendChild(d);
+  }
+
+  const olu = me.olu;
+  $("olu").style.display = olu ? "flex" : "none";
+  if (olu) $("olu-yazi").textContent = "Öldün · " + me.doguma + " sn sonra doğacaksın";
+
+  if (durum === "bitti") {
+    $("bitis").style.display = "flex";
+    $("bitis-yazi").textContent = (kazanan === "kirmizi" ? "Kırmızı" : "Mavi") + " takım kazandı!\nYeni tur " + bitisKalan + " sn sonra";
+  } else {
+    $("bitis").style.display = "none";
+  }
+}
+
+// ---------- Hareket ----------
+function hareket(dt) {
+  if (me.olu) return;
+  let ix = 0, iy = 0;
+  if (keys["w"] || keys["arrowup"]) iy -= 1;
+  if (keys["s"] || keys["arrowdown"]) iy += 1;
+  if (keys["a"] || keys["arrowleft"]) ix -= 1;
+  if (keys["d"] || keys["arrowright"]) ix += 1;
+  if (joy.on) { ix = joy.dx; iy = joy.dy; }
+  const u = Math.hypot(ix, iy);
+  if (u > 1) { ix /= u; iy /= u; }
+  if (u > 0.05) {
+    me.x += ix * HIZ * dt;
+    me.y += iy * HIZ * dt;
+    lastAim = Math.atan2(iy, ix);
+  }
+  me.x = sinirla(me.x, R, dunya - R);
+  me.y = sinirla(me.y, R, dunya - R);
+  pushOut();
+  const simdi = performance.now();
+  if (simdi - lastSend > 50) {
+    lastSend = simdi;
+    gonder({ type: "move", x: me.x, y: me.y, aci: me.aci });
+  }
+}
+
+function nisanAcisi() {
+  if (dokunma) {
+    let en = null, ed = Infinity;
+    for (const p of players.values()) {
+      if (p.olu || p.takim === takim) continue;
+      const d = Math.hypot(p.x - me.x, p.y - me.y);
+      if (d < ed) { ed = d; en = p; }
+    }
+    return en ? Math.atan2(en.y - me.y, en.x - me.x) : lastAim;
+  }
+  const W = tuval.width, H = tuval.height;
+  return Math.atan2(mouse.y - H / 2, mouse.x - W / 2);
+}
+
+function atesEt(aci) {
+  if (me.olu || durum !== "oyun") return;
+  const simdi = performance.now();
+  if (simdi - lastAtes < ATES_MS - 10) return;
+  if (me.mermi <= 0) return;
+  lastAtes = simdi;
+  me.mermi--;
+  gonder({ type: "shoot", aci });
+}
+
+// ---------- Çizim ----------
+function ciz() {
+  const W = tuval.width, H = tuval.height;
+  const kx = me.x - W / 2, ky = me.y - H / 2;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = "#2b2f38";
+  ctx.fillRect(0, 0, W, H);
+  ctx.translate(-kx, -ky);
+
+  ctx.strokeStyle = "#343a46";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = 0; x <= dunya; x += 80) { ctx.moveTo(x, 0); ctx.lineTo(x, dunya); }
+  for (let y = 0; y <= dunya; y += 80) { ctx.moveTo(0, y); ctx.lineTo(dunya, y); }
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(229,57,53,.12)";
+  ctx.fillRect(0, 0, 260, dunya);
+  ctx.fillStyle = "rgba(30,136,229,.12)";
+  ctx.fillRect(dunya - 260, 0, 260, dunya);
+
+  ctx.strokeStyle = "#e0e0e0";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(0, 0, dunya, dunya);
+
+  for (const o of engeller) {
+    ctx.fillStyle = "#6d4c41";
+    ctx.fillRect(o.x, o.y, o.w, o.h);
+    ctx.strokeStyle = "#3e2723";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(o.x, o.y, o.w, o.h);
+    ctx.beginPath();
+    ctx.moveTo(o.x, o.y); ctx.lineTo(o.x + o.w, o.y + o.h);
+    ctx.moveTo(o.x + o.w, o.y); ctx.lineTo(o.x, o.y + o.h);
+    ctx.stroke();
+  }
+
+  for (const p of players.values()) if (!p.olu) karakterCiz(p.x, p.y, p.aci, p.takim, p.name, p.hp, false);
+  if (!me.olu) karakterCiz(me.x, me.y, lastAim, takim, myName, me.hp, true);
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.translate(0, 0);
+}
+
+function karakterCiz(x, y, aci, t, ad, can, ben) {
+  ctx.beginPath();
+  ctx.arc(x, y, R, 0, Math.PI * 2);
+  ctx.fillStyle = RENK[t] || "#999";
+  ctx.fill();
+  ctx.lineWidth = ben ? 3 : 2;
+  ctx.strokeStyle = ben ? "#fff" : "#000";
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + Math.cos(aci) * (R + 8), y + Math.sin(aci) * (R + 8));
+  ctx.strokeStyle = "#fff";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  const oran = Math.max(0, Math.min(1, can / 100));
+  ctx.fillStyle = "#400";
+  ctx.fillRect(x - 16, y - R - 10, 32, 4);
+  ctx.fillStyle = oran > 0.4 ? "#4caf50" : "#ff5252";
+  ctx.fillRect(x - 16, y - R - 10, 32 * oran, 4);
+  ctx.font = "bold 12px Arial";
+  ctx.textAlign = "center";
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "rgba(0,0,0,.7)";
+  ctx.strokeText(ad, x, y - R - 16);
+  ctx.fillStyle = "#fff";
+  ctx.fillText(ad, x, y - R - 16);
+}
+
+function guvenliDongu(t) {
+  if (!running) return;
+  try {
+    const dt = Math.min(0.05, (t - lastT) / 1000);
+    lastT = t;
+    for (const p of players.values()) {
+      const k = Math.min(1, dt * 12);
+      p.x += (p.tx - p.x) * k;
+      p.y += (p.ty - p.y) * k;
+    }
+    hareket(dt);
+    if ((mouse.basili || touchFire) && !me.olu) atesEt(nisanAcisi());
+    if (!me.olu) me.aci = nisanAcisi();
+    ciz();
+  } catch (e) {
+    bildir("Hata: " + e.message);
+  }
+  requestAnimationFrame(guvenliDongu);
+}
+
+// ---------- Klavye / fare ----------
+window.addEventListener("keydown", e => {
+  if (document.activeElement === mesajKutusu) return;
+  if (e.key === "Enter" && screens.oyun.classList.contains("aktif")) {
+    e.preventDefault();
+    mesajKutusu.focus();
+    return;
+  }
+  const k = e.key.toLowerCase();
+  keys[k] = true;
+  if (k === "r") gonder({ type: "reload" });
+  if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) e.preventDefault();
+});
+window.addEventListener("keyup", e => { delete keys[e.key.toLowerCase()]; });
+window.addEventListener("blur", () => { for (const k in keys) delete keys[k]; mouse.basili = false; });
+window.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+window.addEventListener("mousedown", e => {
+  if (e.button !== 0 || dokunma) return;
+  if (!screens.oyun.classList.contains("aktif")) return;
+  if (e.target.closest && e.target.closest("button,input")) return;
+  mouse.basili = true;
+});
+window.addEventListener("mouseup", () => { mouse.basili = false; });
+
+// ---------- Dokunmatik ----------
+const atesBtn = $("ates-btn");
+atesBtn.addEventListener("pointerdown", e => { e.preventDefault(); touchFire = true; });
+atesBtn.addEventListener("pointerup", () => { touchFire = false; });
+atesBtn.addEventListener("pointercancel", () => { touchFire = false; });
+atesBtn.addEventListener("pointerleave", () => { touchFire = false; });
+
+function joyHareket(e) {
+  const r = joyEl.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  let dx = e.clientX - cx, dy = e.clientY - cy;
+  const max = 45, d = Math.hypot(dx, dy);
+  if (d > max) { dx *= max / d; dy *= max / d; }
+  knob.style.transform = `translate(${dx}px, ${dy}px)`;
+  joy.dx = dx / max;
+  joy.dy = dy / max;
+}
+function joyBitir() { joy.on = false; joy.dx = 0; joy.dy = 0; knob.style.transform = ""; }
+joyEl.addEventListener("pointerdown", e => { joy.on = true; joyEl.setPointerCapture(e.pointerId); joyHareket(e); });
+joyEl.addEventListener("pointermove", e => { if (joy.on) joyHareket(e); });
+joyEl.addEventListener("pointerup", joyBitir);
+joyEl.addEventListener("pointercancel", joyBitir);
+
+// ---------- Sohbet ----------
+mesajKutusu.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const metin = mesajKutusu.value.trim();
+    if (metin) gonder({ type: "chat", text: metin });
+    mesajKutusu.value = "";
+    mesajKutusu.blur();
+  } else if (e.key === "Escape") {
+    mesajKutusu.blur();
+  }
+});
+
+// Bağlantı sessizce koparsa yeniden bağlan
+setInterval(() => {
+  if (running && ws && ws.readyState === 1 && Date.now() - sonMesaj > 8000) {
+    const s = ws; ws = null; running = false;
+    try { s.close(); } catch (_) {}
+    if (token && roomCode) yenidenBaglan();
+  }
+}, 2000);
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  if (ws && ws.readyState !== 1) { const s = ws; ws = null; try { s.close(); } catch (_) {} }
+  if (!ws && token && roomCode && !yenidenCalisiyor) yenidenBaglan();
+});
+</script>
+</body>
+</html>
