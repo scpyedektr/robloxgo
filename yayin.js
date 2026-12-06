@@ -1,12 +1,18 @@
-// robloxgo - sunucuyu ve tÃ¼neli otomatik Ã§alÄ±ÅŸtÄ±rÄ±r, adresi GitHub'a yazar
-// TÃ¼m olaylar yayin-log.txt dosyasÄ±na yazÄ±lÄ±r.
+// robloxgo - iki oyun sunucusunu ve tünellerini otomatik çalıştırır, adresleri GitHub'a yazar
+// Zombi oyunu: server.js (port 8080) -> adres.txt
+// RP oyunu:   rp-sunucu.js (port 8081) -> adres-rp.txt
+// Tüm olaylar yayin-log.txt dosyasına yazılır.
 const { spawn, execSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
-const PORT = 8080;
 const DIR = __dirname;
 const LOG = path.join(DIR, "yayin-log.txt");
+
+const OYUNLAR = [
+  { etiket: "zombi", dosya: "server.js", port: 8080, adres: "adres.txt" },
+  { etiket: "rp", dosya: "rp-sunucu.js", port: 8081, adres: "adres-rp.txt" }
+];
 
 function log(...args) {
   const satir = new Date().toLocaleString("tr-TR") + "  " + args.join(" ");
@@ -27,68 +33,85 @@ let bekleyen = false;
 function githubaYaz() {
   if (!bekleyen) return;
   try {
-    git("add adres.txt");
+    git("add " + OYUNLAR.map(o => o.adres).join(" "));
     try {
       git('commit -m "adres guncellendi"');
     } catch (e) {
-      // DeÄŸiÅŸiklik yoksa commit olmaz, sorun deÄŸil
+      // Değişiklik yoksa commit olmaz, sorun değil
     }
     try {
       git("pull --no-rebase --no-edit -X ours");
     } catch (e) {
-      log("Pull uyarÄ±sÄ±:", String((e && (e.stderr || e.message)) || "").trim());
+      log("Pull uyarısı:", String((e && (e.stderr || e.message)) || "").trim());
     }
     git("push");
     bekleyen = false;
-    log("GitHub gÃ¼ncellendi.");
+    log("GitHub güncellendi.");
   } catch (e) {
     const hata = String((e && (e.stderr || e.message)) || "bilinmeyen hata").trim();
-    log("GitHub hatasÄ± (1 dk sonra tekrar denenecek):", hata);
+    log("GitHub hatası (1 dk sonra tekrar denenecek):", hata);
   }
 }
 
-function adresiGuncelle(httpsUrl) {
+function adresiGuncelle(oyun, httpsUrl) {
   const wssUrl = httpsUrl.replace("https://", "wss://");
-  fs.writeFileSync(path.join(DIR, "adres.txt"), wssUrl);
+  fs.writeFileSync(path.join(DIR, oyun.adres), wssUrl);
   bekleyen = true;
-  log("Yeni adres:", wssUrl);
+  log("[" + oyun.etiket + "] Yeni adres:", wssUrl);
   githubaYaz();
 }
 
-function sunucuBaslat() {
-  const s = spawn(process.execPath, ["server.js"], { cwd: DIR, stdio: ["ignore", "pipe", "pipe"] });
-  s.stdout.on("data", v => log("[sunucu]", v.toString().trim()));
-  s.stderr.on("data", v => log("[sunucu hata]", v.toString().trim()));
-  s.on("error", e => log("Sunucu baÅŸlatÄ±lamadÄ±:", e.message));
+function sunucuBaslat(oyun) {
+  const s = spawn(process.execPath, [oyun.dosya], {
+    cwd: DIR,
+    env: Object.assign({}, process.env, { PORT: String(oyun.port) }),
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+  s.stdout.on("data", v => log("[" + oyun.etiket + " sunucu]", v.toString().trim()));
+  s.stderr.on("data", v => log("[" + oyun.etiket + " sunucu hata]", v.toString().trim()));
+  s.on("error", e => log("[" + oyun.etiket + "] sunucu başlatılamadı:", e.message));
   s.on("exit", code => {
-    log("Sunucu kapandÄ± (kod " + code + "), 5 sn sonra yeniden aÃ§Ä±lÄ±yor.");
-    setTimeout(sunucuBaslat, 5000);
+    log("[" + oyun.etiket + "] sunucu kapandı (kod " + code + "), 5 sn sonra yeniden açılıyor.");
+    setTimeout(() => sunucuBaslat(oyun), 5000);
   });
 }
 
-function tunelBaslat() {
-  const t = spawn("cloudflared", ["tunnel", "--url", "http://localhost:" + PORT], { cwd: DIR, stdio: ["ignore", "pipe", "pipe"] });
+function tunelBaslat(oyun) {
+  const t = spawn("cloudflared", ["tunnel", "--url", "http://localhost:" + oyun.port], {
+    cwd: DIR,
+    stdio: ["ignore", "pipe", "pipe"]
+  });
   let adresBulundu = false;
+
   const oku = veri => {
     const satir = veri.toString();
     if (!adresBulundu) {
       const eslesme = satir.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/);
       if (eslesme) {
         adresBulundu = true;
-        adresiGuncelle(eslesme[0]);
+        adresiGuncelle(oyun, eslesme[0]);
       }
     }
   };
   t.stdout.on("data", oku);
   t.stderr.on("data", oku);
-  t.on("error", e => log("cloudflared baÅŸlatÄ±lamadÄ±:", e.message));
+
+  t.on("error", e => log("[" + oyun.etiket + "] cloudflared başlatılamadı:", e.message));
   t.on("exit", code => {
-    log("TÃ¼nel kapandÄ± (kod " + code + "), 5 sn sonra yeniden aÃ§Ä±lÄ±yor.");
-    setTimeout(tunelBaslat, 5000);
+    log("[" + oyun.etiket + "] tünel kapandı (kod " + code + "), 5 sn sonra yeniden açılıyor.");
+    setTimeout(() => tunelBaslat(oyun), 5000);
   });
 }
 
-log("=== robloxgo yayÄ±n programÄ± baÅŸlÄ±yor ===");
-sunucuBaslat();
-setTimeout(tunelBaslat, 1500);
+// Adres dosyaları yoksa oluştur (ilk GitHub gönderimi için)
+for (const o of OYUNLAR) {
+  const yol = path.join(DIR, o.adres);
+  if (!fs.existsSync(yol)) fs.writeFileSync(yol, "");
+}
+
+log("=== robloxgo yayın programı başlıyor ===");
+for (const oyun of OYUNLAR) {
+  sunucuBaslat(oyun);
+  setTimeout(() => tunelBaslat(oyun), 1500);
+}
 setInterval(githubaYaz, 60000);
