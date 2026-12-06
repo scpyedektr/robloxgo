@@ -323,7 +323,7 @@ function mesajIsle(m) {
   switch (m.type) {
     case "joined":
       myId = m.id; token = m.token; roomCode = m.code; hostId = m.host;
-      durum = m.durum; sandik = m.sandik;
+      durum = m.durum; sandik = m.sandik || {x:1000, y:1300, fiyat:500};
       me.x = m.self.x; me.y = m.self.y; me.color = renk(myId);
       players.clear(); zombies.clear();
       m.players.forEach(p => { if (p.id !== myId) ekle(p); });
@@ -468,12 +468,23 @@ function oyunaGec() {
   boyutla();
   mouse.x = tuval.width / 2;
   mouse.y = tuval.height / 2;
-  hudGuncelle();
   if (!running) {
     running = true;
     lastT = performance.now();
-    requestAnimationFrame(dongu);
+    requestAnimationFrame(guvenliDongu);
   }
+  try { hudGuncelle(); } catch (e) { bildir("Hata: " + e.message); }
+}
+
+// Bir hata olsa bile döngü durmasın; hatayı ekranda göster
+function guvenliDongu(t) {
+  if (!running) return;
+  try {
+    dongu(t);
+  } catch (e) {
+    bildir("Hata: " + e.message);
+  }
+  requestAnimationFrame(guvenliDongu);
 }
 
 function hudGuncelle() {
@@ -498,7 +509,7 @@ function hudGuncelle() {
     d.append(a, b);
     lb.appendChild(d);
   });
-  $("sandik-btn").textContent = "Sandık (" + sandik.fiyat + " puan)";
+  $("sandik-btn").textContent = "Sandık (" + ((sandik && sandik.fiyat) || 500) + " puan)";
 }
 
 function sandikYakin() {
@@ -533,7 +544,6 @@ function dongu(t) {
 
   sandikGoster();
   ciz();
-  requestAnimationFrame(dongu);
 }
 
 function carpismaCoz() {
