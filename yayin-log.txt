@@ -94268,3 +94268,50 @@ Node.js v26.13.0
 06.12.2026 18:51:14  GitHub güncellendi.
 06.12.2026 18:51:14  [rp] Yeni adres: wss://calculate-archived-turn-serial.trycloudflare.com
 06.12.2026 18:51:17  GitHub güncellendi.
+06.12.2026 19:08:56  === robloxgo yayın programı başlıyor ===
+06.12.2026 19:08:56  [pvp sunucu hata] node:internal/modules/cjs/loader:1607
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Users\pc\Documents\robloxgo\pvp-sunucu.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+    at Module._load (node:internal/modules/cjs/loader:1370:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+06.12.2026 19:08:56  [pvp sunucu hata] Node.js v26.13.0
+06.12.2026 19:08:56  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:08:56  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:08:56  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:09:01  [pvp sunucu hata] node:internal/modules/cjs/loader:1607
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Users\pc\Documents\robloxgo\pvp-sunucu.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+    at Module._load (node:internal/modules/cjs/loader:1370:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.13.0
+06.12.2026 19:09:01  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:09:02  [pvp] Yeni adres: wss://ccd-circumstances-screensavers-astronomy.trycloudflare.com
+06.12.2026 19:09:06  GitHub güncellendi.
+06.12.2026 19:09:06  [zombi] Yeni adres: wss://nitrogen-currencies-valentine-fort.trycloudflare.com
+06.12.2026 19:09:09  GitHub güncellendi.
+06.12.2026 19:09:09  [rp] Yeni adres: wss://manhattan-correction-pregnant-gratuit.trycloudflare.com
+06.12.2026 19:09:13  GitHub güncellendi.
+06.12.2026 19:09:13  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082

@@ -11,7 +11,8 @@ const LOG = path.join(DIR, "yayin-log.txt");
 
 const OYUNLAR = [
   { etiket: "zombi", dosya: "server.js", port: 8080, adres: "adres.txt" },
-  { etiket: "rp", dosya: "rp-sunucu.js", port: 8081, adres: "adres-rp.txt" }
+  { etiket: "rp", dosya: "rp-sunucu.js", port: 8081, adres: "adres-rp.txt" },
+  { etiket: "pvp", dosya: "pvp-sunucu.js", port: 8082, adres: "adres-pvp.txt" }
 ];
 
 function log(...args) {
