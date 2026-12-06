@@ -97,9 +97,9 @@ function oyuncuOlustur(ws, isim) {
   };
 }
 
-function odaKur() {
+function odaKur(ad) {
   return {
-    kod: yeniKod(), oyuncular: new Map(),
+    kod: yeniKod(), ad: temiz(ad, 20) || "Şehir", oyuncular: new Map(),
     evler: evleriKur(), araclar: araclariKur()
   };
 }
@@ -310,12 +310,16 @@ wss.on("connection", ws => {
     switch (m.type) {
       case "create": {
         if (oda) return;
-        const yeni = odaKur();
+        const yeni = odaKur(m.oda);
         odalar.set(yeni.kod, yeni);
         odayaKatil(ws, yeni, m.name);
         break;
       }
 
+      case "liste": {
+        gonder(ws, { type: "liste", odalar: [...odalar.values()].filter(o => o.oyuncular.size > 0).map(o => ({ kod: o.kod, ad: o.ad, oyuncu: o.oyuncular.size, max: MAX_OYUNCU, durum: "acik" })) });
+        break;
+      }
       case "join": {
         if (oda) return;
         const hedef = odalar.get(temiz(m.code, 5).toUpperCase());
