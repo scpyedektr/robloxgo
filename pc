@@ -72,7 +72,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
 
 <section id="oyun" class="ekran oyun">
   <iframe id="cerceve" title="Oyun" sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups"></iframe>
-  <div class="ust"><button class="geri" id="geri">← Geri</button></div>
+
 </section>
 
 <script>
@@ -108,9 +108,8 @@ document.querySelectorAll(".kart").forEach(k => {
   k.addEventListener("click", () => oyunAc(k.dataset.url));
 });
 
-$("geri").addEventListener("click", () => {
-  $("cerceve").srcdoc = "";
-  ekran("ana");
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "ana") { $("cerceve").srcdoc = ""; ekran("ana"); }
 });
 </script>
 </body>
