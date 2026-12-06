@@ -716,7 +716,7 @@ function updatePrompt() {
 let listeGeldi = false;
 function listeCiz(odalarList) {
   listeGeldi = true;
-  durum("Bağlı · " + (odalarList ? odalarList.length : 0) + " açık oda · " + SURUM);
+  durumYaz("Bağlı · " + (odalarList ? odalarList.length : 0) + " açık oda · " + SURUM);
   const el = $("odalar");
   el.innerHTML = "";
   if (!odalarList || odalarList.length === 0) {
@@ -736,20 +736,20 @@ function listeCiz(odalarList) {
   }
 }
 const SURUM = "v3";
-function durum(m) { const e = $("durum-satir"); if (e) e.textContent = m; }
+function durumYaz(m) { const e = $("durum-satir"); if (e) e.textContent = m; }
 async function listeYenile() {
   if (!ws || ws.readyState !== 1) {
-    durum("1/3 · sunucu adresi GitHub'dan alınıyor...");
+    durumYaz("1/3 · sunucu adresi GitHub'dan alınıyor...");
     const adres = await sunucuAdresi();
-    if (!adres) { durum("Hata: sunucu adresi bulunamadı (GitHub'da adres dosyası yok). Sunucuyu başlat."); return; }
-    durum("2/3 · sunucuya bağlanılıyor...");
-    try { await baglan(adres); } catch (e) { durum("Hata: sunucuya bağlanılamadı (" + e.message + ")"); return; }
+    if (!adres) { durumYaz("Hata: sunucu adresi bulunamadı (GitHub'da adres dosyası yok). Sunucuyu başlat."); return; }
+    durumYaz("2/3 · sunucuya bağlanılıyor...");
+    try { await baglan(adres); } catch (e) { durumYaz("Hata: sunucuya bağlanılamadı (" + e.message + ")"); return; }
   }
-  durum("3/3 · liste isteniyor...");
+  durumYaz("3/3 · liste isteniyor...");
   listeGeldi = false;
   gonder({ type: "liste" });
   setTimeout(() => {
-    if (!listeGeldi) durum("Hata: sunucu yanıt vermiyor. Sunucu eski sürümde olabilir (arkaplan-kur.bat).");
+    if (!listeGeldi) durumYaz("Hata: sunucu yanıt vermiyor. Sunucu eski sürümde olabilir (arkaplan-kur.bat).");
   }, 4000);
 }
 setInterval(() => { if (screens.menu.classList.contains("aktif")) listeYenile(); }, 3000);
