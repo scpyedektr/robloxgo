@@ -498,7 +498,9 @@ function guvenliDongu(t) {
 }
 
 // ---------- Sunucu listesi ----------
+let listeGeldi = false;
 function listeCiz(odalarList) {
+  listeGeldi = true;
   const el = $("odalar");
   el.innerHTML = "";
   if (!odalarList || odalarList.length === 0) {
@@ -523,7 +525,12 @@ async function listeYenile() {
     if (!adres) { $("odalar").textContent = "Sunucu kapalı."; return; }
     try { await baglan(adres); } catch (_) { $("odalar").textContent = "Sunucuya bağlanılamadı."; return; }
   }
+  listeGeldi = false;
+  if (!$("odalar").childElementCount) $("odalar").textContent = "Liste yükleniyor...";
   gonder({ type: "liste" });
+  setTimeout(() => {
+    if (!listeGeldi) $("odalar").textContent = "Sunucudan yanıt yok. Sunucu eski sürümde olabilir: arkaplan-kur.bat dosyasını çalıştır.";
+  }, 4000);
 }
 setInterval(() => { if (screens.menu.classList.contains("aktif")) listeYenile(); }, 3000);
 listeYenile();
