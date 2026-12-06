@@ -20,6 +20,7 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px}
 .resim{height:130px}
 .r1{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#e11d48)}
 .r2{background:linear-gradient(135deg,#16a34a,#65a30d 55%,#ca8a04)}
+.r3{background:linear-gradient(135deg,#dc2626,#1e88e5 55%,#7c3aed)}
 .bilgi{padding:12px 14px}
 .ad{font-weight:700;font-size:16px}
 .not{font-size:12px;color:#999;margin-top:4px}
@@ -49,6 +50,7 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px}
         <div class="resim r2"></div>
         <div class="bilgi"><div class="ad">Oyun 2</div><div class="not">RP - şehir hayatı</div></div>
       </div>
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"><div class="resim r3"></div><div class="bilgi"><div class="ad">Oyun 3</div><div class="not">PvP takım savaşı</div></div>
     </div>
   </div>
 </section>
