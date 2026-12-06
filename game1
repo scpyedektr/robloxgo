@@ -132,7 +132,20 @@ li:last-child{border-bottom:none}
 
 <script>
 // Sunucu adresi (cloudflared adresinin wss:// hali)
-const DEFAULT_SERVER = "wss://knock-warrant-italiano-src.trycloudflare.com";
+const DEFAULT_SERVER = "wss://corps-string-steering-extreme.trycloudflare.com";
+const ADRES_URL = "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/adres.txt";
+
+// Güncel sunucu adresini GitHub'dan çeker; alınamazsa yedek adresi kullanır
+async function sunucuAdresi() {
+  try {
+    const r = await fetch(ADRES_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) {
+      const metin = (await r.text()).trim();
+      if (metin.startsWith("wss://")) return metin;
+    }
+  } catch (_) {}
+  return DEFAULT_SERVER;
+}
 
 const WORLD = 1600, R = 18, SPEED = 240;
 const OBSTACLES = [
@@ -195,6 +208,7 @@ function sohbetYaz(gonderen, metin) {
   d.textContent = gonderen ? gonderen + ": " + metin : metin;
   sohbetEl.appendChild(d);
   while (sohbetEl.children.length > 8) sohbetEl.firstChild.remove();
+  setTimeout(() => { if (d.parentNode) d.remove(); }, 12000);
 }
 function oturumKaydet() {
   try { localStorage.setItem(SESSION_KEY, JSON.stringify({code: roomCode, token, name: myName})); } catch (_) {}
@@ -242,7 +256,7 @@ async function yenidenBaglan() {
   let basarili = false;
   for (let i = 0; i < 15 && !basarili; i++) {
     try {
-      await baglan(DEFAULT_SERVER);
+      await baglan(await sunucuAdresi());
       gonder({type:"rejoin", code:roomCode, token});
       basarili = true;
     } catch (_) {
@@ -279,7 +293,7 @@ async function odayaBaglan(tip, kod) {
   hataYaz("");
   myName = $("isim").value.trim().slice(0, 16) || "Oyuncu";
   token = null; roomCode = "";
-  try { await baglan(DEFAULT_SERVER); }
+  try { await baglan(await sunucuAdresi()); }
   catch (e) { return hataYaz(e.message); }
   gonder(tip === "create" ? {type:"create", name:myName} : {type:"join", name:myName, code:kod});
 }
@@ -349,6 +363,9 @@ function mesajIsle(m) {
 
     case "start":
       durum = "dalga";
+      (m.players || []).forEach(p => {
+        if (p.id === myId) { me.x = p.x; me.y = p.y; }
+      });
       oyunaGec();
       break;
 
@@ -489,7 +506,7 @@ function guvenliDongu(t) {
 
 function hudGuncelle() {
   $("h-oda").textContent = roomCode;
-  $("h-dalga").textContent = dalga;
+  $("h-dalga").textContent = dalga + "  · zombi " + zombies.size;
   $("h-puan").textContent = benim.puan;
   $("can-ic").style.width = Math.max(0, benim.hp) + "%";
   $("silah").textContent = SILAHAD[benim.silah] + "  " + benim.mermi + "/" + benim.sarjor;
@@ -685,6 +702,25 @@ function ciz() {
   for (const z of zombies.values()) zombiCiz(z);
   for (const p of players.values()) oyuncuCiz(p.x, p.y, p.color, p.name, false, p.canli);
   oyuncuCiz(me.x, me.y, me.color, myName, true, benim.canli);
+  ekranKenarlari(W, H, kx, ky);
+}
+
+function ekranKenarlari(W, H, kx, ky) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const cx = W / 2, cy = H / 2;
+  for (const z of zombies.values()) {
+    const sx = z.x - kx, sy = z.y - ky;
+    if (sx >= 0 && sx <= W && sy >= 0 && sy <= H) continue;
+    const dx = sx - cx, dy = sy - cy;
+    const t = Math.min(
+      dx ? (cx - 14) / Math.abs(dx) : Infinity,
+      dy ? (cy - 14) / Math.abs(dy) : Infinity
+    );
+    ctx.beginPath();
+    ctx.arc(cx + dx * t, cy + dy * t, 6, 0, Math.PI * 2);
+    ctx.fillStyle = "#e53935";
+    ctx.fill();
+  }
 }
 
 // ---------- Klavye / fare ----------
