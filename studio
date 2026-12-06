@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; frame-src about:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>robloxgo - Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#12141a;color:#e5e7eb;font:13px system-ui,Arial,sans-serif;overflow:hidden}
+body{display:grid;grid-template-rows:44px 1fr 170px;grid-template-columns:1fr 250px}
+button,input,textarea{font:inherit;color:inherit}
+button{background:#2b3040;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{background:#3a4156}.y{background:#16a34a}.k{background:#dc2626}
+input{background:#1c202b;border:1px solid #333a4d;border-radius:6px;padding:5px 7px;width:100%}
+#ust{grid-column:1/3;display:flex;gap:6px;align-items:center;padding:0 8px;background:#1b1e28;border-bottom:1px solid #2b3040;overflow-x:auto;white-space:nowrap}
+#ust b{font-size:15px;margin-right:6px}#ust b span{color:#e2231a}#ust input{width:120px}
+#dur{color:#9ca3af;font-size:12px;margin-left:auto}
+#orta{position:relative;min-height:0}#ed{width:100%;height:100%;display:block;touch-action:none;background:#0f172a}
+#oyun{position:absolute;inset:0;background:#000}#oyun iframe{width:100%;height:100%;border:0}
+#sag{grid-row:2/4;grid-column:2;background:#171a22;border-left:1px solid #2b3040;overflow-y:auto}
+.h{background:#222736;padding:6px 8px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.h button{padding:2px 6px;font-size:11px}.s{padding:4px 8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s:hover{background:#242a3a}.s.a{background:#2b4a8a}
+#ozel{padding:8px;display:flex;flex-direction:column;gap:6px;border-top:1px solid #2b3040}
+#ozel label{display:flex;justify-content:space-between;align-items:center;gap:8px}#ozel label input{width:120px}
+#alt{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #2b3040;min-height:0}
+#kod{background:#10131a;border:0;border-right:1px solid #2b3040;padding:8px;resize:none;font-family:ui-monospace,Consolas,monospace;font-size:12px;outline:0;tab-size:2}
+#cikti{padding:6px 8px;overflow-y:auto;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+#cikti .e{color:#f87171}
+#dlg,#ogr{position:fixed;z-index:9;background:#1d2130;border:1px solid #3a4156;border-radius:12px;padding:14px;box-shadow:0 10px 40px #000a}
+#dlg{inset:12% 10%;display:flex;flex-direction:column;gap:8px}#dlg textarea{flex:1;background:#10131a;border:1px solid #333a4d;border-radius:6px;padding:8px;font:11px ui-monospace,monospace}
+#ogr{left:50%;bottom:190px;transform:translateX(-50%);width:min(440px,92vw);display:flex;flex-direction:column;gap:10px;line-height:1.5}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="ust"><b>robloxgo<span>.</span>Studio</b><input id="kul" placeholder="Kullanıcı adı" maxlength="20">
+<button id="bEk">+ Blok</button><button id="bOyn" class="y">▶ Oynat</button><button id="bDur" class="k" hidden>■ Durdur</button>
+<button id="bOgr">? Öğretici</button><button id="bDis">Dışa / İçe Aktar</button><button id="bAna">← Ana menü</button><span id="dur"></span></div>
+<div id="orta"><canvas id="ed"></canvas><div id="oyun" hidden></div></div>
+<div id="sag"><div id="agac"></div><div id="ozel"></div></div>
+<div id="alt"><textarea id="kod" spellcheck="false" disabled placeholder="Soldaki ağaçtan bir script seç, kodu buraya yaz."></textarea><div id="cikti"></div></div>
+<div id="dlg" hidden><b>Projeyi dışa aktar (kopyala) / içe aktar (yapıştır)</b><textarea id="dt"></textarea><div><button id="dIc" class="y">İçe aktar</button> <button id="dKp">Kapat</button></div></div>
+<div id="ogr" hidden><div id="ot"></div><div><button id="oIl" class="y">İleri</button> <button id="oAt">Atla</button></div></div>
+<script>
+// ---- Ağ/HTTP yasağı: CSP (connect-src 'none') + çalışma kutusu (sandbox) + kod taraması ----
+const YASAK=/https?:\/\/|\bfetch\s*\(|XMLHttpRequest|WebSocket|EventSource|importScripts|sendBeacon|\bimport\s*\(|\bWorker\s*\(/i;
+const $=s=>document.querySelector(s),KEY='robloxgo.studio.v1';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const c=(x,m=40)=>String(x==null?'':x).slice(0,m),n=(x,d=0)=>Math.max(-1e5,Math.min(1e5,+x||d)),rk=x=>/^#[0-9a-f]{6}$/i.test(x)?x:'#888888';
+function varsayilan(){return{id:nid(),ad:'Projem',parts:[
+{id:'p1',ad:'Zemin',x:-400,y:100,w:1200,h:40,renk:'#4b5563',cp:1},{id:'p2',ad:'Spawn',x:0,y:90,w:60,h:10,renk:'#22c55e',cp:1},
+{id:'p3',ad:'Altın',x:220,y:60,w:30,h:30,renk:'#facc15',cp:0},{id:'p4',ad:'Platform',x:320,y:20,w:120,h:20,renk:'#6366f1',cp:1}],
+scripts:[{id:'s1',ad:'AltınScript',ebeveyn:'p3',kod:'blok.Dokununca(()=>{\n  Oyuncu.puan++;\n  print("Puan: "+Oyuncu.puan);\n  const r=SaveStorage.al("rekor")||0;\n  if(Oyuncu.puan>r)SaveStorage.yaz("rekor",Oyuncu.puan);\n  blok.Sil();\n});'},
+{id:'s2',ad:'Merhaba',ebeveyn:'SSS',kod:'print("Sunucu başladı!");'},
+{id:'s3',ad:'OyuncuScript',ebeveyn:'SPS',kod:'print(Oyuncu.ad+" ("+Oyuncu.takim+") oyuna girdi");\nprint("Kayıtlı rekor: "+(SaveStorage.al("rekor")||0));'}],
+teams:[{id:'t1',ad:'Kırmızı',renk:'#ef4444'},{id:'t2',ad:'Mavi',renk:'#3b82f6'}]}}
+function temizle(o,keep){o=o||{};const P={id:keep&&c(o.id,20)||nid(),ad:c(o.ad)||'Proje',parts:[],scripts:[],teams:[]};
+for(const p of(o.parts||[]).slice(0,500))P.parts.push({id:c(p.id,20),ad:c(p.ad),x:n(p.x),y:n(p.y),w:Math.max(1,n(p.w,40)),h:Math.max(1,n(p.h,40)),renk:rk(p.renk),cp:p.cp?1:0});
+for(const s of(o.scripts||[]).slice(0,300))P.scripts.push({id:c(s.id,20),ad:c(s.ad),ebeveyn:c(s.ebeveyn,20),kod:c(s.kod,20000)});
+for(const t of(o.teams||[]).slice(0,20))P.teams.push({id:c(t.id,20),ad:c(t.ad),renk:rk(t.renk)});return P}
+let S={kul:'',ogr:0,proje:varsayilan(),ss:{}},sel=null,cam={x:200,y:50,z:1},drag=null,ifr=null,tmr=0,uyari='';
+// ---- Kalıcı kayıt (SaveStorage): localStorage, yoksa ana menü köprüsü ----
+function kaydet(){clearTimeout(tmr);tmr=setTimeout(()=>{const v=JSON.stringify({kul:S.kul,ogr:S.ogr,proje:S.proje,ss:S.ss});
+try{localStorage.setItem(KEY,v)}catch(e){if(parent!==window)parent.postMessage({t:'st-yaz',v},'*');else $('#dur').textContent='Kayıt kapalı: Dışa Aktar ile yedekle'}},400)}
+function yukle(cb){let bitti=0;const f=v=>{if(bitti)return;bitti=1;try{const o=JSON.parse(v);if(o&&o.proje){S.kul=c(o.kul,20);S.ogr=o.ogr?1:0;S.proje=temizle(o.proje,1);S.ss=o.ss&&typeof o.ss==='object'?o.ss:{}}}catch(e){}cb()};
+try{f(localStorage.getItem(KEY))}catch(e){if(parent!==window){addEventListener('message',m=>{if(m.source===parent&&m.data&&m.data.t==='st-veri')f(m.data.v)});parent.postMessage({t:'st-oku'},'*');setTimeout(()=>f(null),1200)}else f(null)}}
+const ssm=()=>S.ss[S.proje.id]=S.ss[S.proje.id]||{};
+const bul=id=>{const P=S.proje;return P.parts.find(x=>x.id===id)||P.scripts.find(x=>x.id===id)||P.teams.find(x=>x.id===id)};
+const turu=id=>{const P=S.proje;return P.parts.some(x=>x.id===id)?'p':P.scripts.some(x=>x.id===id)?'s':P.teams.some(x=>x.id===id)?'t':''};
+// ---- Gezgin (sağ panel) ----
+function agac(){const P=S.proje;let h='';const sat=(it,ic,d)=>`<div class="s${sel===it.id?' a':''}" style="padding-left:${8+d*14}px" data-i="${it.id}">${ic} ${esc(it.ad)}</div>`,
+hd=(a,ic,e)=>`<div class="h"><span>${ic} ${a}</span>${e?`<button data-e="${e[0]}">${e[1]}</button>`:''}</div>`,sc=(eb,d)=>P.scripts.filter(s=>s.ebeveyn===eb).map(s=>sat(s,'📄',d)).join('');
+h+=hd('Workspace','🌍',['blok','+ Blok']);for(const p of P.parts)h+=sat(p,'▭',1)+sc(p.id,2);
+h+=hd('ServerScriptService','📜',['SSS','+ Script'])+sc('SSS',1);h+=hd('StarterPlayerScripts','🎮',['SPS','+ Script'])+sc('SPS',1);
+h+=hd('Teams','🏳️',['takim','+ Takım']);for(const t of P.teams)h+=sat(t,'●',1).replace('●',`<span style="color:${t.renk}">●</span>`);
+const m=ssm();h+=hd('SaveStorage','💾',['ssTemiz','Temizle']);for(const k in m)h+=`<div class="s" style="padding-left:22px" title="Kalıcı kayıt">🔑 ${esc(k)} = ${esc(JSON.stringify(m[k]))}</div>`;
+$('#agac').innerHTML=h}
+function ozel(){const it=sel&&bul(sel),t=sel&&turu(sel);let h='';const f=(l,k,ty='text')=>`<label>${l}<input data-k="${k}" type="${ty}" value="${esc(it[k])}"></label>`;
+if(it){h=f('Ad','ad');if(t==='p')h+=f('X','x','number')+f('Y','y','number')+f('Genişlik','w','number')+f('Yükseklik','h','number')+f('Renk','renk','color')+`<label>Çarpışma<input data-k="cp" type="checkbox" ${it.cp?'checked':''} style="width:auto"></label><button data-e="bsc">+ Script ekle (bu bloğa)</button>`;
+if(t==='t')h+=f('Renk','renk','color');h+='<button data-e="sil" class="k">Sil</button>'}
+$('#ozel').innerHTML=h;const k=$('#kod');if(t==='s'){k.disabled=false;k.value=it.kod}else{k.disabled=true;k.value=''}}
+function sec(id){sel=id;agac();ozel();cz()}
+function ekle(e){const P=S.proje;let id=nid();
+if(e==='blok')P.parts.push({id,ad:'Blok',x:Math.round(cam.x/10)*10,y:Math.round(cam.y/10)*10-60,w:60,h:60,renk:'#f97316',cp:1});
+else if(e==='takim')P.teams.push({id,ad:'Takım '+(P.teams.length+1),renk:'#a855f7'});
+else if(e==='ssTemiz')S.ss[P.id]={};
+else if(e==='sil'&&sel){const t=turu(sel);P.parts=P.parts.filter(x=>x.id!==sel);P.scripts=P.scripts.filter(x=>x.id!==sel&&x.ebeveyn!==sel);P.teams=P.teams.filter(x=>x.id!==sel);sel=null;id=null}
+else{const eb=e==='bsc'?(turu(sel)==='p'?sel:null):e;if(!eb)return;P.scripts.push({id,ad:'Script',ebeveyn:eb,kod:'print("Merhaba!");'})}
+sel=e==='ssTemiz'?sel:id;agac();ozel();cz();kaydet()}
+// ---- Editör tuvali ----
+const ed=$('#ed'),g=ed.getContext('2d');
+function cz(){const r=ed.getBoundingClientRect(),d=devicePixelRatio||1;if(ed.width!==r.width*d|0){ed.width=r.width*d;ed.height=r.height*d}
+g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);g.save();g.translate(r.width/2-cam.x*cam.z,r.height/2-cam.y*cam.z);g.scale(cam.z,cam.z);
+g.strokeStyle='#1e293b';g.lineWidth=1/cam.z;const x0=cam.x-r.width/2/cam.z,y0=cam.y-r.height/2/cam.z,x1=cam.x+r.width/2/cam.z,y1=cam.y+r.height/2/cam.z;
+for(let x=Math.floor(x0/50)*50;x<x1;x+=50){g.beginPath();g.moveTo(x,y0);g.lineTo(x,y1);g.stroke()}for(let y=Math.floor(y0/50)*50;y<y1;y+=50){g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke()}
+for(const p of S.proje.parts){g.fillStyle=p.renk;g.globalAlpha=p.cp?1:.55;g.fillRect(p.x,p.y,p.w,p.h);g.globalAlpha=1;
+if(p.id===sel){g.strokeStyle='#60a5fa';g.lineWidth=2/cam.z;g.strokeRect(p.x,p.y,p.w,p.h)}
+if(S.proje.scripts.some(s=>s.ebeveyn===p.id)){g.fillStyle='#fff';g.font=12/cam.z+'px system-ui';g.fillText('📄',p.x+2,p.y+12/cam.z)}}
+g.restore()}
+const dun=e=>{const r=ed.getBoundingClientRect();return{x:(e.clientX-r.left-r.width/2)/cam.z+cam.x,y:(e.clientY-r.top-r.height/2)/cam.z+cam.y}};
+ed.onpointerdown=e=>{ed.setPointerCapture(e.pointerId);const w=dun(e),h=[...S.proje.parts].reverse().find(p=>w.x>=p.x&&w.x<=p.x+p.w&&w.y>=p.y&&w.y<=p.y+p.h);
+if(h){sec(h.id);drag={p:h,dx:w.x-h.x,dy:w.y-h.y}}else{drag={pan:1,sx:e.clientX,sy:e.clientY,cx:cam.x,cy:cam.y}}};
+ed.onpointermove=e=>{if(!drag)return;if(drag.pan){cam.x=drag.cx-(e.clientX-drag.sx)/cam.z;cam.y=drag.cy-(e.clientY-drag.sy)/cam.z}else{const w=dun(e);drag.p.x=Math.round((w.x-drag.dx)/10)*10;drag.p.y=Math.round((w.y-drag.dy)/10)*10}cz()};
+ed.onpointerup=()=>{if(drag&&!drag.pan){ozel();kaydet()}drag=null};
+ed.onwheel=e=>{e.preventDefault();cam.z=Math.max(.2,Math.min(4,cam.z*(e.deltaY<0?1.1:.9)));cz()};
+// ---- Çıktı / özellik girişleri ----
+function cikti(s,h){const o=$('#cikti'),d=document.createElement('div');d.textContent=s;if(h)d.className='e';o.appendChild(d);while(o.children.length>200)o.firstChild.remove();o.scrollTop=1e9}
+$('#agac').onclick=e=>{const b=e.target.closest('[data-e]'),s=e.target.closest('[data-i]');if(b)ekle(b.dataset.e);else if(s)sec(s.dataset.i)};
+$('#ozel').onclick=e=>{const b=e.target.closest('[data-e]');if(b)ekle(b.dataset.e)};
+$('#ozel').oninput=e=>{const k=e.target.dataset.k,it=sel&&bul(sel);if(!k||!it)return;const v=e.target;
+it[k]=k==='cp'?(v.checked?1:0):k==='renk'?rk(v.value):k==='ad'?c(v.value):k==='w'||k==='h'?Math.max(1,n(v.value,1)):n(v.value);if(k==='ad')agac();cz();kaydet()};
+$('#kod').oninput=e=>{const it=sel&&bul(sel);if(!it||turu(sel)!=='s')return;it.kod=c(e.target.value,20000);$('#dur').textContent=YASAK.test(it.kod)?'⛔ Ağ/HTTP isteği yasak: bu script çalışmaz':'';kaydet()};
+$('#kul').oninput=e=>{S.kul=c(e.target.value,20);kaydet()};
+$('#bEk').onclick=()=>ekle('blok');$('#bAna').onclick=()=>parent.postMessage({type:'ana'},'*');
+// ---- Oynat: kod, ağsız ve DOM'suz bir sandbox iframe içinde çalışır ----
+function motor(P,SS,TK){
+const pm=parent.postMessage.bind(parent),log=(s,h)=>pm({t:'log',s:String(s).slice(0,300),h:h?1:0},'*'),yas=()=>{throw new Error('Ağ/HTTP istekleri yasaktır')};
+for(const a of['fetch','XMLHttpRequest','WebSocket','EventSource','WebTransport','importScripts','Worker','SharedWorker','RTCPeerConnection','open'])try{Object.defineProperty(window,a,{value:yas,configurable:false})}catch(e){}
+try{navigator.sendBeacon=yas}catch(e){}
+const cv=document.getElementById('c'),g=cv.getContext('2d'),K={},ok=['arrowup','arrowdown','arrowleft','arrowright',' '];
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();K[k]=1;if(ok.includes(k))e.preventDefault()});addEventListener('keyup',e=>K[e.key.toLowerCase()]=0);
+for(const[id,k]of[['bl','a'],['br','d'],['bj','w']]){const b=document.getElementById(id);b.onpointerdown=()=>K[k]=1;b.onpointerup=b.onpointerleave=()=>K[k]=0}
+const num=(x,d)=>Math.max(-1e5,Math.min(1e5,+x||d)),col=x=>/^#[0-9a-f]{3,6}$/i.test(x)?x:'#ffffff';
+const mk=p=>Object.assign({},p,{_d:[],_in:false,Dokununca(f){this._d.push(f)},Sil(){this._x=1}}),W=P.parts.map(mk);
+const Workspace={bul:a=>W.find(p=>p.ad===a&&!p._x),hepsi:()=>W.filter(p=>!p._x),yeni(o){o=o||{};const p=mk({ad:String(o.ad||'Blok'),x:num(o.x,0),y:num(o.y,0),w:Math.max(1,num(o.w,40)),h:Math.max(1,num(o.h,40)),renk:col(o.renk),cp:o.cp===0?0:1});W.length<2000&&W.push(p);return p}};
+const sp=W.find(p=>p.ad==='Spawn'),O={ad:P.kul||'Oyuncu',takim:TK[0]?TK[0].ad:'Takımsız',x:sp?sp.x+sp.w/2-12:0,y:sp?sp.y-40:-60,w:24,h:36,vx:0,vy:0,hiz:200,zipla:520,puan:0,can:100,yerde:false};
+const SaveStorage={al:k=>SS[k],yaz(k,v){k=String(k).slice(0,50);const j=JSON.stringify(v);if(j===undefined||j.length>2000)throw new Error('SaveStorage: değer çok büyük');SS[k]=JSON.parse(j);pm({t:'ss',k,v:j},'*')}};
+const Hf=[],her=f=>Hf.push(f),print=(...a)=>log(a.join(' ')),bekle=s=>new Promise(r=>setTimeout(r,Math.max(0,+s||0)*1000)),AF=Object.getPrototypeOf(async function(){}).constructor;
+async function calistir(s){try{const f=new AF('blok','Oyuncu','Workspace','Teams','SaveStorage','print','bekle','her','window','parent','top','self','globalThis','document',s.kod);await f(W.find(p=>p.id===s.ebeveyn),O,Workspace,TK,SaveStorage,print,bekle,her)}catch(e){log(s.ad+': '+e.message,1)}}
+const tk=TK.find(t=>t.ad===O.takim);O.renk=tk?tk.renk:'#e5e7eb';for(const s of P.scripts)calistir(s);
+const ov=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y,kat=()=>W.filter(p=>p.cp&&!p._x);let t0=performance.now();
+function dongu(t){const dt=Math.min(.033,(t-t0)/1000);t0=t;const l=K.a||K.arrowleft,r=K.d||K.arrowright;O.vx=((r?1:0)-(l?1:0))*O.hiz;
+if((K.w||K.arrowup||K[' '])&&O.yerde){O.vy=-O.zipla;O.yerde=false}O.vy+=1400*dt;
+O.x+=O.vx*dt;for(const p of kat())if(ov(O,p)){if(O.vx>0)O.x=p.x-O.w;else if(O.vx<0)O.x=p.x+p.w}
+O.y+=O.vy*dt;O.yerde=false;for(const p of kat())if(ov(O,p)){if(O.vy>0){O.y=p.y-O.h;O.yerde=true}else if(O.vy<0)O.y=p.y+p.h;O.vy=0}
+if(O.y>2500){O.x=sp?sp.x:0;O.y=sp?sp.y-40:-60;O.vy=0}
+for(const p of W)if(p._d.length&&!p._x){const i=ov(O,{x:p.x-1,y:p.y-1,w:p.w+2,h:p.h+2});if(i&&!p._in)for(const f of p._d)try{f(O)}catch(e){log(e.message,1)}p._in=i}
+for(let i=Hf.length;i--;)try{Hf[i](dt)}catch(e){log(e.message,1);Hf.splice(i,1)}
+for(let i=W.length;i--;)if(W[i]._x)W.splice(i,1);
+if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight}
+g.fillStyle='#0f172a';g.fillRect(0,0,cv.width,cv.height);g.save();g.translate(cv.width/2-(O.x+O.w/2),cv.height/2-(O.y+O.h/2));
+for(const p of W){g.fillStyle=p.renk;g.globalAlpha=p.cp?1:.7;g.fillRect(p.x,p.y,p.w,p.h)}g.globalAlpha=1;
+g.fillStyle=O.renk;g.fillRect(O.x,O.y,O.w,O.h);g.fillStyle='#fff';g.font='12px system-ui';g.textAlign='center';g.fillText(O.ad,O.x+O.w/2,O.y-6);g.restore();
+g.textAlign='left';g.font='bold 16px system-ui';g.fillText('Puan: '+O.puan+'   Takım: '+O.takim,12,24);requestAnimationFrame(dongu)}
+requestAnimationFrame(dongu);cv.focus()}
+const J=o=>JSON.stringify(o).replace(/</g,'\\u003c');
+function oynat(){if(ifr)return;const P=S.proje,ids=new Set(P.parts.map(p=>p.id)),ok=[],sps=[];$('#cikti').textContent='';
+for(const s of P.scripts){if(YASAK.test(s.kod)){cikti('⛔ '+s.ad+': ağ/HTTP isteği yasak, script çalıştırılmadı.',1);continue}
+if(s.ebeveyn==='SPS')sps.push(s);else if(s.ebeveyn==='SSS'||ids.has(s.ebeveyn))ok.push(s)}
+const pl={ad:P.ad,kul:S.kul||'Oyuncu',parts:P.parts,scripts:ok.concat(sps)},
+btn='position:fixed;bottom:16px;width:64px;height:64px;border-radius:50%;border:0;background:#fff3;color:#fff;font-size:22px;touch-action:none;display:none',
+doc=`<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:"><meta http-equiv="x-dns-prefetch-control" content="off"><style>html,body{margin:0;overflow:hidden;background:#0f172a}canvas{display:block;outline:0}@media(pointer:coarse){button{display:block!important}}</style><canvas id=c tabindex=0></canvas><button id=bl style="${btn};left:16px">◀</button><button id=br style="${btn};left:92px">▶</button><button id=bj style="${btn};right:16px">▲</button><script>(${motor.toString()})(${J(pl)},${J(JSON.parse(JSON.stringify(ssm())))},${J(P.teams)});<\/script>`;
+ifr=document.createElement('iframe');ifr.setAttribute('sandbox','allow-scripts');ifr.srcdoc=doc;$('#oyun').appendChild(ifr);$('#oyun').hidden=false;$('#bOyn').hidden=true;$('#bDur').hidden=false;ifr.onload=()=>ifr&&ifr.focus()}
+function durdur(){if(ifr){ifr.remove();ifr=null}$('#oyun').hidden=true;$('#bOyn').hidden=false;$('#bDur').hidden=true;cz()}
+$('#bOyn').onclick=oynat;$('#bDur').onclick=durdur;
+addEventListener('message',e=>{if(!ifr||e.source!==ifr.contentWindow)return;const d=e.data||{};
+if(d.t==='log'&&typeof d.s==='string')cikti(d.s,d.h);
+else if(d.t==='ss'&&typeof d.k==='string'&&typeof d.v==='string'&&d.v.length<=2000){const m=ssm();if(d.k in m||Object.keys(m).length<100){try{m[d.k]=JSON.parse(d.v)}catch(x){return}agac();kaydet()}}});
+// ---- Dışa / içe aktar (indirme ve ağ yok: metin kopyala-yapıştır) ----
+$('#bDis').onclick=()=>{$('#dt').value=JSON.stringify({v:1,proje:S.proje});$('#dlg').hidden=false};$('#dKp').onclick=()=>$('#dlg').hidden=true;
+$('#dIc').onclick=()=>{try{const o=JSON.parse($('#dt').value);if(!o||!o.proje)throw 0;S.proje=temizle(o.proje);sel=null;agac();ozel();cz();kaydet();$('#dlg').hidden=true}catch(e){$('#dt').value='Geçersiz proje metni.'}};
+// ---- Öğretici ----
+const ADIM=['Hoş geldin! Burası robloxgo Studio: 2D oyununu kendin yapıyorsun. Ortada çalışma alanı, sağda gezgin var.',
+'1) Sağdaki Workspace başlığındaki "+ Blok" ile blok ekle. Bloğa tıkla; sürükleyerek taşı, sağ alttaki özelliklerden boyut ve rengi değiştir. Boş yeri sürüklersen kamera kayar, tekerlek yakınlaştırır.',
+'2) Bir bloğu seç, "+ Script ekle" de. Altta yazdığın kod o bloğun içinde çalışır. "blok" o bloktur: blok.Dokununca(()=>{ Oyuncu.puan++; blok.Sil(); })',
+'3) ServerScriptService oyun başlarken bir kez, StarterPlayerScripts oyuncu doğunca çalışır. Teams bölümünden takım ekle; Oyuncu.takim oyuncunun takımıdır.',
+'4) SaveStorage kalıcı depodur: SaveStorage.yaz("rekor",5) ile yaz, SaveStorage.al("rekor") ile oku. Tarayıcıyı kapatıp açsan da kaybolmaz. Projen ve kullanıcı adın da otomatik kaydedilir.',
+'5) ▶ Oynat ile dene: A/D veya oklarla yürü, W/Boşluk ile zıpla. Aynı zamanda "Spawn" adlı blok doğma noktandır. Güvenlik: HTTP/HTTPS ve her türlü ağ isteği yasaktır, scriptler izole kutuda çalışır. Kolay gelsin!'];
+let oi=0;function ogr(i){oi=i;$('#ogr').hidden=i>=ADIM.length;if(i<ADIM.length){$('#ot').textContent=ADIM[i];$('#oIl').textContent=i===ADIM.length-1?'Bitir':'İleri'}else{S.ogr=1;kaydet()}}
+$('#oIl').onclick=()=>ogr(oi+1);$('#oAt').onclick=()=>ogr(99);$('#bOgr').onclick=()=>ogr(0);
+addEventListener('resize',cz);
+yukle(()=>{$('#kul').value=S.kul;agac();ozel();cz();if(!S.ogr)ogr(0)});
+</script></body></html>
