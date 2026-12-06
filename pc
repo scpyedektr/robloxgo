@@ -5,128 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>robloxgo</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#16161a;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-.screen{position:absolute;inset:0;display:none;flex-direction:column}
-.screen.active{display:flex}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;font-family:system-ui,Arial,sans-serif}
+.ekran{position:fixed;inset:0;display:none;flex-direction:column}
+.ekran.aktif{display:flex}
 
-/* Üst çubuk */
-.topbar{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 32px;background:#1f1f24;border-bottom:1px solid #2c2c33}
+.ustcubuk{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 32px;background:#1f1f24;border-bottom:1px solid #2c2c33}
 .logo{font-size:24px;font-weight:800;letter-spacing:-0.5px}
 .logo span{color:#e2231a}
-.topbar .user{font-size:14px;color:#aaa}
+.ustcubuk .bilgi{font-size:14px;color:#888}
 
-/* Ana ekran */
-.home-body{padding:32px;overflow-y:auto;flex:1}
-.section-title{font-size:20px;font-weight:700;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
-.game-card{background:#24242a;border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.game-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.4)}
-.thumb{height:150px;background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#e11d48)}
-.game-info{padding:14px 16px}
-.game-name{font-weight:700;font-size:16px}
-.game-meta{font-size:13px;color:#999;margin-top:4px}
+.govde{padding:32px;overflow-y:auto;flex:1}
+.baslik{font-size:20px;font-weight:700;margin-bottom:20px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.kart{background:#24242a;border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.kart:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.resim{height:150px}
+.r1{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#e11d48)}
+.r2{background:linear-gradient(135deg,#16a34a,#65a30d 55%,#ca8a04)}
+.bilgi-kutu{padding:14px 16px}
+.ad{font-weight:700;font-size:16px}
+.not{font-size:13px;color:#999;margin-top:4px}
 
-/* Yükleme ekranı */
-.loading{align-items:center;justify-content:center;background:#0e0e11;gap:20px}
-.loading .logo{font-size:40px}
+.yukleniyor{align-items:center;justify-content:center;background:#0e0e11;gap:20px}
+.yukleniyor .logo{font-size:40px}
 .bar{width:320px;height:8px;background:#2a2a30;border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#e2231a;transition:width .2s}
-.loading p{font-size:14px;color:#999}
+.yukleniyor p{font-size:14px;color:#999}
 
-/* Oyun ekranı */
-.game{background:#000}
-.game iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.game-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;pointer-events:none}
-.btn{pointer-events:auto;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
-.btn:hover{background:rgba(0,0,0,.8)}
+.oyun{background:#000}
+.oyun iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.ust{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:10px 16px;pointer-events:none}
+.geri{pointer-events:auto;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.geri:hover{background:rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
 
-<section id="home" class="screen active">
-  <div class="topbar">
+<section id="ana" class="ekran aktif">
+  <div class="ustcubuk">
     <div class="logo">robloxgo<span>.</span></div>
-    <div class="user">Hoş geldin</div>
+    <div class="bilgi">Bilgisayar sürümü</div>
   </div>
-  <div class="home-body">
-    <div class="section-title">Oyunlar</div>
-    <div class="grid">
-      <div class="game-card" id="playBtn">
-        <div class="thumb"></div>
-        <div class="game-info">
-          <div class="game-name">Oyun 1</div>
-          <div class="game-meta">Oynamak için tıkla</div>
-        </div>
+  <div class="govde">
+    <div class="baslik">Oyunlar</div>
+    <div class="izgara">
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game1">
+        <div class="resim r1"></div>
+        <div class="bilgi-kutu"><div class="ad">Oyun 1</div><div class="not">Zombi dalgası</div></div>
+      </div>
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game2">
+        <div class="resim r2"></div>
+        <div class="bilgi-kutu"><div class="ad">Oyun 2</div><div class="not">RP - şehir hayatı</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="loading" class="screen loading">
+<section id="yukleniyor" class="ekran yukleniyor">
   <div class="logo">robloxgo<span>.</span></div>
-  <div class="bar"><i id="barFill"></i></div>
+  <div class="bar"><i id="bar"></i></div>
   <p>Yükleniyor...</p>
 </section>
 
-<section id="game" class="screen game">
-  <div class="game-top">
-    <button class="btn" id="backBtn">← Geri</button>
-  </div>
-  <iframe id="frame" title="Oyun" sandbox="allow-scripts allow-forms allow-pointer-lock"></iframe>
+<section id="oyun" class="ekran oyun">
+  <iframe id="cerceve" title="Oyun" sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups"></iframe>
+  <div class="ust"><button class="geri" id="geri">← Geri</button></div>
 </section>
 
 <script>
-const GAME_URL = "https://raw.githubusercontent.com/scpyedektr/robloxgo/refs/heads/main/game1";
+function $(id) { return document.getElementById(id); }
+const ekranlar = { ana: $("ana"), yukleniyor: $("yukleniyor"), oyun: $("oyun") };
+function ekran(ad) { for (const k in ekranlar) ekranlar[k].classList.toggle("aktif", k === ad); }
 
-const screens = {
-  home: document.getElementById("home"),
-  loading: document.getElementById("loading"),
-  game: document.getElementById("game")
-};
-const frame = document.getElementById("frame");
-const barFill = document.getElementById("barFill");
+async function oyunAc(url) {
+  ekran("yukleniyor");
+  const bar = $("bar");
+  let p = 0;
+  bar.style.width = "0%";
+  const zamanlayici = setInterval(() => { p = Math.min(p + 6, 90); bar.style.width = p + "%"; }, 150);
 
-function show(name) {
-  for (const key in screens) {
-    screens[key].classList.toggle("active", key === name);
-  }
-}
-
-async function startGame() {
-  show("loading");
-  barFill.style.width = "0%";
-
-  let progress = 0;
-  const timer = setInterval(() => {
-    progress = Math.min(progress + 6, 90);
-    barFill.style.width = progress + "%";
-  }, 150);
-
-  const fetchGame = fetch(GAME_URL, { cache: "no-store" }).then(r => {
+  const istek = fetch(url + "?t=" + Date.now(), { cache: "no-store" }).then(r => {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.text();
   });
-  const minWait = new Promise(resolve => setTimeout(resolve, 2500));
+  const sonuc = await Promise.allSettled([istek, new Promise(r => setTimeout(r, 2000))]);
+  clearInterval(zamanlayici);
+  bar.style.width = "100%";
 
-  const [result] = await Promise.allSettled([fetchGame, minWait]);
-  clearInterval(timer);
-  barFill.style.width = "100%";
-
-  if (result.status === "fulfilled") {
-    frame.srcdoc = result.value;
-    show("game");
+  if (sonuc[0].status === "fulfilled") {
+    $("cerceve").srcdoc = sonuc[0].value;
+    ekran("oyun");
   } else {
-    show("home");
-    alert("Oyun yüklenemedi. İnternet bağlantını kontrol et.");
+    ekran("ana");
+    alert("Oyun yüklenemedi. Oyun şu an kapalı olabilir veya internet bağlantın yok.");
   }
 }
 
-document.getElementById("playBtn").addEventListener("click", startGame);
+document.querySelectorAll(".kart").forEach(k => {
+  k.addEventListener("click", () => oyunAc(k.dataset.url));
+});
 
-document.getElementById("backBtn").addEventListener("click", () => {
-  frame.srcdoc = "";
-  show("home");
+$("geri").addEventListener("click", () => {
+  $("cerceve").srcdoc = "";
+  ekran("ana");
 });
 </script>
 </body>
