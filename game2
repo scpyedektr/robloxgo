@@ -805,7 +805,15 @@ function menuAc() {
 }
 $("logo-btn").onclick = menuAc;
 $("menu-kapat").onclick = () => $("menu-panel").classList.remove("aktif");
-$("menu-ana").onclick = () => window.parent.postMessage({ type: "ana" }, "*");
+$("menu-ana").onclick = () => {
+  if (ws && ws.readyState === 1) gonder({ type: "leave" });
+  const s = ws; ws = null; running = false; token = null; roomCode = "";
+  if (s) { try { s.close(); } catch (_) {} }
+  setTimeout(() => window.parent.postMessage({ type: "ana" }, "*"), 150);
+};
+window.addEventListener("pagehide", () => {
+  if (ws && ws.readyState === 1) gonder({ type: "leave" });
+});
 $("menu-cik").onclick = () => { $("menu-onay").style.display = "block"; };
 $("menu-hayir").onclick = () => { $("menu-onay").style.display = "none"; };
 $("menu-evet").onclick = () => { $("menu-panel").classList.remove("aktif"); cik(); };
