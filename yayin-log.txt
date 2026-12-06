@@ -1,0 +1,23 @@
+06.12.2026 14:48:27  === robloxgo yayın programı başlıyor ===
+06.12.2026 14:48:27  [sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 14:48:32  Yeni adres: wss://urgent-flooring-advice-moisture.trycloudflare.com
+06.12.2026 14:48:35  GitHub hatası (1 dk sonra tekrar denenecek): To https://github.com/scpyedektr/robloxgo
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/scpyedektr/robloxgo'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+06.12.2026 14:49:29  GitHub hatası (1 dk sonra tekrar denenecek): To https://github.com/scpyedektr/robloxgo
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/scpyedektr/robloxgo'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+06.12.2026 14:50:11  === robloxgo yayın programı başlıyor ===
+06.12.2026 14:50:11  [sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 14:50:17  Yeni adres: wss://bacteria-opinion-pays-beaches.trycloudflare.com
+06.12.2026 14:50:21  GitHub güncellendi.
