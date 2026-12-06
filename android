@@ -5,116 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>robloxgo</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#1c1c1e;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-.screen{position:absolute;inset:0;display:none;flex-direction:column}
-.screen.active{display:flex}
-
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#15181f;color:#fff;font-family:system-ui,Arial,sans-serif}
+.ekran{position:fixed;inset:0;display:none;flex-direction:column}
+.ekran.aktif{display:flex}
 header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px}
-.logo{font-size:22px;font-weight:800;letter-spacing:-0.5px}
+.logo{font-size:22px;font-weight:800}
 .logo span{color:#e2231a}
-
-.home-body{padding:8px 16px 16px;overflow-y:auto;flex:1}
-.section-title{font-size:16px;font-weight:700;margin:8px 0 12px}
-.game-card{background:#2a2a2e;border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s}
-.game-card:active{transform:scale(.97)}
-.thumb{height:160px;background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#e11d48)}
-.game-info{padding:12px 14px}
-.game-name{font-weight:700;font-size:16px}
-.game-meta{font-size:12px;color:#aaa;margin-top:4px}
-
-.loading{align-items:center;justify-content:center;background:#111;gap:18px}
-.loading .logo{font-size:34px}
+.govde{padding:8px 16px 16px;overflow-y:auto;flex:1}
+.baslik{font-size:16px;font-weight:700;margin:8px 0 12px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.kart{background:#24242a;border-radius:14px;overflow:hidden;cursor:pointer}
+.kart:active{transform:scale(.97)}
+.resim{height:130px}
+.r1{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#e11d48)}
+.r2{background:linear-gradient(135deg,#16a34a,#65a30d 55%,#ca8a04)}
+.bilgi{padding:12px 14px}
+.ad{font-weight:700;font-size:16px}
+.not{font-size:12px;color:#999;margin-top:4px}
+.yukleniyor{align-items:center;justify-content:center;background:#111;gap:18px}
 .bar{width:60%;max-width:260px;height:6px;background:#333;border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#e2231a;transition:width .2s}
-.loading p{font-size:13px;color:#aaa}
-
-.game{background:#000}
-.game iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.game-top{position:absolute;top:0;left:0;right:0;z-index:2;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;pointer-events:none}
-.btn{pointer-events:auto;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.yukleniyor p{font-size:13px;color:#aaa}
+.oyun{background:#000}
+.oyun iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.ust{position:absolute;top:0;left:0;right:0;z-index:2;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;pointer-events:none}
+.geri{pointer-events:auto;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.hata{padding:24px;text-align:center;color:#ff8a80;font-size:15px}
 </style>
 </head>
 <body>
 
-<section id="home" class="screen active">
+<section id="ana" class="ekran aktif">
   <header><div class="logo">robloxgo<span>.</span></div></header>
-  <div class="home-body">
-    <div class="section-title">Oyunlar</div>
-    <div class="game-card" id="playBtn">
-      <div class="thumb"></div>
-      <div class="game-info">
-        <div class="game-name">Oyun 1</div>
-        <div class="game-meta">Oynamak için dokun</div>
+  <div class="govde">
+    <div class="baslik">Oyunlar</div>
+    <div class="izgara">
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game1">
+        <div class="resim r1"></div>
+        <div class="bilgi"><div class="ad">Oyun 1</div><div class="not">Zombi dalgası</div></div>
+      </div>
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game2">
+        <div class="resim r2"></div>
+        <div class="bilgi"><div class="ad">Oyun 2</div><div class="not">RP - şehir hayatı</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="loading" class="screen loading">
+<section id="yukleniyor" class="ekran yukleniyor">
   <div class="logo">robloxgo<span>.</span></div>
-  <div class="bar"><i id="barFill"></i></div>
+  <div class="bar"><i id="bar"></i></div>
   <p>Yükleniyor...</p>
 </section>
 
-<section id="game" class="screen game">
-  <div class="game-top">
-    <button class="btn" id="backBtn">← Geri</button>
-  </div>
-  <iframe id="frame" title="Oyun" sandbox="allow-scripts allow-forms allow-pointer-lock"></iframe>
+<section id="oyun" class="ekran oyun">
+  <iframe id="cerceve" title="Oyun" sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups"></iframe>
+  <div class="ust"><button class="geri" id="geri">← Geri</button></div>
 </section>
 
 <script>
-const GAME_URL = "https://raw.githubusercontent.com/scpyedektr/robloxgo/refs/heads/main/game1";
+const ekranlar = { ana: $("ana"), yukleniyor: $("yukleniyor"), oyun: $("oyun") };
+function $(id) { return document.getElementById(id); }
+function ekran(ad) { for (const k in ekranlar) ekranlar[k].classList.toggle("aktif", k === ad); }
 
-const screens = {
-  home: document.getElementById("home"),
-  loading: document.getElementById("loading"),
-  game: document.getElementById("game")
-};
-const frame = document.getElementById("frame");
-const barFill = document.getElementById("barFill");
+async function oyunAc(url) {
+  ekran("yukleniyor");
+  const bar = $("bar");
+  let p = 0;
+  bar.style.width = "0%";
+  const zamanlayici = setInterval(() => { p = Math.min(p + 6, 90); bar.style.width = p + "%"; }, 150);
 
-function show(name) {
-  for (const key in screens) {
-    screens[key].classList.toggle("active", key === name);
-  }
-}
-
-async function startGame() {
-  show("loading");
-  barFill.style.width = "0%";
-
-  let progress = 0;
-  const timer = setInterval(() => {
-    progress = Math.min(progress + 7, 90);
-    barFill.style.width = progress + "%";
-  }, 150);
-
-  const fetchGame = fetch(GAME_URL, { cache: "no-store" }).then(r => {
+  const istek = fetch(url + "?t=" + Date.now(), { cache: "no-store" }).then(r => {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.text();
   });
-  const minWait = new Promise(resolve => setTimeout(resolve, 2500));
+  const sonuc = await Promise.allSettled([istek, new Promise(r => setTimeout(r, 2000))]);
+  clearInterval(zamanlayici);
+  bar.style.width = "100%";
 
-  const [result] = await Promise.allSettled([fetchGame, minWait]);
-  clearInterval(timer);
-  barFill.style.width = "100%";
-
-  if (result.status === "fulfilled") {
-    frame.srcdoc = result.value;
-    show("game");
+  if (sonuc[0].status === "fulfilled") {
+    $("cerceve").srcdoc = sonuc[0].value;
+    ekran("oyun");
   } else {
-    show("home");
-    alert("Oyun yüklenemedi. İnternet bağlantını kontrol et.");
+    ekran("ana");
+    alert("Oyun yüklenemedi. Oyun şu an kapalı olabilir veya internet bağlantın yok.");
   }
 }
 
-document.getElementById("playBtn").addEventListener("click", startGame);
+document.querySelectorAll(".kart").forEach(k => {
+  k.addEventListener("click", () => oyunAc(k.dataset.url));
+});
 
-document.getElementById("backBtn").addEventListener("click", () => {
-  frame.srcdoc = "";
-  show("home");
+$("geri").addEventListener("click", () => {
+  $("cerceve").srcdoc = "";
+  ekran("ana");
 });
 </script>
 </body>
