@@ -51,6 +51,20 @@ button.ikincil{background:#2d3340}
 #panel .kutu{background:#1d212a;border-radius:14px;padding:18px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}
 #panel label{font-size:13px;color:#bbb}
 #panel .satir{display:flex;flex-direction:column;gap:4px}
+
+.logo-btn{position:fixed;top:8px;left:8px;z-index:12;background:rgba(0,0,0,.65);padding:8px 12px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;color:#fff}
+.logo-btn span{color:#e53935}
+#cik-btn{display:none!important}
+.menu-panel{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.menu-panel.aktif{display:flex}
+.menu-kutu{background:#1d212a;border-radius:14px;padding:18px;width:min(92vw,360px);display:flex;flex-direction:column;gap:10px}
+.menu-baslik{font-size:18px;font-weight:800}
+.menu-liste{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.menu-oyuncu{background:#22262f;border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+.menu-oyuncu small{color:#999;font-weight:400;font-size:12px}
+.menu-onay{display:none;flex-direction:column;gap:8px;background:#2a1d1d;padding:10px;border-radius:10px;font-size:14px}
+.menu-satir{display:flex;gap:8px}
+.menu-satir button{flex:1}
 </style>
 </head>
 <body>
@@ -75,6 +89,20 @@ button.ikincil{background:#2d3340}
 <!-- Oyun -->
 <div id="oyun" class="ekran">
   <canvas id="tuval"></canvas>
+  <div id="logo-btn" class="logo-btn">robloxgo<span>.</span> ▾</div>
+  <div id="menu-panel" class="menu-panel">
+    <div class="menu-kutu">
+      <div class="menu-baslik">Oyuncular</div>
+      <div id="menu-liste" class="menu-liste"></div>
+      <button id="menu-ana" class="ikincil">Ana ekrana dön</button>
+      <button id="menu-cik">Odadan çık</button>
+      <div id="menu-onay" class="menu-onay">
+        <div>Emin misin? Odadan çıkarılacaksın.</div>
+        <div class="menu-satir"><button id="menu-evet">Evet, çık</button><button id="menu-hayir" class="ikincil">Vazgeç</button></div>
+      </div>
+      <button id="menu-kapat" class="ikincil">Kapat</button>
+    </div>
+  </div>
 
   <div id="sol-ust" class="hud">
     <div class="etiket">Oda: <b id="h-oda"></b> · <span id="h-sayi">1</span> kişi</div>
@@ -754,6 +782,47 @@ async function listeYenile() {
 }
 setInterval(() => { if (screens.menu.classList.contains("aktif")) listeYenile(); }, 3000);
 listeYenile();
+
+// ---------- Logo menüsü ----------
+function menuAc() {
+  const liste = $("menu-liste");
+  liste.innerHTML = "";
+  const hepsi = oyuncuListesi();
+  document.querySelector(".menu-baslik").textContent = "Oyuncular (" + hepsi.length + ")";
+  for (const o of hepsi) {
+    const d = document.createElement("div");
+    d.className = "menu-oyuncu";
+    const a = document.createElement("span");
+    a.textContent = o.ad + (o.ben ? " (sen)" : "");
+    if (o.renk) a.style.color = o.renk;
+    const b = document.createElement("small");
+    b.textContent = o.bilgi || "";
+    d.append(a, b);
+    liste.appendChild(d);
+  }
+  $("menu-onay").style.display = "none";
+  $("menu-panel").classList.add("aktif");
+}
+$("logo-btn").onclick = menuAc;
+$("menu-kapat").onclick = () => $("menu-panel").classList.remove("aktif");
+$("menu-ana").onclick = () => window.parent.postMessage({ type: "ana" }, "*");
+$("menu-cik").onclick = () => { $("menu-onay").style.display = "block"; };
+$("menu-hayir").onclick = () => { $("menu-onay").style.display = "none"; };
+$("menu-evet").onclick = () => { $("menu-panel").classList.remove("aktif"); cik(); };
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape" && screens.oyun.classList.contains("aktif") && document.activeElement !== mesajKutusu) {
+    if ($("menu-panel").classList.contains("aktif")) $("menu-panel").classList.remove("aktif");
+    else menuAc();
+  }
+});
+
+function oyuncuListesi() {
+  const l = [{ ad: myName, ben: true, bilgi: me.rol === "polis" ? "Polis" : "Vatandaş" }];
+  for (const o of others.values()) {
+    l.push({ ad: o.name, bilgi: (o.rol === "polis" ? "Polis" : "Vatandaş") + (o.aranan > 0 ? " · aranıyor" : "") });
+  }
+  return l;
+}
 
 // ---------- Klavye / dokunmatik ----------
 window.addEventListener("keydown", e => {

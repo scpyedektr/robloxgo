@@ -94315,3 +94315,1255 @@ Node.js v26.13.0
 06.12.2026 19:09:09  [rp] Yeni adres: wss://manhattan-correction-pregnant-gratuit.trycloudflare.com
 06.12.2026 19:09:13  GitHub güncellendi.
 06.12.2026 19:09:13  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:25:31  [pvp] tünel kapandı (kod 4294967295), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:25:31  [zombi] tünel kapandı (kod 4294967295), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:25:32  === robloxgo yayın programı başlıyor ===
+06.12.2026 19:25:32  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:25:32  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:25:32  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:25:38  [pvp] Yeni adres: wss://tex-outlets-mate-hamburg.trycloudflare.com
+06.12.2026 19:25:42  GitHub güncellendi.
+06.12.2026 19:25:42  [zombi] Yeni adres: wss://drunk-name-seal-lit.trycloudflare.com
+06.12.2026 19:25:46  GitHub güncellendi.
+06.12.2026 19:25:46  [rp] Yeni adres: wss://plc-wallet-sacred-experiencing.trycloudflare.com
+06.12.2026 19:25:50  GitHub güncellendi.
+06.12.2026 19:26:27  === robloxgo yayın programı başlıyor ===
+06.12.2026 19:26:27  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:26:27  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:26:27  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:27  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:27  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:27  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:27  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:26:27  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:27  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:32  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:26:32  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:32  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:26:32  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:32  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:32  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:32  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:26:32  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:32  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:33  [pvp] Yeni adres: wss://essays-previously-birmingham-cream.trycloudflare.com
+06.12.2026 19:26:36  GitHub güncellendi.
+06.12.2026 19:26:36  [rp] Yeni adres: wss://art-tags-highlights-airlines.trycloudflare.com
+06.12.2026 19:26:40  GitHub güncellendi.
+06.12.2026 19:26:40  [zombi] Yeni adres: wss://allowance-membrane-pitch-injuries.trycloudflare.com
+06.12.2026 19:26:43  GitHub güncellendi.
+06.12.2026 19:26:43  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:26:43  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:26:43  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:43  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:43  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:26:43  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:43  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:43  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:43  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:48  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:26:48  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:48  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:26:48  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:26:48  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:48  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:48  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:48  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:48  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:54  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:26:54  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:54  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:26:54  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:54  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:54  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:26:54  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:54  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:54  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:59  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:26:59  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:59  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:26:59  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:59  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:59  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:26:59  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:26:59  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:26:59  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:04  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:27:04  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:27:04  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:04  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:27:04  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:04  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:04  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:04  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:04  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:09  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:27:09  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:09  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:27:09  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:09  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:09  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:09  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:27:09  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:09  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:14  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:27:14  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:14  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:27:14  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:27:14  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:14  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:14  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:14  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:14  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:19  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:27:19  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:19  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:19  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:27:19  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:19  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:27:19  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+06.12.2026 19:27:19  [zombi sunucu hata] Node.js v26.13.0
+06.12.2026 19:27:19  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:19  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:24  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:27:24  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:24  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:27:24  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:24  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:24  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:27:24  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:24  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:24  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:30  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:27:30  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:30  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:27:30  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:27:30  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:30  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:30  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:30  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:30  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:35  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:27:35  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:35  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:27:35  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:35  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:35  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:27:35  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:35  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:35  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:40  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:27:40  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:27:40  [zombi sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8080
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\server.js:336:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8080
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:40  [pvp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8082
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\pvp-sunucu.js:216:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8082
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:40  [zombi] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:40  [pvp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:40  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:27:40  [rp sunucu hata] node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at Server.listen (node:net:2624:7)
+    at new WebSocketServer (C:\Users\pc\Documents\robloxgo\node_modules\ws\lib\websocket-server.js:115:20)
+    at Object.<anonymous> (C:\Users\pc\Documents\robloxgo\rp-sunucu.js:296:13)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:514:20)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8081
+}
+
+Node.js v26.13.0
+06.12.2026 19:27:40  [rp] sunucu kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:44  [rp] tünel kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:44  [zombi] tünel kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:27:45  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:27:45  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:27:45  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:27:46  [pvp] tünel kapandı (kod 1), 5 sn sonra yeniden açılıyor.
+06.12.2026 19:28:38  === robloxgo yayın programı başlıyor ===
+06.12.2026 19:28:38  [zombi sunucu] robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port 8080
+06.12.2026 19:28:38  [rp sunucu] robloxgo RP sunucusu çalışıyor: port 8081
+06.12.2026 19:28:38  [pvp sunucu] robloxgo PvP sunucusu çalışıyor: port 8082
+06.12.2026 19:28:43  [rp] Yeni adres: wss://balanced-thanksgiving-gym-ted.trycloudflare.com
+06.12.2026 19:28:47  GitHub güncellendi.
+06.12.2026 19:28:47  [zombi] Yeni adres: wss://neil-class-reliable-prerequisite.trycloudflare.com
+06.12.2026 19:28:50  GitHub güncellendi.
+06.12.2026 19:28:50  [pvp] Yeni adres: wss://ages-between-growth-cats.trycloudflare.com
+06.12.2026 19:28:54  GitHub güncellendi.
