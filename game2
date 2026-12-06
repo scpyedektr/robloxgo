@@ -158,7 +158,7 @@ const dokunma = window.matchMedia("(pointer:coarse)").matches;
 
 let ws = null, token = null, roomCode = "", myId = null, myName = "", sonMesaj = 0;
 let running = false, lastT = 0, lastSend = 0, yenidenCalisiyor = false, bildirimZaman = null;
-let yakin = null, speed = 0;
+let yakin = null, speed = 0, ihbar = null;
 const me = { x: 800, y: 800, aci: 0, ap: null, rol: "vatandas", aranan: 0, para: 0, arac: null, hapis: false };
 const others = new Map();
 const carMap = new Map();
@@ -295,6 +295,12 @@ function mesajIsle(m) {
       break;
     case "chat":
       sohbetYaz(m.from, m.text);
+      break;
+    case "olay":
+      if (m.kind === "suc" && me.rol === "polis") {
+        ihbar = { x: m.x, y: m.y, until: Date.now() + 20000 };
+        bildir("Suç ihbarı: " + m.ad + " suç işledi!");
+      }
       break;
     case "error":
       token = null; roomCode = "";
@@ -558,7 +564,7 @@ function drawCar(c, x, y, aci) {
   ctx.restore();
 }
 
-function drawPerson(x, y, aci, ap, rol, ad, hapis) {
+function drawPerson(x, y, aci, ap, rol, ad, hapis, aranan) {
   if (!ap) return;
   const polis = rol === "polis";
   ctx.save();
@@ -583,9 +589,10 @@ function drawPerson(x, y, aci, ap, rol, ad, hapis) {
   ctx.textAlign = "center";
   ctx.lineWidth = 3;
   ctx.strokeStyle = "rgba(0,0,0,.7)";
-  ctx.strokeText(ad + (polis ? " [P]" : ""), x, y - 24);
-  ctx.fillStyle = "#fff";
-  ctx.fillText(ad + (polis ? " [P]" : ""), x, y - 24);
+  const etiket = ad + (polis ? " [P]" : "") + (aranan > 0 ? " " + "★".repeat(aranan) : "");
+  ctx.strokeText(etiket, x, y - 24);
+  ctx.fillStyle = aranan > 0 ? "#ff5252" : "#fff";
+  ctx.fillText(etiket, x, y - 24);
 }
 
 function ciz() {
@@ -624,9 +631,33 @@ function ciz() {
 
   for (const o of others.values()) {
     if (o.arac) continue;
-    drawPerson(o.x, o.y, o.aci, o.ap, o.rol, o.name, o.hapis);
+    drawPerson(o.x, o.y, o.aci, o.ap, o.rol, o.name, o.hapis, o.aranan);
   }
-  if (!me.arac) drawPerson(me.x, me.y, me.aci, me.ap, me.rol, myName, me.hapis);
+  if (me.rol === "polis") {
+    if (ihbar && Date.now() < ihbar.until) {
+      const t = (Date.now() % 1000) / 1000;
+      ctx.strokeStyle = "rgba(255,60,60," + (1 - t) + ")";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(ihbar.x, ihbar.y, 30 + t * 70, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const cx = W / 2, cy = H / 2;
+    for (const o of others.values()) {
+      if (!o.aranan || o.hapis) continue;
+      const sx = o.x - kx, sy = o.y - ky;
+      if (sx >= 0 && sx <= W && sy >= 0 && sy <= H) continue;
+      const dx = sx - cx, dy = sy - cy;
+      const t = Math.min(dx ? (cx - 20) / Math.abs(dx) : Infinity, dy ? (cy - 20) / Math.abs(dy) : Infinity);
+      ctx.fillStyle = "#ff1744";
+      ctx.beginPath();
+      ctx.arc(cx + dx * t, cy + dy * t, 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.translate(-kx, -ky);
+  }
+  if (!me.arac) drawPerson(me.x, me.y, me.aci, me.ap, me.rol, myName, me.hapis, me.aranan);
 }
 
 function guvenliDongu(t) {
