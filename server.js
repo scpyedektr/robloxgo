@@ -1,5 +1,5 @@
-// robloxgo - Game 1 sunucusu (zombi dalgaları, silahlar, sandık, puan)
-// Kurulum: npm install   Çalıştır: node server.js
+// robloxgo - Game 1 sunucusu (zombi dalgalarÄ±, silahlar, sandÄ±k, puan)
+// Kurulum: npm install   Ã‡alÄ±ÅŸtÄ±r: node server.js
 const { WebSocketServer } = require("ws");
 
 const PORT = process.env.PORT || 8080;
@@ -7,7 +7,7 @@ const MAX_OYUNCU = 8;
 const WORLD = 1600;
 const OYUNCU_R = 18;
 const ZOMBI_R = 16;
-const KOPUK_SURE_MS = 30000;   // bağlantısı kopan oyuncu bu süre içinde geri dönebilir
+const KOPUK_SURE_MS = 30000;
 const TICK_MS = 50;
 const KOD = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -35,7 +35,7 @@ const SPAWNLAR = [
 const odalar = new Map();
 let sayac = 1;
 
-// ---------- Yardımcılar ----------
+// ---------- YardÄ±mcÄ±lar ----------
 function gonder(ws, veri) {
   if (ws && ws.readyState === 1) ws.send(JSON.stringify(veri));
 }
@@ -145,14 +145,24 @@ function ayril(ws) {
   p.timer = setTimeout(() => kaldirOyuncu(oda, p), KOPUK_SURE_MS);
 }
 
-// ---------- Oyun akışı ----------
+// ---------- Oyun akÄ±ÅŸÄ± ----------
 function zombiEkle(oda) {
-  const t = Math.random() * WORLD;
-  const k = Math.floor(Math.random() * 4);
-  const x = k === 0 ? t : k === 1 ? t : k === 2 ? 0 : WORLD;
-  const y = k === 0 ? 0 : k === 1 ? WORLD : t;
+  const canlilar = [...oda.oyuncular.values()].filter(p => p.canli);
+  let x, y;
+  if (canlilar.length > 0) {
+    const hedef = canlilar[Math.floor(Math.random() * canlilar.length)];
+    const aci = Math.random() * Math.PI * 2;
+    const mesafe = 380 + Math.random() * 160;
+    x = Math.max(30, Math.min(WORLD - 30, hedef.x + Math.cos(aci) * mesafe));
+    y = Math.max(30, Math.min(WORLD - 30, hedef.y + Math.sin(aci) * mesafe));
+  } else {
+    x = WORLD / 2;
+    y = 30;
+  }
+  const konum = { x, y };
+  engelCoz(konum, ZOMBI_R);
   const can = 60 + oda.dalga * 15;
-  oda.zombiler.push({ id: "z" + (oda.zid++), x, y, hp: can, max: can, bekle: 0 });
+  oda.zombiler.push({ id: "z" + (oda.zid++), x: konum.x, y: konum.y, hp: can, max: can, bekle: 0 });
 }
 function yeniDalga(oda) {
   oda.dalga++;
@@ -254,7 +264,7 @@ function snapGonder(oda) {
   });
 }
 
-// ---------- Silah, sandık ----------
+// ---------- Silah, sandÄ±k ----------
 function isinVur(oda, p, aci, s) {
   const dx = Math.cos(aci), dy = Math.sin(aci);
   let hedef = null, hedefT = Infinity;
@@ -306,7 +316,7 @@ function sandikAc(oda, p) {
   olay(oda, { kind: "sandik", ad: p.name, silah: yeni });
 }
 
-// ---------- Ana döngü ----------
+// ---------- Ana dÃ¶ngÃ¼ ----------
 let sonZaman = Date.now();
 setInterval(() => {
   const simdi = Date.now();
@@ -322,7 +332,7 @@ setInterval(() => {
   }
 }, TICK_MS);
 
-// ---------- Bağlantılar ----------
+// ---------- BaÄŸlantÄ±lar ----------
 const wss = new WebSocketServer({ port: PORT });
 
 wss.on("connection", ws => {
@@ -354,7 +364,7 @@ wss.on("connection", ws => {
       case "join": {
         if (oda) return;
         const hedef = odalar.get(metinTemizle(m.code, 5).toUpperCase());
-        if (!hedef) return gonder(ws, { type: "error", message: "Oda bulunamadı." });
+        if (!hedef) return gonder(ws, { type: "error", message: "Oda bulunamadÄ±." });
         if (hedef.oyuncular.size >= MAX_OYUNCU) return gonder(ws, { type: "error", message: "Oda dolu." });
         odayaKatil(ws, hedef, m.name);
         break;
@@ -364,7 +374,7 @@ wss.on("connection", ws => {
         if (oda) return;
         const hedef = odalar.get(metinTemizle(m.code, 5).toUpperCase());
         const eski = hedef ? [...hedef.oyuncular.values()].find(q => q.token === m.token) : null;
-        if (!eski) return gonder(ws, { type: "error", message: "Oturum bulunamadı." });
+        if (!eski) return gonder(ws, { type: "error", message: "Oturum bulunamadÄ±." });
         if (eski.timer) { clearTimeout(eski.timer); eski.timer = null; }
         if (eski.ws && eski.ws !== ws) {
           const onceki = eski.ws;
@@ -382,7 +392,10 @@ wss.on("connection", ws => {
       case "start": {
         if (!oda || oda.kurucu !== ws.id || oda.basladi) return;
         oyunBaslat(oda);
-        odayaYay(oda, { type: "start" });
+        odayaYay(oda, {
+          type: "start",
+          players: [...oda.oyuncular.values()].map(q => ({ id: q.id, x: q.x, y: q.y }))
+        });
         break;
       }
 
@@ -429,9 +442,9 @@ wss.on("connection", ws => {
   ws.on("close", () => ayril(ws));
 });
 
-// Bağlantıyı canlı tut
+// BaÄŸlantÄ±yÄ± canlÄ± tut
 setInterval(() => {
   wss.clients.forEach(c => { if (c.readyState === 1) c.ping(); });
 }, 25000);
 
-console.log(`robloxgo Game 1 sunucusu çalışıyor: port ${PORT}`);
+console.log(`robloxgo Game 1 sunucusu Ã§alÄ±ÅŸÄ±yor: port ${PORT}`);
