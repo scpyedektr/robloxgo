@@ -24,6 +24,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
 .r1{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#e11d48)}
 .r2{background:linear-gradient(135deg,#16a34a,#65a30d 55%,#ca8a04)}
 .r3{background:linear-gradient(135deg,#dc2626,#1e88e5 55%,#7c3aed)}
+.r4{background:linear-gradient(135deg,#f59e0b,#ef4444 55%,#8b5cf6)}
 .bilgi-kutu{padding:14px 16px}
 .ad{font-weight:700;font-size:16px}
 .not{font-size:13px;color:#999;margin-top:4px}
@@ -59,7 +60,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
         <div class="resim r2"></div>
         <div class="bilgi-kutu"><div class="ad">Oyun 2</div><div class="not">RP - şehir hayatı</div></div>
       </div>
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"><div class="resim r3"></div><div class="bilgi-kutu"><div class="ad">Oyun 3</div><div class="not">PvP takım savaşı</div></div>
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"><div class="resim r3"></div><div class="bilgi-kutu"><div class="ad">Oyun 3</div><div class="not">PvP takım savaşı</div></div></div>
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/studio"><div class="resim r4"></div><div class="bilgi-kutu"><div class="ad">Studio</div><div class="not">2D oyun yap: blok, script, takım</div></div></div>
     </div>
   </div>
 </section>
@@ -110,6 +112,16 @@ document.querySelectorAll(".kart").forEach(k => {
 
 window.addEventListener("message", e => {
   if (e.data && e.data.type === "ana") { $("cerceve").srcdoc = ""; ekran("ana"); }
+});
+
+window.addEventListener("message", e => {
+  const d = e.data, f = $("cerceve");
+  if (!d || !f || e.source !== f.contentWindow) return;
+  const K = "robloxgo.studio.v1";
+  try {
+    if (d.t === "st-oku") f.contentWindow.postMessage({ t: "st-veri", v: localStorage.getItem(K) }, "*");
+    else if (d.t === "st-yaz" && typeof d.v === "string" && d.v.length < 4000000) localStorage.setItem(K, d.v);
+  } catch (_) {}
 });
 </script>
 </body>
