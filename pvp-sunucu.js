@@ -69,6 +69,7 @@ function spawnAta(p) {
   p.hp = CAN;
   p.olu = false;
   p.oluZaman = 0;
+  p.korumaBitis = Date.now() + 2000;
 }
 
 function yeniOyuncu(ws, isim, oda) {
@@ -83,8 +84,8 @@ function yeniOyuncu(ws, isim, oda) {
   return p;
 }
 
-function odaKur() {
-  return { kod: kodUret(), oyuncular: new Map(), skor: { kirmizi: 0, mavi: 0 }, durum: "oyun", kazanan: null, bitisZaman: 0 };
+function odaKur(ad) {
+  return { kod: kodUret(), ad: temiz(ad, 20) || "Oda", oyuncular: new Map(), skor: { kirmizi: 0, mavi: 0 }, durum: "oyun", kazanan: null, bitisZaman: 0 };
 }
 
 function katilmaMesaji(oda, p) {
@@ -138,7 +139,7 @@ function ates(oda, p, aci) {
     const x = p.x + dx * t, y = p.y + dy * t;
     if (x < 0 || y < 0 || x > DUNYA || y > DUNYA || engelde(x, y)) return;
     for (const h of oda.oyuncular.values()) {
-      if (h === p || h.olu || h.takim === p.takim) continue;
+      if (h === p || h.olu || h.takim === p.takim || Date.now() < h.korumaBitis) continue;
       if (Math.hypot(h.x - x, h.y - y) <= R + 2) {
         vur(oda, p, h);
         return;
@@ -229,9 +230,13 @@ wss.on("connection", ws => {
     switch (m.type) {
       case "create": {
         if (oda) return;
-        const yeni = odaKur();
+        const yeni = odaKur(m.oda);
         odalar.set(yeni.kod, yeni);
         odayaKatil(ws, yeni, m.name);
+        break;
+      }
+      case "liste": {
+        gonder(ws, { type: "liste", odalar: [...odalar.values()].filter(o => o.oyuncular.size > 0).map(o => ({ kod: o.kod, ad: o.ad, oyuncu: o.oyuncular.size, max: MAX_OYUNCU, durum: o.durum })) });
         break;
       }
       case "join": {
