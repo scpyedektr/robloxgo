@@ -18,6 +18,10 @@ button{width:100%;padding:12px;border:none;border-radius:10px;background:#e2231a
 button.ikincil{background:#2d3340}
 .hata{color:#ff8a80;font-size:14px;min-height:18px;text-align:center}
 .ayrac{text-align:center;color:#777;font-size:13px}
+.oda-satir{background:#22262f;border:1px solid #333;border-radius:10px;padding:10px 12px;cursor:pointer}
+.oda-satir:hover{border-color:#e53935}
+.oda-satir small{color:#aaa;font-size:12px}
+#odalar{display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto;font-size:14px;color:#bbb;width:100%}
 
 #tuval{position:fixed;inset:0;width:100%;height:100%;display:block;background:#3d7a3d}
 .hud{position:fixed;z-index:5;pointer-events:none}
@@ -56,11 +60,14 @@ button.ikincil{background:#2d3340}
   <h1>robloxgo <span>RP</span></h1>
   <div class="kart">
     <input id="isim" maxlength="14" placeholder="Adın">
+    <input id="oda-ad" maxlength="20" placeholder="Oda adı (isteğe bağlı)">
     <button id="olustur-btn">Yeni Şehir Oluştur</button>
     <div class="ayrac">veya</div>
     <input id="kod" maxlength="5" placeholder="Oda kodu (5 karakter)" style="text-transform:uppercase">
     <button id="katil-btn" class="ikincil">Şehre Gir</button>
     <div id="menu-hata" class="hata"></div>
+    <div class="ayrac">Açık sunucular</div>
+    <div id="odalar"></div>
   </div>
 </div>
 
@@ -253,8 +260,8 @@ async function odayaBaglan(tip, kod) {
   token = null; roomCode = "";
   const adres = await sunucuAdresi();
   if (!adres) return hataYaz("Oyun şu an kapalı. Daha sonra tekrar dene.");
-  try { await baglan(adres); } catch (e) { return hataYaz(e.message); }
-  gonder(tip === "create" ? { type: "create", name: myName } : { type: "join", name: myName, code: kod });
+  if (!ws || ws.readyState !== 1) { try { await baglan(adres); } catch (e) { return hataYaz(e.message); } }
+  gonder(tip === "create" ? { type: "create", name: myName, oda: $("oda-ad").value } : { type: "join", name: myName, code: kod });
 }
 
 $("olustur-btn").onclick = () => odayaBaglan("create");
@@ -282,6 +289,9 @@ function mesajIsle(m) {
       me.x = m.self.x; me.y = m.self.y;
       others.clear();
       oturumHazir();
+      break;
+    case "liste":
+      listeCiz(m.odalar);
       break;
     case "snap":
       snapIsle(m);
@@ -700,6 +710,37 @@ function updatePrompt() {
   }
   $("e-btn").style.display = yakin && yakin.tur && dokunma ? "block" : "none";
 }
+
+// ---------- Sunucu listesi ----------
+function listeCiz(odalarList) {
+  const el = $("odalar");
+  el.innerHTML = "";
+  if (!odalarList || odalarList.length === 0) {
+    el.textContent = "Açık sunucu yok. Yeni bir tane oluştur.";
+    return;
+  }
+  for (const o of odalarList) {
+    const d = document.createElement("div");
+    d.className = "oda-satir";
+    const ad = document.createElement("div");
+    ad.textContent = o.ad + " · " + o.kod;
+    const alt = document.createElement("small");
+    alt.textContent = o.oyuncu + "/" + o.max + " oyuncu";
+    d.append(ad, alt);
+    d.addEventListener("click", () => { $("kod").value = o.kod; odayaBaglan("join", o.kod); });
+    el.appendChild(d);
+  }
+}
+async function listeYenile() {
+  if (!ws || ws.readyState !== 1) {
+    const adres = await sunucuAdresi();
+    if (!adres) { $("odalar").textContent = "Sunucu kapalı."; return; }
+    try { await baglan(adres); } catch (_) { $("odalar").textContent = "Sunucuya bağlanılamadı."; return; }
+  }
+  gonder({ type: "liste" });
+}
+setInterval(() => { if (screens.menu.classList.contains("aktif")) listeYenile(); }, 3000);
+listeYenile();
 
 // ---------- Klavye / dokunmatik ----------
 window.addEventListener("keydown", e => {
