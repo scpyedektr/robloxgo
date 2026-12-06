@@ -7,7 +7,7 @@ const MAX_OYUNCU = 20;
 const DUNYA = 2400;
 const R = 16;
 const TICK_MS = 100;
-const KOPUK_MS = 30000;
+const KOPUK_MS = 10000;
 const HAPIS_MS = 20000;
 const KOD = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
