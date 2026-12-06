@@ -22,7 +22,7 @@ button.ikincil{background:#2d3340}
 #tuval{position:fixed;inset:0;width:100%;height:100%;display:block;background:#3d7a3d}
 .hud{position:fixed;z-index:5;pointer-events:none}
 .hud>*{pointer-events:auto}
-#sol-ust{top:8px;left:8px;display:flex;flex-direction:column;gap:6px}
+#sol-ust{top:58px;left:8px;display:flex;flex-direction:column;gap:6px}
 .etiket{background:rgba(0,0,0,.6);padding:6px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
 #sag-ust{top:8px;right:8px;display:flex;gap:6px;align-items:center}
 .kucuk{width:auto;padding:8px 12px;font-size:13px;background:rgba(0,0,0,.6)}
@@ -490,6 +490,60 @@ $("p-kaydet").onclick = () => {
 };
 
 // ---------- Çizim ----------
+function tabela(metin, x, y, w) {
+  ctx.fillStyle = "#101418";
+  ctx.fillRect(x - w / 2, y - 14, w, 18);
+  ctx.strokeStyle = "#f5c518";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x - w / 2, y - 14, w, 18);
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 11px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText(metin, x, y - 1);
+}
+
+function drawBina(b) {
+  ctx.fillStyle = "rgba(0,0,0,.35)";
+  ctx.fillRect(b.x + 8, b.y + 8, b.w, b.h);
+  ctx.fillStyle = b.renk;
+  ctx.fillRect(b.x, b.y, b.w, b.h);
+  ctx.fillStyle = "rgba(0,0,0,.28)";
+  ctx.fillRect(b.x, b.y, b.w, 22);
+  ctx.fillStyle = "#cfe8ff";
+  for (let c = 0; c < 3; c++) {
+    for (let r = 0; r < 2; r++) {
+      ctx.fillRect(b.x + 20 + c * ((b.w - 58) / 2), b.y + 36 + r * 40, 18, 22);
+    }
+  }
+  ctx.fillStyle = "#3e2723";
+  ctx.fillRect(b.x + b.w / 2 - 12, b.y + b.h - 40, 24, 40);
+  ctx.fillStyle = "#ffd54f";
+  ctx.beginPath();
+  ctx.arc(b.x + b.w / 2 + 7, b.y + b.h - 20, 2, 0, Math.PI * 2);
+  ctx.fill();
+  tabela(b.ad, b.x + b.w / 2, b.y - 6, Math.max(120, b.ad.length * 8 + 20));
+}
+
+function drawEv(e) {
+  ctx.fillStyle = "rgba(0,0,0,.3)";
+  ctx.fillRect(e.x + 6, e.y + 26, e.w, e.h - 20);
+  ctx.fillStyle = e.sahipId ? "#d7ccc8" : "#eeeeee";
+  ctx.fillRect(e.x, e.y + 20, e.w, e.h - 20);
+  ctx.fillStyle = "#b71c1c";
+  ctx.beginPath();
+  ctx.moveTo(e.x - 8, e.y + 22);
+  ctx.lineTo(e.x + e.w / 2, e.y - 6);
+  ctx.lineTo(e.x + e.w + 8, e.y + 22);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#90caf9";
+  ctx.fillRect(e.x + 14, e.y + 40, 26, 22);
+  ctx.fillRect(e.x + e.w - 40, e.y + 40, 26, 22);
+  ctx.fillStyle = "#5d4037";
+  ctx.fillRect(e.x + e.w / 2 - 10, e.y + e.h - 36, 20, 36);
+  tabela(e.sahipId ? (e.sahip || "Ev") : "Satılık $" + e.fiyat, e.x + e.w / 2, e.y - 22, 140);
+}
+
 function drawCar(c, x, y, aci) {
   ctx.save();
   ctx.translate(x, y);
@@ -542,29 +596,19 @@ function ciz() {
   ctx.fillRect(0, 0, W, H);
   ctx.translate(-kx, -ky);
 
-  ctx.fillStyle = "#555";
+  ctx.fillStyle = "#8d8d8d";
+  for (const y of YOLLAR_Y) ctx.fillRect(0, y - 8, DUNYA, 76);
+  for (const x of YOLLAR_X) ctx.fillRect(x - 8, 0, 76, DUNYA);
+  ctx.fillStyle = "#4a4a4a";
   for (const y of YOLLAR_Y) ctx.fillRect(0, y, DUNYA, 60);
   for (const x of YOLLAR_X) ctx.fillRect(x, 0, 60, DUNYA);
+  ctx.fillStyle = "#f5f5f5";
+  for (const y of YOLLAR_Y) for (let x = 0; x < DUNYA; x += 60) ctx.fillRect(x + 10, y + 29, 30, 3);
+  for (const x of YOLLAR_X) for (let y = 0; y < DUNYA; y += 60) ctx.fillRect(x + 29, y + 10, 3, 30);
 
-  for (const [k, b] of Object.entries(BINA)) {
-    ctx.fillStyle = b.renk;
-    ctx.fillRect(b.x, b.y, b.w, b.h);
-    ctx.fillStyle = "#fff";
-    ctx.font = "bold 15px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText(b.ad, b.x + b.w / 2, b.y + b.h / 2 + 5);
-  }
+  for (const b of Object.values(BINA)) drawBina(b);
 
-  for (const e of houses) {
-    ctx.fillStyle = e.sahipId ? "#8d6e63" : "#9e9e9e";
-    ctx.fillRect(e.x, e.y, e.w, e.h);
-    ctx.fillStyle = "#b71c1c";
-    ctx.fillRect(e.x - 6, e.y - 16, e.w + 12, 18);
-    ctx.fillStyle = "#fff";
-    ctx.font = "bold 12px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText(e.sahipId ? (e.sahip || "Ev") : "$" + e.fiyat, e.x + e.w / 2, e.y + e.h / 2 + 4);
-  }
+  for (const e of houses) drawEv(e);
 
   for (const c of cars) {
     const benim = c.surucu === myId;
