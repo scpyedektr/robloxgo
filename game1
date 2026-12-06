@@ -132,7 +132,7 @@ li:last-child{border-bottom:none}
 
 <script>
 // Sunucu adresi (cloudflared adresinin wss:// hali)
-const DEFAULT_SERVER = "wss://wanting-everyday-visited-newest.trycloudflare.com";
+const DEFAULT_SERVER = "wss://pepper-allow-approximate-plaintiff.trycloudflare.com";
 const ADRES_URL = "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/adres.txt";
 
 // Güncel sunucu adresini GitHub'dan çeker; alınamazsa yedek adresi kullanır
