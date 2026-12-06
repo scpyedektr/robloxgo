@@ -49,7 +49,6 @@ li:last-child{border-bottom:none}
   <h1>robloxgo <span>Game 1</span></h1>
   <div class="kart">
     <input id="isim" maxlength="16" placeholder="Adın">
-    <input id="sunucu" placeholder="Sunucu adresi (wss://...)">
     <button id="olustur-btn">Oda Oluştur</button>
     <div class="ayrac">veya</div>
     <input id="kod" maxlength="5" placeholder="Oda kodu (5 karakter)" style="text-transform:uppercase">
@@ -87,7 +86,7 @@ li:last-child{border-bottom:none}
 
 <script>
 // Sunucu adresini buraya bir kez yaz. Örnek: "wss://robloxgo-sunucu.onrender.com"
-const DEFAULT_SERVER = "";
+const DEFAULT_SERVER = "wss://knock-warrant-italiano-src.trycloudflare.com";
 
 const WORLD = 1600;   // Dünya boyutu (sunucuyla aynı olmalı)
 const R = 18;         // Karakter yarıçapı
@@ -117,8 +116,6 @@ const me = { x: 800, y: 800, color: "#fff" };
 const players = new Map();   // id -> {id,name,x,y,tx,ty,color}
 const keys = {};
 const joy = { on: false, dx: 0, dy: 0 };
-
-$("sunucu").value = DEFAULT_SERVER;
 
 function ekran(ad) {
   for (const k in screens) screens[k].classList.toggle("aktif", k === ad);
@@ -167,7 +164,7 @@ function baglan(url) {
 
 async function odayaBaglan(tip, kod) {
   hataYaz("");
-  const url = $("sunucu").value.trim();
+  const url = DEFAULT_SERVER;
   if (!url) return hataYaz("Sunucu adresini gir.");
   myName = $("isim").value.trim().slice(0, 16) || "Oyuncu";
   try { await baglan(url); }
