@@ -224,6 +224,11 @@ function etkilesim(oda, p, tur, id) {
       p.sonAranan = simdi;
       p.para += 200;
       p.aranan = Math.min(3, p.aranan + 1);
+      for (const q of oda.oyuncular.values()) {
+        if (q.rol === "polis" && q.ws) {
+          gonder(q.ws, { type: "olay", kind: "suc", ad: p.name, x: Math.round(p.x), y: Math.round(p.y) });
+        }
+      }
       bildir(p, "Suç işledin! Polisler seni arıyor.");
     } else {
       bildir(p, "Araç ve evleri yakınlarındaki nesnelerden satın alabilirsin.");
