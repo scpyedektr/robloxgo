@@ -1,22 +1,28 @@
-// robloxgo - PvP arena sunucusu (iki takım, takım skoru)
+// robloxgo - PvP arena sunucusu v2 (silahlar, can paketleri, takım skoru)
 const { WebSocketServer } = require("ws");
 
 const PORT = process.env.PORT || 8082;
 const MAX_OYUNCU = 12;
 const DUNYA = 1600;
 const R = 14;
-const HASAR = 25;
 const CAN = 100;
-const MENZIL = 750;
-const ATES_MS = 150;
-const SARJOR = 20;
-const SARJ_MS = 1500;
 const OLUM_MS = 3000;
 const HEDEF_SKOR = 15;
 const BITIS_MS = 8000;
 const TICK_MS = 100;
 const KOPUK_MS = 30000;
+const PAKET_SAYI = 3;
+const PAKET_YENILEME_MS = 15000;
+const PAKET_CAN = 50;
+const SARJ_MS = 1500;
 const KOD = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+const SILAHLAR = {
+  tabanca: { ad: "Tabanca", hasar: 25, hiz: 400, sarjor: 12, menzil: 520, yayilma: 0 },
+  smg: { ad: "SMG", hasar: 12, hiz: 90, sarjor: 40, menzil: 450, yayilma: 0.07 },
+  tufek: { ad: "Tüfek", hasar: 40, hiz: 500, sarjor: 8, menzil: 900, yayilma: 0 }
+};
+const SILAH_NO = { 1: "tabanca", 2: "smg", 3: "tufek" };
 
 const ENGELLER = [
   { x: 500, y: 300, w: 60, h: 260 }, { x: 500, y: 1040, w: 60, h: 260 },
@@ -47,6 +53,14 @@ function engelde(x, y) {
   return ENGELLER.some(o => x >= o.x - R && x <= o.x + o.w + R && y >= o.y - R && y <= o.y + o.h + R);
 }
 
+function rastgeleBos() {
+  for (let i = 0; i < 50; i++) {
+    const x = 80 + rastgele(DUNYA - 160), y = 80 + rastgele(DUNYA - 160);
+    if (!engelde(x, y)) return { x, y };
+  }
+  return { x: DUNYA / 2, y: DUNYA / 2 };
+}
+
 function kodUret() {
   let k;
   do {
@@ -72,20 +86,35 @@ function spawnAta(p) {
   p.korumaBitis = Date.now() + 2000;
 }
 
+function silahSifirla(p) {
+  p.silah = "tabanca";
+  p.mermi = SILAHLAR.tabanca.sarjor;
+  p.sarjEnd = 0;
+}
+
 function yeniOyuncu(ws, isim, oda) {
   const p = {
     id: ws.id, token: token(), name: temiz(isim, 14) || "Oyuncu",
     takim: takimSec(oda), x: 0, y: 0, aci: 0,
     hp: CAN, olu: false, oluZaman: 0,
-    kill: 0, olum: 0, mermi: SARJOR, sonAtes: 0, sarjEnd: 0,
+    kill: 0, olum: 0, sonAtes: 0,
     ws, timer: null
   };
+  silahSifirla(p);
   spawnAta(p);
   return p;
 }
 
 function odaKur(ad) {
-  return { kod: kodUret(), ad: temiz(ad, 20) || "Oda", oyuncular: new Map(), skor: { kirmizi: 0, mavi: 0 }, durum: "oyun", kazanan: null, bitisZaman: 0 };
+  return {
+    kod: kodUret(), ad: temiz(ad, 20) || "Oda",
+    oyuncular: new Map(), skor: { kirmizi: 0, mavi: 0 },
+    durum: "oyun", kazanan: null, bitisZaman: 0,
+    pickups: Array.from({ length: PAKET_SAYI }, () => {
+      const n = rastgeleBos();
+      return { x: n.x, y: n.y, aktif: true, yeniden: 0 };
+    })
+  };
 }
 
 function katilmaMesaji(oda, p) {
@@ -124,32 +153,34 @@ function ayril(ws) {
 // ---------- Savaş ----------
 function ates(oda, p, aci) {
   if (oda.durum !== "oyun" || p.olu) return;
+  const s = SILAHLAR[p.silah];
   const simdi = Date.now();
   if (p.mermi <= 0) {
     if (!p.sarjEnd) p.sarjEnd = simdi + SARJ_MS;
-    if (simdi >= p.sarjEnd) { p.mermi = SARJOR; p.sarjEnd = 0; }
+    if (simdi >= p.sarjEnd) { p.mermi = s.sarjor; p.sarjEnd = 0; }
     return;
   }
-  if (simdi - p.sonAtes < ATES_MS) return;
+  if (simdi - p.sonAtes < s.hiz - 10) return;
   p.sonAtes = simdi;
   p.mermi--;
 
-  const dx = Math.cos(aci), dy = Math.sin(aci);
-  for (let t = 0; t < MENZIL; t += 6) {
+  const a = aci + (s.yayilma ? (Math.random() - 0.5) * 2 * s.yayilma : 0);
+  const dx = Math.cos(a), dy = Math.sin(a);
+  for (let t = 0; t < s.menzil; t += 6) {
     const x = p.x + dx * t, y = p.y + dy * t;
     if (x < 0 || y < 0 || x > DUNYA || y > DUNYA || engelde(x, y)) return;
     for (const h of oda.oyuncular.values()) {
       if (h === p || h.olu || h.takim === p.takim || Date.now() < h.korumaBitis) continue;
       if (Math.hypot(h.x - x, h.y - y) <= R + 2) {
-        vur(oda, p, h);
+        vur(oda, p, h, s.hasar);
         return;
       }
     }
   }
 }
 
-function vur(oda, p, h) {
-  h.hp -= HASAR;
+function vur(oda, p, h, hasar) {
+  h.hp -= hasar;
   if (h.hp > 0) return;
   h.hp = 0;
   h.olu = true;
@@ -157,7 +188,7 @@ function vur(oda, p, h) {
   h.olum++;
   p.kill++;
   oda.skor[p.takim]++;
-  yay(oda, { type: "olay", kind: "oldu", katil: p.name, katilTakim: p.takim, kurban: h.name });
+  yay(oda, { type: "olay", kind: "oldu", katil: p.name, katilTakim: p.takim, kurban: h.name, silah: SILAHLAR[p.silah].ad });
   if (oda.skor[p.takim] >= HEDEF_SKOR) {
     oda.durum = "bitti";
     oda.kazanan = p.takim;
@@ -173,8 +204,7 @@ function yeniTur(oda) {
   for (const p of oda.oyuncular.values()) {
     p.kill = 0;
     p.olum = 0;
-    p.mermi = SARJOR;
-    p.sarjEnd = 0;
+    silahSifirla(p);
     spawnAta(p);
   }
   yay(oda, { type: "olay", kind: "yeniTur" });
@@ -189,12 +219,14 @@ function anlik(oda) {
     skor: oda.skor,
     kazanan: oda.kazanan,
     bitisKalan: oda.durum === "bitti" ? Math.max(0, Math.ceil((BITIS_MS - (simdi - oda.bitisZaman)) / 1000)) : 0,
+    pickups: oda.pickups.filter(q => q.aktif).map(q => ({ x: Math.round(q.x), y: Math.round(q.y) })),
     oyuncular: [...oda.oyuncular.values()].map(p => ({
       id: p.id, name: p.name, takim: p.takim,
       x: Math.round(p.x), y: Math.round(p.y), aci: Number(p.aci.toFixed(2)),
       hp: p.hp, olu: p.olu,
       doguma: p.olu ? Math.max(0, Math.ceil((OLUM_MS - (simdi - p.oluZaman)) / 1000)) : 0,
-      kill: p.kill, olum: p.olum, mermi: p.mermi
+      kill: p.kill, olum: p.olum, mermi: p.mermi,
+      silah: p.silah, sarjor: SILAHLAR[p.silah].sarjor, hiz: SILAHLAR[p.silah].hiz
     }))
   });
 }
@@ -206,6 +238,12 @@ setInterval(() => {
     if (oda.durum === "oyun") {
       for (const p of oda.oyuncular.values()) {
         if (p.olu && simdi - p.oluZaman > OLUM_MS) spawnAta(p);
+      }
+    }
+    for (const q of oda.pickups) {
+      if (!q.aktif && simdi >= q.yeniden) {
+        const n = rastgeleBos();
+        q.x = n.x; q.y = n.y; q.aktif = true;
       }
     }
     anlik(oda);
@@ -236,7 +274,12 @@ wss.on("connection", ws => {
         break;
       }
       case "liste": {
-        gonder(ws, { type: "liste", odalar: [...odalar.values()].filter(o => o.oyuncular.size > 0).map(o => ({ kod: o.kod, ad: o.ad, oyuncu: o.oyuncular.size, max: MAX_OYUNCU, durum: o.durum })) });
+        gonder(ws, {
+          type: "liste",
+          odalar: [...odalar.values()].filter(o => o.oyuncular.size > 0).map(o => ({
+            kod: o.kod, ad: o.ad, oyuncu: o.oyuncular.size, max: MAX_OYUNCU, durum: o.durum
+          }))
+        });
         break;
       }
       case "join": {
@@ -270,14 +313,37 @@ wss.on("connection", ws => {
         const ny = sinirla(Number(m.y) || 0, R, DUNYA - R);
         if (!engelde(nx, ny)) { p.x = nx; p.y = ny; }
         p.aci = Number(m.aci) || 0;
+        for (const q of oda.pickups) {
+          if (q.aktif && Math.hypot(q.x - p.x, q.y - p.y) < 24) {
+            q.aktif = false;
+            q.yeniden = Date.now() + PAKET_YENILEME_MS;
+            if (p.hp < CAN) {
+              p.hp = Math.min(CAN, p.hp + PAKET_CAN);
+              bildir(p, "+" + PAKET_CAN + " can paketi");
+            }
+          }
+        }
         break;
       }
       case "shoot": {
         if (p) ates(oda, p, Number(m.aci) || 0);
         break;
       }
+      case "silah": {
+        if (!p || p.olu) break;
+        const ad = SILAH_NO[Number(m.no)];
+        if (!ad) break;
+        p.silah = ad;
+        p.mermi = SILAHLAR[ad].sarjor;
+        p.sarjEnd = 0;
+        bildir(p, SILAHLAR[ad].ad + " seçildi");
+        break;
+      }
       case "reload": {
-        if (p && p.mermi < SARJOR) { p.mermi = SARJOR; p.sarjEnd = 0; }
+        if (p && p.mermi < SILAHLAR[p.silah].sarjor) {
+          p.mermi = SILAHLAR[p.silah].sarjor;
+          p.sarjEnd = 0;
+        }
         break;
       }
       case "chat": {
