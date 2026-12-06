@@ -48,6 +48,22 @@ button.ikincil{background:#2d3340}
 #joystick{left:20px;bottom:20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);touch-action:none;display:none}
 #knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(255,255,255,.4)}
 @media (pointer:coarse){#ates-btn{display:block}#joystick{display:block}}
+
+.logo-btn{position:fixed;top:8px;left:8px;z-index:12;background:rgba(0,0,0,.65);padding:8px 12px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;color:#fff}
+.logo-btn span{color:#e53935}
+#cik-btn{display:none!important}
+.menu-panel{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.menu-panel.aktif{display:flex}
+.menu-kutu{background:#1d212a;border-radius:14px;padding:18px;width:min(92vw,360px);display:flex;flex-direction:column;gap:10px}
+.menu-baslik{font-size:18px;font-weight:800}
+.menu-liste{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.menu-oyuncu{background:#22262f;border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+.menu-oyuncu small{color:#999;font-weight:400;font-size:12px}
+.menu-onay{display:none;flex-direction:column;gap:8px;background:#2a1d1d;padding:10px;border-radius:10px;font-size:14px}
+.menu-satir{display:flex;gap:8px}
+.menu-satir button{flex:1}
+#killfeed{position:fixed;top:300px;right:8px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none;font-size:13px}
+#killfeed div{background:rgba(0,0,0,.6);padding:4px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -72,6 +88,21 @@ button.ikincil{background:#2d3340}
 <!-- Oyun -->
 <div id="oyun" class="ekran">
   <canvas id="tuval"></canvas>
+  <div id="killfeed"></div>
+  <div id="logo-btn" class="logo-btn">robloxgo<span>.</span> ▾</div>
+  <div id="menu-panel" class="menu-panel">
+    <div class="menu-kutu">
+      <div class="menu-baslik">Oyuncular</div>
+      <div id="menu-liste" class="menu-liste"></div>
+      <button id="menu-ana" class="ikincil">Ana ekrana dön</button>
+      <button id="menu-cik">Odadan çık</button>
+      <div id="menu-onay" class="menu-onay">
+        <div>Emin misin? Odadan çıkarılacaksın.</div>
+        <div class="menu-satir"><button id="menu-evet">Evet, çık</button><button id="menu-hayir" class="ikincil">Vazgeç</button></div>
+      </div>
+      <button id="menu-kapat" class="ikincil">Kapat</button>
+    </div>
+  </div>
 
   <div id="sol" class="hud">
     <div class="etiket">Oda: <b id="h-oda"></b></div>
@@ -296,11 +327,12 @@ function mesajIsle(m) {
 
 function snapIsle(m) {
   durum = m.durum; skor = m.skor; kazanan = m.kazanan; bitisKalan = m.bitisKalan;
+  pickups = m.pickups || [];
   const gelen = new Set();
   for (const p of m.oyuncular) {
     gelen.add(p.id);
     if (p.id === myId) {
-      Object.assign(me, { hp: p.hp, olu: p.olu, doguma: p.doguma, kill: p.kill, olum: p.olum, mermi: p.mermi });
+      Object.assign(me, { hp: p.hp, olu: p.olu, doguma: p.doguma, kill: p.kill, olum: p.olum, mermi: p.mermi, sarjor: p.sarjor, hiz: p.hiz, silahAd: SILAH_AD[p.silah] });
       continue;
     }
     let q = players.get(p.id);
@@ -315,6 +347,7 @@ function snapIsle(m) {
 function olayIsle(m) {
   if (m.kind === "oldu") {
     sohbetYaz("", m.katil + " → " + m.kurban + " öldürdü", m.katilTakim);
+    killFeedEkle(m);
   } else if (m.kind === "bitti") {
     bildir((m.kazanan === "kirmizi" ? "Kırmızı" : "Mavi") + " takım kazandı!");
   } else if (m.kind === "yeniTur") {
@@ -326,7 +359,7 @@ function hudGuncelle() {
   $("s-k").textContent = skor.kirmizi;
   $("s-m").textContent = skor.mavi;
   $("h-can").textContent = Math.max(0, me.hp);
-  $("mermi").textContent = "Mermi: " + me.mermi + "/20";
+  $("mermi").textContent = (me.silahAd || "Tabanca") + ": " + me.mermi + "/" + (me.sarjor || 12);
 
   const liste = [{ id: myId, name: myName, takim, kill: me.kill, olum: me.olum, ben: true }];
   for (const p of players.values()) liste.push({ name: p.name, takim: p.takim, kill: p.kill || 0, olum: p.olum || 0 });
@@ -399,7 +432,7 @@ function nisanAcisi() {
 function atesEt(aci) {
   if (me.olu || durum !== "oyun") return;
   const simdi = performance.now();
-  if (simdi - lastAtes < ATES_MS - 10) return;
+  if (simdi - lastAtes < (me.hiz || ATES_MS) - 10) return;
   if (me.mermi <= 0) return;
   lastAtes = simdi;
   me.mermi--;
@@ -443,6 +476,13 @@ function ciz() {
     ctx.stroke();
   }
 
+  for (const q of pickups) {
+    ctx.fillStyle = "#43a047";
+    ctx.beginPath(); ctx.arc(q.x, q.y, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(q.x - 2, q.y - 7, 4, 14);
+    ctx.fillRect(q.x - 7, q.y - 2, 14, 4);
+  }
   for (const p of players.values()) if (!p.olu) karakterCiz(p.x, p.y, p.aci, p.takim, p.name, p.hp, false);
   if (!me.olu) karakterCiz(me.x, me.y, lastAim, takim, myName, me.hp, true);
 
@@ -541,6 +581,59 @@ async function listeYenile() {
 setInterval(() => { if (screens.menu.classList.contains("aktif")) listeYenile(); }, 3000);
 listeYenile();
 
+const SILAH_AD = { tabanca: "Tabanca", smg: "SMG", tufek: "Tüfek" };
+let pickups = [];
+function killFeedEkle(m) {
+  const f = $("killfeed");
+  const d = document.createElement("div");
+  d.textContent = m.katil + " → " + m.kurban + (m.silah ? " (" + m.silah + ")" : "");
+  d.style.color = RENK[m.katilTakim] || "#fff";
+  f.appendChild(d);
+  while (f.children.length > 5) f.firstChild.remove();
+  setTimeout(() => { if (d.parentNode) d.remove(); }, 5000);
+}
+
+// ---------- Logo menüsü ----------
+function menuAc() {
+  const liste = $("menu-liste");
+  liste.innerHTML = "";
+  const hepsi = oyuncuListesi();
+  document.querySelector(".menu-baslik").textContent = "Oyuncular (" + hepsi.length + ")";
+  for (const o of hepsi) {
+    const d = document.createElement("div");
+    d.className = "menu-oyuncu";
+    const a = document.createElement("span");
+    a.textContent = o.ad + (o.ben ? " (sen)" : "");
+    if (o.renk) a.style.color = o.renk;
+    const b = document.createElement("small");
+    b.textContent = o.bilgi || "";
+    d.append(a, b);
+    liste.appendChild(d);
+  }
+  $("menu-onay").style.display = "none";
+  $("menu-panel").classList.add("aktif");
+}
+$("logo-btn").onclick = menuAc;
+$("menu-kapat").onclick = () => $("menu-panel").classList.remove("aktif");
+$("menu-ana").onclick = () => window.parent.postMessage({ type: "ana" }, "*");
+$("menu-cik").onclick = () => { $("menu-onay").style.display = "block"; };
+$("menu-hayir").onclick = () => { $("menu-onay").style.display = "none"; };
+$("menu-evet").onclick = () => { $("menu-panel").classList.remove("aktif"); cik(); };
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape" && screens.oyun.classList.contains("aktif") && document.activeElement !== mesajKutusu) {
+    if ($("menu-panel").classList.contains("aktif")) $("menu-panel").classList.remove("aktif");
+    else menuAc();
+  }
+});
+
+function oyuncuListesi() {
+  const l = [{ ad: myName, ben: true, renk: RENK[takim], bilgi: (me.kill || 0) + " / " + (me.olum || 0) }];
+  for (const p of players.values()) {
+    l.push({ ad: p.name, renk: RENK[p.takim], bilgi: (p.kill || 0) + " / " + (p.olum || 0) });
+  }
+  return l;
+}
+
 // ---------- Klavye / fare ----------
 window.addEventListener("keydown", e => {
   if (document.activeElement === mesajKutusu) return;
@@ -552,6 +645,7 @@ window.addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
   keys[k] = true;
   if (k === "r") gonder({ type: "reload" });
+  if (k === "1" || k === "2" || k === "3") gonder({ type: "silah", no: Number(k) });
   if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) e.preventDefault();
 });
 window.addEventListener("keyup", e => { delete keys[e.key.toLowerCase()]; });
