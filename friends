@@ -1,0 +1,7 @@
+{
+  "app": "robloxgo",
+  "service": "robloxgo-friends",
+  "version": 1,
+  "source": "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/friends",
+  "addressFile": "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/adres-friends.txt"
+}

@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>robloxgo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;font-family:system-ui,Arial,sans-serif}
+.ekran{position:fixed;inset:0;display:none;flex-direction:column}
+.ekran.aktif{display:flex}
+
+.ustcubuk{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 32px;background:#1f1f24;border-bottom:1px solid #2c2c33}
+.logo{font-size:24px;font-weight:800;letter-spacing:-0.5px}
+.logo span{color:#e2231a}
+.ustcubuk .bilgi{font-size:14px;color:#888}
+
+.govde{padding:32px;overflow-y:auto;flex:1}
+.baslik{font-size:20px;font-weight:700;margin-bottom:20px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.kart{background:#24242a;border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.kart:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.resim{height:150px}
+.r1{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#e11d48)}
+.r2{background:linear-gradient(135deg,#16a34a,#65a30d 55%,#ca8a04)}
+.r3{background:linear-gradient(135deg,#dc2626,#1e88e5 55%,#7c3aed)}
+.bilgi-kutu{padding:14px 16px}
+.ad{font-weight:700;font-size:16px}
+.not{font-size:13px;color:#999;margin-top:4px}
+
+.yukleniyor{align-items:center;justify-content:center;background:#0e0e11;gap:20px}
+.yukleniyor .logo{font-size:40px}
+.bar{width:320px;height:8px;background:#2a2a30;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#e2231a;transition:width .2s}
+.yukleniyor p{font-size:14px;color:#999}
+
+.oyun{background:#000}
+.oyun iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.ust{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:10px 16px;pointer-events:none}
+.geri{pointer-events:auto;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.geri:hover{background:rgba(0,0,0,.8)}
+
+.giris{align-items:center;justify-content:center;background:#16161a;padding:24px;overflow-y:auto}
+.glogo{font-size:34px;font-weight:800;margin-bottom:18px}
+.glogo span{color:#e2231a}
+.gkutu{width:100%;max-width:360px;background:#24242a;border-radius:16px;padding:26px 22px;display:flex;flex-direction:column;gap:12px}
+.gkutu h2{font-size:20px;text-align:center;margin-bottom:4px}
+.gkutu input{padding:12px 14px;border-radius:10px;border:1px solid #3a3a42;background:#1b1b20;color:#fff;font-size:16px;outline:none;width:100%}
+.gkutu input:focus{border-color:#e2231a}
+.gana{padding:12px;border:0;border-radius:10px;background:#e2231a;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.gana:disabled{opacity:.5}
+.glink{background:none;border:0;color:#aaa;font-size:14px;cursor:pointer;text-decoration:underline}
+.gmesaj{min-height:18px;font-size:13px;color:#ff8a80;text-align:center}
+.hesap{display:flex;align-items:center;gap:10px;font-size:14px;color:#bbb}
+.hesap b{color:#fff}
+.hesap button{background:#2c2c33;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+
+/* ---------- Arkadaş merkezi ---------- */
+.friend-top-btn,.friend-bell{position:relative;border:1px solid #3a3a45;background:#292932;color:#fff;border-radius:9px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.friend-top-btn:hover,.friend-bell:hover{background:#373743;border-color:#5b5b6b}
+.friend-bell{font-size:17px;line-height:1;padding:7px 10px}
+.fr-badge{position:absolute;right:-6px;top:-7px;min-width:17px;height:17px;border-radius:20px;background:#e2231a;color:#fff;display:none;align-items:center;justify-content:center;font-size:10px;padding:0 4px;border:2px solid #1f1f24}
+.friends-overlay{position:fixed;inset:0;z-index:10000;background:rgba(4,5,9,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+.fr-panel{width:min(720px,100%);max-height:min(760px,92vh);display:flex;flex-direction:column;overflow:hidden;background:#1d1e26;border:1px solid #393b49;border-radius:20px;box-shadow:0 24px 90px rgba(0,0,0,.55);color:#f7f7fb}
+.fr-head{display:flex;align-items:center;justify-content:space-between;padding:19px 22px 15px;border-bottom:1px solid #343642}
+.fr-eyebrow{font-size:10px;letter-spacing:2px;color:#9298a8;font-weight:800}
+.fr-head h2{font-size:23px;margin-top:3px}
+.fr-close{width:34px;height:34px;border:0;border-radius:10px;background:#30323d;color:#fff;font-size:22px;cursor:pointer}
+.fr-tabs{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid #343642;overflow-x:auto}
+.fr-tab{border:1px solid transparent;background:transparent;color:#aeb4c3;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.fr-tab.active{background:#303442;color:#fff;border-color:#454b5e}
+.fr-search-wrap{display:none;gap:8px;padding:13px 16px 4px}
+.fr-search-wrap input{flex:1;min-width:0;background:#11131a;border:1px solid #414452;color:#fff;border-radius:10px;padding:12px;font-size:14px;outline:none}
+.fr-search-wrap input:focus{border-color:#e2231a}
+.fr-search-wrap button{background:#e2231a;color:#fff;border:0;border-radius:10px;padding:0 17px;font-weight:800;cursor:pointer}
+#fr-status{min-height:18px;padding:8px 18px 0;font-size:12px}
+#fr-content{overflow:auto;padding:10px 16px 18px;min-height:180px}
+.fr-card{display:flex;align-items:center;gap:13px;padding:12px;margin:7px 0;background:#252832;border:1px solid #363a48;border-radius:14px;min-width:0}
+.fr-avatar{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;position:relative;border-radius:15px;background:linear-gradient(145deg,#343e57,#202638);border:1px solid #535d75;color:#fff;font-size:20px;font-weight:900;overflow:hidden}
+.fr-avatar i{position:absolute;bottom:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#737987;border:2px solid #252832}
+.fr-card:has(.fr-online) .fr-avatar i{background:#39d98a}
+.fr-user{min-width:0;flex:1}
+.fr-user strong{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr-detail{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px;font-size:11px;color:#aab0bf}
+.fr-state{color:#999faf}
+.fr-online{color:#59df9b}
+.fr-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.fr-primary,.fr-secondary{border:0;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.fr-primary{background:#e2231a;color:#fff}
+.fr-primary:hover{background:#f13a30}
+.fr-secondary{background:#3a3e4b;color:#e4e7ef}
+.fr-secondary:disabled{opacity:.65;cursor:default}
+.fr-empty{padding:38px 18px;text-align:center;color:#969dad;font-size:13px;line-height:1.6}
+.fr-notice{display:flex;gap:12px;padding:13px;margin:7px 0;border:1px solid #383c49;border-radius:12px;background:#252832}
+.fr-notice.fr-unread{border-color:#6e3940;background:#2a252e}
+.fr-notice-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;margin-top:5px;background:#777f90}
+.fr-unread .fr-notice-dot{background:#e2231a;box-shadow:0 0 12px #e2231a}
+.fr-notice strong{font-size:13px}
+.fr-notice p{font-size:12px;color:#c4c8d2;margin:4px 0}
+.fr-notice small{font-size:10px;color:#888f9f}
+.fr-skeleton{background:#222630}
+.fr-shimmer{background:linear-gradient(100deg,#343b4a 20%,#566176 40%,#343b4a 60%);background-size:220% 100%;animation:fr-shimmer 1.25s linear infinite}
+.fr-lines{flex:1;display:grid;gap:8px;max-width:220px}
+.fr-lines i,.fr-skel-btn{height:9px;border-radius:8px;background:linear-gradient(100deg,#343b49 20%,#555f73 45%,#343b49 70%);background-size:220% 100%;animation:fr-shimmer 1.25s linear infinite}
+.fr-lines i:last-child{width:62%}
+.fr-skel-btn{width:88px;height:28px}
+@keyframes fr-shimmer{to{background-position-x:-220%}}
+@media(max-width:560px){.friends-overlay{padding:0;align-items:stretch}.fr-panel{width:100%;max-height:100%;height:100%;border-radius:0;border:0}.fr-head{padding:calc(env(safe-area-inset-top,0px) + 15px) 16px 13px}.fr-tabs{padding:10px}.fr-card{gap:9px;padding:10px}.fr-avatar{width:42px;height:42px;flex-basis:42px}.fr-actions{max-width:118px}.fr-primary,.fr-secondary{padding:7px 8px;font-size:10px}.friend-top-btn{padding:7px 8px;font-size:11px}.friend-bell{padding:7px 8px}}
+
+</style>
+</head>
+<body>
+
+<section id="giris" class="ekran giris aktif">
+  <div class="glogo">robloxgo<span>.</span></div>
+  <form id="g-form" class="gkutu">
+    <h2 id="g-baslik">Giriş yap</h2>
+    <input id="g-ad" placeholder="Kullanıcı adı" maxlength="14" autocomplete="username" autocapitalize="off" spellcheck="false">
+    <input id="g-sifre" type="password" placeholder="Şifre" maxlength="64" autocomplete="current-password">
+    <input id="g-sifre2" type="password" placeholder="Şifre (tekrar)" maxlength="64" autocomplete="new-password" hidden>
+    <button id="g-gonder" class="gana" type="submit">Giriş yap</button>
+    <div id="g-mesaj" class="gmesaj"></div>
+    <button id="g-degistir" class="glink" type="button">Hesabın yok mu? Kayıt ol</button>
+  </form>
+</section>
+
+<section id="ana" class="ekran">
+  <div class="ustcubuk">
+    <div class="logo">robloxgo<span>.</span></div>
+    <div class="hesap"><b id="kullanici"></b><button id="arkadaslar-ac" class="friend-top-btn" type="button">Arkadaşlar</button><button id="bildirim-ac" class="friend-bell" type="button" aria-label="Bildirimler">🔔<span id="fr-unread-count" class="fr-badge"></span></button><button id="cikis" type="button">Çıkış</button></div>
+  </div>
+  <div class="govde">
+    <div class="baslik">Oyunlar</div>
+    <div class="izgara">
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game1">
+        <div class="resim r1"></div>
+        <div class="bilgi-kutu"><div class="ad">Oyun 1</div><div class="not">Zombi dalgası</div></div>
+      </div>
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game2">
+        <div class="resim r2"></div>
+        <div class="bilgi-kutu"><div class="ad">Oyun 2</div><div class="not">RP - şehir hayatı</div></div>
+      </div>
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"><div class="resim r3"></div><div class="bilgi-kutu"><div class="ad">Oyun 3</div><div class="not">PvP takım savaşı</div></div>
+    </div>
+  </div>
+</section>
+
+
+<div id="friends-overlay" class="friends-overlay" aria-hidden="true">
+  <section class="fr-panel" role="dialog" aria-modal="true" aria-label="Arkadaşlar">
+    <div class="fr-head">
+      <div><div class="fr-eyebrow">ROBLOXGO / SOCIAL</div><h2>Arkadaşlar <small style="font-size:13px;color:#9ba2b2;font-weight:600">· <span id="fr-count">0</span></small></h2></div>
+      <button id="fr-close" class="fr-close" type="button" aria-label="Kapat">×</button>
+    </div>
+    <nav class="fr-tabs">
+      <button class="fr-tab active" data-fr-tab="friends" type="button">Arkadaşlar</button>
+      <button class="fr-tab" data-fr-tab="requests" type="button">İstekler</button>
+      <button class="fr-tab" data-fr-tab="search" type="button">Oyuncu ara</button>
+      <button class="fr-tab" data-fr-tab="notifications" type="button">Bildirimler</button>
+    </nav>
+    <div id="fr-search-wrap" class="fr-search-wrap">
+      <input id="fr-search-input" maxlength="24" autocomplete="off" placeholder="Kullanıcı adı ara...">
+      <button id="fr-search-button" type="button">Ara</button>
+    </div>
+    <div id="fr-status"></div>
+    <div id="fr-content"><div class="fr-empty">Arkadaş listesi yükleniyor...</div></div>
+  </section>
+</div>
+
+<section id="yukleniyor" class="ekran yukleniyor">
+  <div class="logo">robloxgo<span>.</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <p>Yükleniyor...</p>
+</section>
+
+<section id="oyun" class="ekran oyun">
+  <iframe id="cerceve" title="Oyun" sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups"></iframe>
+
+</section>
+
+<script type="module">
+function $(id) { return document.getElementById(id); }
+const ekranlar = { giris: $("giris"), ana: $("ana"), yukleniyor: $("yukleniyor"), oyun: $("oyun") };
+function ekran(ad) { for (const k in ekranlar) ekranlar[k].classList.toggle("aktif", k === ad); }
+
+async function oyunAc(url, friendCode = "") {
+  ekran("yukleniyor");
+  const bar = $("bar");
+  let p = 0;
+  bar.style.width = "0%";
+  const zamanlayici = setInterval(() => { p = Math.min(p + 6, 90); bar.style.width = p + "%"; }, 150);
+
+  const istek = fetch(url + "?t=" + Date.now(), { cache: "no-store" }).then(r => {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.text();
+  });
+  const sonuc = await Promise.allSettled([istek, new Promise(r => setTimeout(r, 2000))]);
+  clearInterval(zamanlayici);
+  bar.style.width = "100%";
+
+  if (sonuc[0].status === "fulfilled") {
+    aktifUrl = url;
+    pendingFriendJoinCode = friendCode || "";
+    currentGameId = friendsGameIdFromUrl(url);
+    currentRoomCode = null;
+    friendsPresence(currentGameId, null);
+    $("cerceve").srcdoc = oyunaKimlikEkle(sonuc[0].value, currentGameId);
+    ekran("oyun");
+  } else {
+    ekran("ana");
+    alert("Oyun yüklenemedi. Oyun şu an kapalı olabilir veya internet bağlantın yok.");
+  }
+}
+
+let aktifUrl = "";
+let bekleyenOturum = null;
+try { const s0 = JSON.parse(localStorage.getItem("rbx_oturum") || "null"); if (s0 && s0.url) bekleyenOturum = s0.veri || null; } catch (_) {}
+$("cerceve").addEventListener("load", () => {
+  if (bekleyenOturum) {
+    $("cerceve").contentWindow.postMessage({ type: "oturum", veri: bekleyenOturum }, "*");
+    bekleyenOturum = null;
+  }
+  if (pendingFriendJoinCode) {
+    const code = pendingFriendJoinCode;
+    pendingFriendJoinCode = "";
+    setTimeout(() => {
+      if ($("cerceve").contentWindow) $("cerceve").contentWindow.postMessage({ type: "friendJoin", code }, "*");
+    }, 120);
+  }
+});
+window.addEventListener("message", e => {
+  if (!e.data) return;
+  if (e.data.type === "oturumKaydet") localStorage.setItem("rbx_oturum", JSON.stringify({ url: aktifUrl, veri: e.data.veri }));
+  if (e.data.type === "oturumSil" || e.data.type === "ana") localStorage.removeItem("rbx_oturum");
+});
+
+document.querySelectorAll(".kart").forEach(k => {
+  k.addEventListener("click", () => oyunAc(k.dataset.url));
+});
+
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "ana") { $("cerceve").srcdoc = ""; ekran("ana"); }
+});
+
+// ---------- Hesap: kullanıcı adı + şifre (Firebase'e kaydedilir; mail / Google yok) ----------
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, onIdTokenChanged, createUserWithEmailAndPassword,
+         signInWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyAFZWYdn2e5kiW3GKMgxiLg3dLumEX18XU",
+  authDomain: "robloxgo-e32ee.firebaseapp.com",
+  projectId: "robloxgo-e32ee",
+  storageBucket: "robloxgo-e32ee.firebasestorage.app",
+  messagingSenderId: "253952550476",
+  appId: "1:253952550476:web:e59168182e0a612a79b6e9"
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+auth.languageCode = "tr";
+
+const AD_KURAL = /^[A-Za-z0-9_çğıöşüÇĞİÖŞÜ]{3,14}$/;
+const TR = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", Ç: "c", Ğ: "g", İ: "i", I: "i", Ö: "o", Ş: "s", Ü: "u" };
+// Firebase e-posta ister; kullanıcı adından sahte bir adres üretilir. Hiçbir yere mail gitmez.
+function eposta(ad) { return ad.replace(/[çğıöşüÇĞİÖŞÜI]/g, c => TR[c]).toLowerCase() + "@robloxgo.app"; }
+const HATALAR = {
+  "auth/email-already-in-use": "Bu kullanıcı adı alınmış.",
+  "auth/invalid-credential": "Kullanıcı adı veya şifre yanlış.",
+  "auth/wrong-password": "Kullanıcı adı veya şifre yanlış.",
+  "auth/user-not-found": "Kullanıcı adı veya şifre yanlış.",
+  "auth/weak-password": "Şifre en az 6 karakter olmalı.",
+  "auth/too-many-requests": "Çok fazla deneme yaptın. Biraz bekle.",
+  "auth/network-request-failed": "İnternet bağlantısı yok.",
+  "auth/operation-not-allowed": "Firebase'de Email/Password girişi kapalı. Konsoldan aç."
+};
+
+let jeton = "", hesapAdi = "", kayitModu = false, kayitYapiliyor = false;
+
+function mesaj(m) { $("g-mesaj").textContent = m || ""; }
+function modAyarla(kayit) {
+  kayitModu = kayit;
+  $("g-baslik").textContent = kayit ? "Hesap oluştur" : "Giriş yap";
+  $("g-gonder").textContent = kayit ? "Kayıt ol" : "Giriş yap";
+  $("g-sifre2").hidden = !kayit;
+  $("g-sifre").autocomplete = kayit ? "new-password" : "current-password";
+  $("g-degistir").textContent = kayit ? "Hesabın var mı? Giriş yap" : "Hesabın yok mu? Kayıt ol";
+  mesaj("");
+}
+function oyunaKimlikEkle(html, gameId) {
+  // Oyun içindeki kimlik jetonunu ekler, oda kodunu ana menüye bildirir ve arkadaş davetini odaya aktarır.
+  const kod = "<script>(function(){var K=" + JSON.stringify(jeton) + ";var GAME=" + JSON.stringify(gameId) + ";" +
+    "var NativeWS=window.WebSocket;var NativeSend=NativeWS.prototype.send;" +
+    "NativeWS.prototype.send=function(d){try{if(typeof d==='string'){var m=JSON.parse(d);" +
+    "if(m&&(m.type==='create'||m.type==='join'||m.type==='rejoin')){m.kimlik=K;d=JSON.stringify(m);}}}catch(e){}return NativeSend.call(this,d);};" +
+    "function WrappedWS(url,protocols){var s=protocols===undefined?new NativeWS(url):new NativeWS(url,protocols);" +
+    "s.addEventListener('message',function(ev){try{var m=JSON.parse(ev.data);" +
+    "if(m&&((m.type==='joined'&&m.code)||(m.type==='katıldı'&&m.kod))){parent.postMessage({type:'rbxgo-game-joined',gameId:GAME,roomCode:String(m.code||m.kod).toUpperCase()},'*');}}catch(e){}});return s;}" +
+    "WrappedWS.prototype=NativeWS.prototype;try{Object.setPrototypeOf(WrappedWS,NativeWS);}catch(e){}window.WebSocket=WrappedWS;" +
+    "addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.type!=='friendJoin')return;" +
+    "var c=String(e.data.code||'').toUpperCase();if(!/^[A-Z0-9]{5}$/.test(c))return;" +
+    "var input=document.getElementById('kod');var btn=document.getElementById('katil-btn');" +
+    "if(input&&btn){input.value=c;input.dispatchEvent(new Event('input',{bubbles:true}));btn.click();}});" +
+    "addEventListener('message',function(e){if(e.source===parent&&e.data&&e.data.t==='kimlik')K=e.data.v;});" +
+    "})();<\/script>";
+  return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + kod) : kod + html;
+}
+function devamEt() {
+  $("kullanici").textContent = hesapAdi;
+  try {
+    const s = JSON.parse(localStorage.getItem("rbx_oturum") || "null");
+    if (s && s.url) return oyunAc(s.url);
+  } catch (_) {}
+  ekran("ana");
+}
+async function oturumKur(u) {
+  jeton = await u.getIdToken();
+  hesapAdi = u.displayName || u.email.split("@")[0];
+  $("g-form").reset(); mesaj("");
+  devamEt();
+}
+
+$("g-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const ad = $("g-ad").value.trim(), sifre = $("g-sifre").value;
+  if (!AD_KURAL.test(ad)) return mesaj("Kullanıcı adı 3-14 karakter olmalı (harf, rakam, _).");
+  if (sifre.length < 6) return mesaj("Şifre en az 6 karakter olmalı.");
+  if (kayitModu && sifre !== $("g-sifre2").value) return mesaj("Şifreler aynı değil.");
+  $("g-gonder").disabled = true; mesaj("Bekle...");
+  try {
+    if (kayitModu) {
+      kayitYapiliyor = true;
+      const k = await createUserWithEmailAndPassword(auth, eposta(ad), sifre);
+      try { await updateProfile(k.user, { displayName: ad }); } catch (_) {}
+      try { await setDoc(doc(db, "users", k.user.uid), { ad, olusturma: serverTimestamp() }); } catch (x) { console.warn("Profil kaydedilemedi:", x); }
+      kayitYapiliyor = false;
+      await oturumKur(k.user);
+    } else {
+      await signInWithEmailAndPassword(auth, eposta(ad), sifre);
+    }
+  } catch (x) {
+    kayitYapiliyor = false;
+    mesaj(HATALAR[x.code] || "Hata: " + (x.code || x.message));
+  }
+  $("g-gonder").disabled = false;
+});
+$("g-degistir").addEventListener("click", () => modAyarla(!kayitModu));
+$("cikis").addEventListener("click", () => signOut(auth));
+
+// Giriş durumu: açılışta kayıtlı oturum varsa otomatik girer
+onAuthStateChanged(auth, u => {
+  if (kayitYapiliyor) return;
+  if (!u) {
+    jeton = ""; hesapAdi = ""; bekleyenOturum = null;
+    try { localStorage.removeItem("rbx_oturum"); } catch (_) {}
+    $("cerceve").srcdoc = "";
+    modAyarla(false);
+    ekran("giris");
+    return;
+  }
+  oturumKur(u);
+});
+
+// Jeton her saat yenilenir; açık oyuna da yeni jeton gönderilir
+async function jetonuYenile(u) {
+  if (!u) return;
+  jeton = await u.getIdToken();
+  const f = $("cerceve");
+  if (f.contentWindow) f.contentWindow.postMessage({ t: "kimlik", v: jeton }, "*");
+}
+onIdTokenChanged(auth, jetonuYenile);
+setInterval(() => jetonuYenile(auth.currentUser), 20 * 60 * 1000);
+// robloxgo arkadaş merkezi - pc/android ortak istemci kodu
+const FRIENDS_MANIFEST_URL = "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/friends";
+const FRIENDS_ADDRESS_URL = "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/adres-friends.txt";
+let friendsApiBase = "";
+let friendsData = { friends: [], requests: [], notifications: [], unread: 0 };
+let friendsTab = "friends";
+let friendsStartedFor = "";
+let friendsHeartbeatTimer = null;
+let friendsSearchTimer = null;
+let pendingFriendJoinCode = "";
+let currentGameId = null;
+let currentRoomCode = null;
+
+function friendsEscape(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+function friendsGameName(id) {
+  return ({ game1: "Zombi dalgası", game2: "RP - şehir hayatı", game3: "PvP takım savaşı" })[id] || "Oyun";
+}
+function friendsGameUrl(id) {
+  return ({
+    game1: "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game1",
+    game2: "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game2",
+    game3: "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"
+  })[id] || "";
+}
+function friendsGameIdFromUrl(url) {
+  if (/\/game1(?:\?|$)/.test(url)) return "game1";
+  if (/\/game2(?:\?|$)/.test(url)) return "game2";
+  if (/\/game3(?:\?|$)/.test(url)) return "game3";
+  return null;
+}
+
+async function friendsResolveApi() {
+  const manifestResponse = await fetch(FRIENDS_MANIFEST_URL + "?t=" + Date.now(), { cache: "no-store" });
+  if (!manifestResponse.ok) throw new Error("Arkadaş kaynağı GitHub üzerinden doğrulanamadı (" + manifestResponse.status + ").");
+  const manifestUrl = new URL(manifestResponse.url);
+  if (manifestUrl.origin !== "https://raw.githubusercontent.com" || manifestUrl.pathname !== "/scpyedektr/robloxgo/main/friends") {
+    throw new Error("Arkadaş dosyasının kaynağı güvenilir değil.");
+  }
+  const manifest = await manifestResponse.json();
+  if (manifest.app !== "robloxgo" || manifest.service !== "robloxgo-friends" || manifest.version !== 1 ||
+      manifest.source !== FRIENDS_MANIFEST_URL || manifest.addressFile !== FRIENDS_ADDRESS_URL) {
+    throw new Error("Arkadaş dosyasının sürüm veya kaynak bilgisi doğrulanamadı.");
+  }
+  const addressResponse = await fetch(manifest.addressFile + "?t=" + Date.now(), { cache: "no-store" });
+  if (!addressResponse.ok) throw new Error("Arkadaş sunucusu adresi alınamadı.");
+  const addressUrl = new URL(addressResponse.url);
+  if (addressUrl.origin !== "https://raw.githubusercontent.com" || addressUrl.pathname !== "/scpyedektr/robloxgo/main/adres-friends.txt") {
+    throw new Error("Sunucu adresinin kaynağı doğrulanamadı.");
+  }
+  const address = (await addressResponse.text()).trim();
+  if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/i.test(address)) {
+    throw new Error("GitHub'daki arkadaş sunucusu adresi geçersiz veya henüz yayınlanmamış.");
+  }
+  const healthResponse = await fetch(address + "/health", { cache: "no-store" });
+  if (!healthResponse.ok) throw new Error("Arkadaş sunucusuna ulaşılamadı.");
+  const health = await healthResponse.json();
+  if (health.service !== "robloxgo-friends" || health.version !== 1 || health.ok !== true) {
+    throw new Error("Bağlanılan sunucunun kimliği doğrulanamadı.");
+  }
+  return address;
+}
+
+async function friendsApi(path, method = "GET", body = null) {
+  if (!friendsApiBase) friendsApiBase = await friendsResolveApi();
+  const user = auth.currentUser;
+  if (!user) throw new Error("Arkadaşlar için önce giriş yapmalısın.");
+  const token = await user.getIdToken();
+  const options = {
+    method,
+    cache: "no-store",
+    headers: { Authorization: "Bearer " + token }
+  };
+  if (body !== null) {
+    options.headers["Content-Type"] = "application/json";
+    options.body = JSON.stringify(body);
+  }
+  const response = await fetch(friendsApiBase + path, options);
+  let result = {};
+  try { result = await response.json(); } catch (_) {}
+  if (!response.ok || result.ok === false) throw new Error(result.error || "Arkadaş isteği tamamlanamadı.");
+  return result;
+}
+
+function friendsShowStatus(message, bad = false) {
+  const el = $("fr-status");
+  if (!el) return;
+  el.textContent = message || "";
+  el.style.color = bad ? "#ff8d8d" : "#a9b3c5";
+}
+function friendsSetLoading() {
+  const el = $("fr-content");
+  if (!el) return;
+  el.innerHTML = Array.from({ length: 3 }, () =>
+    '<div class="fr-card fr-skeleton"><div class="fr-avatar fr-shimmer"><span> </span></div><div class="fr-lines"><i></i><i></i></div><div class="fr-skel-btn"></div></div>'
+  ).join("");
+}
+function friendsAvatar(name) {
+  const first = friendsEscape((String(name || "O").trim().charAt(0) || "O").toLocaleUpperCase("tr-TR"));
+  return '<div class="fr-avatar"><span>' + first + '</span><i></i></div>';
+}
+function friendsCard(p, actions, detail) {
+  const online = p.online ? '<span class="fr-state fr-online">Çevrimiçi</span>' : '<span class="fr-state">Çevrimdışı</span>';
+  return '<article class="fr-card">' + friendsAvatar(p.name) +
+    '<div class="fr-user"><strong>' + friendsEscape(p.name) + '</strong><div class="fr-detail">' + online + (detail ? '<span>' + friendsEscape(detail) + '</span>' : '') + '</div></div>' +
+    '<div class="fr-actions">' + actions + '</div></article>';
+}
+function friendsRender() {
+  const el = $("fr-content");
+  if (!el) return;
+  let html = "";
+  if (friendsTab === "friends") {
+    if (!friendsData.friends.length) html = '<div class="fr-empty">Henüz arkadaşın yok. Oyuncu ara ve arkadaşlık isteği gönder.</div>';
+    else html = friendsData.friends.map(p => {
+      const presence = p.presence && p.presence.gameId && p.presence.roomCode;
+      const detail = presence ? friendsGameName(p.presence.gameId) + " • Oda " + p.presence.roomCode : "";
+      const join = presence ? '<button class="fr-primary" data-fr-action="join" data-uid="' + friendsEscape(p.uid) + '">Oyuna Katıl</button>' : "";
+      return friendsCard(p, join + '<button class="fr-secondary" data-fr-action="remove" data-uid="' + friendsEscape(p.uid) + '">Kaldır</button>', detail);
+    }).join("");
+  } else if (friendsTab === "requests") {
+    if (!friendsData.requests.length) html = '<div class="fr-empty">Bekleyen arkadaşlık isteğin yok.</div>';
+    else html = friendsData.requests.map(p => friendsCard(p,
+      '<button class="fr-primary" data-fr-action="accept" data-uid="' + friendsEscape(p.uid) + '">Kabul et</button>' +
+      '<button class="fr-secondary" data-fr-action="reject" data-uid="' + friendsEscape(p.uid) + '">Reddet</button>', "Arkadaşlık isteği")).join("");
+  } else if (friendsTab === "notifications") {
+    if (!friendsData.notifications.length) html = '<div class="fr-empty">Henüz bildirimin yok.</div>';
+    else html = friendsData.notifications.map(n =>
+      '<article class="fr-notice ' + (n.read ? "" : "fr-unread") + '"><div class="fr-notice-dot"></div><div><strong>' + friendsEscape(n.title) + '</strong><p>' + friendsEscape(n.text) + '</p><small>' + new Date(n.createdAt).toLocaleString("tr-TR") + '</small></div></article>'
+    ).join("");
+  } else if (friendsTab === "search") {
+    html = '<div class="fr-empty">Kullanıcı adı yazarak oyuncu ara. Arama, bu arkadaşlık servisini en az bir kez açmış hesapları gösterir.</div>';
+  }
+  el.innerHTML = html;
+  const friendsCount = $("fr-count");
+  if (friendsCount) friendsCount.textContent = String(friendsData.friends.length);
+  const unread = $("fr-unread-count");
+  if (unread) {
+    unread.textContent = friendsData.unread ? String(friendsData.unread) : "";
+    unread.style.display = friendsData.unread ? "inline-flex" : "none";
+  }
+}
+function friendsRenderSearch(results) {
+  const el = $("fr-content");
+  if (!el) return;
+  if (!results.length) {
+    el.innerHTML = '<div class="fr-empty">Bu isimle eşleşen oyuncu bulunamadı. Oyuncunun arkadaşlar sistemini en az bir kez açmış olması gerekir.</div>';
+    return;
+  }
+  el.innerHTML = results.map(p => {
+    let action = "";
+    if (p.relation === "friend") action = '<button class="fr-secondary" disabled>Arkadaşınız</button>';
+    else if (p.relation === "pending") action = '<button class="fr-secondary" disabled>İstek gönderildi</button>';
+    else if (p.relation === "incoming") action = '<button class="fr-primary" data-fr-action="goto-requests">İsteği görüntüle</button>';
+    else action = '<button class="fr-primary" data-fr-action="add" data-uid="' + friendsEscape(p.uid) + '">Ekle</button>';
+    return friendsCard(p, action, "Oyuncu ara");
+  }).join("");
+}
+async function friendsRefresh(showLoading = false) {
+  if (showLoading) friendsSetLoading();
+  try {
+    friendsData = await friendsApi("/api/snapshot");
+    friendsRender();
+    friendsShowStatus("");
+  } catch (e) {
+    friendsShowStatus(e.message, true);
+    const content = $("fr-content");
+    if (content && showLoading) content.innerHTML = '<div class="fr-empty">Arkadaş listesi yüklenemedi.</div>';
+  }
+}
+async function friendsPresence(gameId = null, roomCode = null) {
+  if (!friendsApiBase || !auth.currentUser) return;
+  try { await friendsApi("/api/presence", "POST", { gameId, roomCode }); } catch (_) {}
+}
+async function friendsStart() {
+  if (!auth.currentUser) return;
+  const uid = auth.currentUser.uid;
+  if (friendsStartedFor === uid && friendsApiBase) return;
+  friendsStartedFor = uid;
+  friendsShowStatus("Arkadaş kaynağı doğrulanıyor...");
+  try {
+    friendsApiBase = await friendsResolveApi();
+    await friendsRefresh(true);
+    await friendsPresence(currentGameId, currentRoomCode);
+    if (friendsHeartbeatTimer) clearInterval(friendsHeartbeatTimer);
+    friendsHeartbeatTimer = setInterval(() => {
+      friendsPresence(currentGameId, currentRoomCode);
+      if ($("friends-overlay") && $("friends-overlay").style.display === "flex") friendsRefresh(false);
+    }, 20000);
+    friendsShowStatus("");
+  } catch (e) {
+    friendsApiBase = "";
+    friendsShowStatus(e.message, true);
+  }
+}
+function friendsStop() {
+  if (friendsHeartbeatTimer) clearInterval(friendsHeartbeatTimer);
+  friendsHeartbeatTimer = null;
+  friendsStartedFor = "";
+  friendsApiBase = "";
+  friendsData = { friends: [], requests: [], notifications: [], unread: 0 };
+  currentGameId = null;
+  currentRoomCode = null;
+  const overlay = $("friends-overlay");
+  if (overlay) overlay.style.display = "none";
+}
+function friendsSelectTab(tab) {
+  friendsTab = tab;
+  document.querySelectorAll("[data-fr-tab]").forEach(b => b.classList.toggle("active", b.dataset.frTab === tab));
+  const search = $("fr-search-wrap");
+  if (search) search.style.display = tab === "search" ? "flex" : "none";
+  friendsRender();
+  if (tab === "notifications" && friendsApiBase && friendsData.unread) {
+    friendsApi("/api/notifications/read", "POST", {}).then(() => {
+      friendsData.unread = 0;
+      friendsData.notifications.forEach(n => { n.read = true; });
+      friendsRender();
+    }).catch(() => {});
+  }
+}
+async function friendsOpen(tab = "friends") {
+  const overlay = $("friends-overlay");
+  if (!overlay) return;
+  overlay.style.display = "flex";
+  if (!friendsApiBase) await friendsStart();
+  friendsSelectTab(tab);
+  await friendsRefresh(true);
+}
+async function friendsSearch() {
+  const q = $("fr-search-input").value.trim();
+  if (q.length < 2) {
+    $("fr-content").innerHTML = '<div class="fr-empty">Aramak için en az 2 karakter yaz.</div>';
+    return;
+  }
+  friendsSetLoading();
+  try {
+    const data = await friendsApi("/api/search?q=" + encodeURIComponent(q));
+    friendsRenderSearch(data.results || []);
+    friendsShowStatus("");
+  } catch (e) { friendsShowStatus(e.message, true); }
+}
+async function friendsAction(action, uid) {
+  try {
+    if (action === "add") await friendsApi("/api/request", "POST", { targetUid: uid });
+    else if (action === "accept" || action === "reject") await friendsApi("/api/respond", "POST", { fromUid: uid, action });
+    else if (action === "remove") {
+      if (!confirm("Bu oyuncuyu arkadaş listesinden kaldırmak istiyor musun?")) return;
+      await friendsApi("/api/remove", "POST", { targetUid: uid });
+    } else if (action === "goto-requests") return friendsSelectTab("requests");
+    await friendsRefresh(false);
+    if (friendsTab === "search") await friendsSearch();
+  } catch (e) { friendsShowStatus(e.message, true); }
+}
+async function friendsJoin(uid) {
+  const friend = friendsData.friends.find(p => p.uid === uid);
+  if (!friend || !friend.online || !friend.presence || !friend.presence.gameId || !friend.presence.roomCode) {
+    friendsShowStatus("Arkadaşın şu anda katılabileceğin bir oyunda görünmüyor.", true);
+    return;
+  }
+  if (friend.presence.gameId === "game3") {
+    friendsShowStatus("PvP oyununun yüklediğin projedeki sunucu dosyası hatalı. PvP düzeltilmeden bu odaya katılma çalışmaz.", true);
+    return;
+  }
+  const url = friendsGameUrl(friend.presence.gameId);
+  if (!url) return friendsShowStatus("Bu oyun için bağlantı bulunamadı.", true);
+  pendingFriendJoinCode = friend.presence.roomCode;
+  $("friends-overlay").style.display = "none";
+  await oyunAc(url, friend.presence.roomCode);
+}
+
+$("arkadaslar-ac").addEventListener("click", () => friendsOpen("friends"));
+$("bildirim-ac").addEventListener("click", () => friendsOpen("notifications"));
+$("fr-close").addEventListener("click", () => { $("friends-overlay").style.display = "none"; });
+$("friends-overlay").addEventListener("click", e => {
+  if (e.target === $("friends-overlay")) $("friends-overlay").style.display = "none";
+});
+document.querySelectorAll("[data-fr-tab]").forEach(b => b.addEventListener("click", () => friendsSelectTab(b.dataset.frTab)));
+$("fr-search-button").addEventListener("click", friendsSearch);
+$("fr-search-input").addEventListener("keydown", e => { if (e.key === "Enter") friendsSearch(); });
+$("fr-search-input").addEventListener("input", () => {
+  clearTimeout(friendsSearchTimer);
+  friendsSearchTimer = setTimeout(() => {
+    if (friendsTab === "search" && $("fr-search-input").value.trim().length >= 2) friendsSearch();
+  }, 350);
+});
+$("fr-content").addEventListener("click", e => {
+  const button = e.target.closest("[data-fr-action]");
+  if (!button || button.disabled) return;
+  const action = button.dataset.frAction;
+  const uid = button.dataset.uid;
+  if (action === "join") friendsJoin(uid);
+  else friendsAction(action, uid);
+});
+
+// Arkadaş sistemi açılışta kaynağı doğrular ve hesabı çevrimiçi kaydeder.
+onAuthStateChanged(auth, user => {
+  if (user) friendsStart();
+  else friendsStop();
+});
+
+// Ana menüden açılan oyunun oda kodunu yakalar; arkadaşlar bu kodla aynı odaya katılır.
+window.addEventListener("message", e => {
+  if (e.source !== $("cerceve").contentWindow || !e.data) return;
+  if (e.data.type === "rbxgo-game-joined") {
+    currentGameId = e.data.gameId || friendsGameIdFromUrl(aktifUrl);
+    currentRoomCode = String(e.data.roomCode || "").toUpperCase();
+    friendsPresence(currentGameId, currentRoomCode);
+  }
+  if (e.data.type === "ana" || e.data.type === "oturumSil") {
+    currentGameId = null;
+    currentRoomCode = null;
+    friendsPresence(null, null);
+  }
+});
+
+</script>
+</body>
+</html>
