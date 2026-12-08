@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-wss://dip-rely-asks-weekly.trycloudflare.com
-=======
-wss://regime-add-logan-aluminum.trycloudflare.com
->>>>>>> 362ab72579594e740358e63f5e6507726e72a368
+wss://dip-rely-asks-weekly.trycloudflare.com 

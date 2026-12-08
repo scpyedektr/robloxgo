@@ -1,5 +1,1 @@
-<<<<<<< HEAD
 wss://lonely-magazine-enjoying-circular.trycloudflare.com
-=======
-wss://administered-ideas-joint-aim.trycloudflare.com
->>>>>>> 362ab72579594e740358e63f5e6507726e72a368
