@@ -59,8 +59,7 @@ function githubaYaz() {
 }
 
 function adresiGuncelle(oyun, httpsUrl) {
-  const wssUrl = httpsUrl.replace("https://", "wss://");
-  fs.writeFileSync(path.join(DIR, oyun.adres), wssUrl);
+  fs.writeFileSync(path.join(DIR, oyun.adres), httpsUrl);
   bekleyen = true;
   log("[" + oyun.etiket + "] Yeni adres:", wssUrl);
   githubaYaz();
