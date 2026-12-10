@@ -22,6 +22,7 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px}
 .r2{background:linear-gradient(135deg,#16a34a,#65a30d 55%,#ca8a04)}
 .r3{background:linear-gradient(135deg,#dc2626,#1e88e5 55%,#7c3aed)}
 .r4{background:linear-gradient(135deg,#f59e0b,#ef4444 55%,#8b5cf6)}
+.r5{background:linear-gradient(135deg,#1a0000,#7a0c0c 55%,#000)}
 .bilgi{padding:12px 14px}
 .ad{font-weight:700;font-size:16px}
 .not{font-size:12px;color:#999;margin-top:4px}
@@ -107,6 +108,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
         <div class="bilgi"><div class="ad">Oyun 2</div><div class="not">RP - şehir hayatı</div></div>
       </div>
       <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"><div class="resim r3"></div><div class="bilgi"><div class="ad">Oyun 3</div><div class="not">PvP takım savaşı</div></div></div>
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game4"><div class="resim r5"></div><div class="bilgi"><div class="ad">Oyun 4</div><div class="not">Korku · labirentte hayatta kal</div></div></div>
       <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/studio"><div class="resim r4"></div><div class="bilgi"><div class="ad">Studio</div><div class="not">2D oyun yap: blok, script, takım</div></div></div>
     </div>
   </div>
@@ -165,6 +167,12 @@ async function oyunAc(url) {
 
 document.querySelectorAll(".kart").forEach(k => {
   k.addEventListener("click", () => oyunAc(k.dataset.url));
+});
+
+// Oyun yüklenince giriş yapmış kullanıcının adını oyuna bildir
+$("cerceve").addEventListener("load", () => {
+  const ad = $("kullaniciAdi").textContent;
+  if (ad) $("cerceve").contentWindow.postMessage({ t: "robloxgo-kullanici", ad }, "*");
 });
 
 window.addEventListener("message", e => {
