@@ -1,6 +1,7 @@
 // robloxgo - iki oyun sunucusunu ve tünellerini otomatik çalıştırır, adresleri GitHub'a yazar
 // Zombi oyunu: server.js (port 8080) -> adres.txt
 // RP oyunu:   rp-sunucu.js (port 8081) -> adres-rp.txt
+// Korku:      horror-sunucu.js (port 8083) -> adres-horror.txt
 // Tüm olaylar yayin-log.txt dosyasına yazılır.
 const { spawn, execSync } = require("child_process");
 const fs = require("fs");
@@ -12,7 +13,8 @@ const LOG = path.join(DIR, "yayin-log.txt");
 const OYUNLAR = [
   { etiket: "zombi", dosya: "server.js", port: 8080, adres: "adres.txt" },
   { etiket: "rp", dosya: "rp-sunucu.js", port: 8081, adres: "adres-rp.txt" },
-  { etiket: "pvp", dosya: "pvp-sunucu.js", port: 8082, adres: "adres-pvp.txt" }
+  { etiket: "pvp", dosya: "pvp-sunucu.js", port: 8082, adres: "adres-pvp.txt" },
+  { etiket: "korku", dosya: "horror-sunucu.js", port: 8083, adres: "adres-horror.txt" }
 ];
 
 function log(...args) {
