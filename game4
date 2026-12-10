@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>robloxgo - Korku</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#06060a;color:#e8e8ee;font-family:system-ui,Arial,sans-serif;user-select:none}
+.ekran{position:fixed;inset:0;display:none;overflow:auto;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}
+.ekran.aktif{display:block}
+.kart{max-width:520px;margin:24px auto;background:#101018;border:1px solid #242434;border-radius:14px;padding:22px}
+h1{font-size:22px;letter-spacing:1px;color:#ff5a5a;margin-bottom:6px}
+h2{font-size:17px;margin:14px 0 8px;color:#f0f0f5}
+p,li{font-size:14px;line-height:1.5;color:#b8b8c6}
+ul{padding-left:18px;margin:8px 0}
+label{display:block;font-size:13px;color:#9a9ab0;margin:12px 0 4px}
+input,select{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #33334a;background:#0b0b12;color:#fff;font-size:15px}
+.satir{display:flex;gap:8px}
+.satir>*{flex:1}
+.btn{display:inline-block;padding:12px 16px;border:0;border-radius:10px;background:#2a2a40;color:#fff;font-size:15px;cursor:pointer;margin-top:12px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.tehlike{background:#8b1d1d}
+.btn.ana{background:#b3262b;width:100%}
+.btn.secili{outline:2px solid #ff5a5a}
+.onay{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:#c8c8d6}
+.onay input{width:auto;margin-top:3px}
+.oda{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #2a2a3c;border-radius:10px;margin-top:8px;background:#0c0c14}
+.oda small{color:#8a8aa0}
+.hata{color:#ff7b7b;font-size:14px;margin-top:10px;min-height:18px}
+.oyuncu{padding:8px 10px;border-radius:8px;background:#0c0c14;margin-top:6px;font-size:14px}
+#oyun{background:#000}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#hud{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top,0px));font-size:13px;pointer-events:none;text-shadow:0 1px 3px #000}
+#hud div{margin-bottom:6px}
+.cubuk{width:160px;height:8px;background:#222;border-radius:4px;overflow:hidden}
+.cubuk i{display:block;height:100%;background:#4cc27a}
+#akil{background:#c0392b}
+#mesaj{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-size:20px;color:#fff;text-shadow:0 2px 6px #000;pointer-events:none;text-align:center;transition:opacity .4s}
+#sonuc{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.8);z-index:5}
+#sonuc.aktif{display:flex}
+#kontrol-tel{position:fixed;inset:auto 0 0 0;height:0;pointer-events:none;display:none}
+#joy{position:fixed;left:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);pointer-events:auto;display:none}
+#joyTop{position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.3);left:37px;top:37px}
+.tusbtn{position:fixed;right:20px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);color:#fff;font-size:13px;display:none;pointer-events:auto}
+#kosBtn{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+#fenerBtn{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.tusbtn.acik{background:rgba(255,220,120,.35)}
+body.oyunda #kontrol-tel{display:block}
+body.telefon.oyunda #joy,body.telefon.oyunda .tusbtn{display:block}
+.pc-ipucu{position:fixed;bottom:12px;left:12px;font-size:12px;color:#888;pointer-events:none;display:none}
+.pc .pc-ipucu{display:block}
+</style>
+</head>
+<body>
+
+<!-- 1. Uyarı odası: robloxgo warnings room -->
+<section id="uyari" class="ekran aktif">
+  <div class="kart">
+    <h1>robloxgo warnings room</h1>
+    <p>Oyuna girmeden önce aşağıdaki uyarıları okuyun.</p>
+    <ul>
+      <li>Bu oyun korku içerir: ani sesler, karanlık ve korkutucu görüntüler olabilir.</li>
+      <li>Yalnızca 16 yaş ve üzeri oyuncular için uygundur.</li>
+      <li>Sesi açarak oynamanız önerilir; kulaklık deneyimi güçlendirir.</li>
+      <li>Oda oluşturabilir, en fazla 4 oda açabilirsiniz.</li>
+      <li>Oda kurallarını ve diğer oyuncuların şikayetlerini dikkate alın.</li>
+    </ul>
+
+    <label for="adIn">Oyuncu adın (en fazla 16 karakter)</label>
+    <input id="adIn" maxlength="16" placeholder="Adın">
+
+    <label>Cihazın</label>
+    <div class="satir">
+      <button class="btn" id="cihazPc" type="button">PC</button>
+      <button class="btn" id="cihazTel" type="button">Telefon</button>
+    </div>
+
+    <label for="kaliteIn">Grafik kalitesi</label>
+    <select id="kaliteIn">
+      <option value="yuksek">Yüksek (tam efekt)</option>
+      <option value="dusuk">Düşük (titreme ve kırmızı efekt kapalı)</option>
+    </select>
+
+    <label class="onay"><input type="checkbox" id="onayIn"> Uyarıları okudum, kabul ediyorum.</label>
+    <button class="btn ana" id="devamBtn" disabled>Devam et</button>
+    <div class="hata" id="uyariHata"></div>
+  </div>
+</section>
+
+<!-- 2. Lobi -->
+<section id="lobi" class="ekran">
+  <div class="kart">
+    <h1>Lobi</h1>
+    <p id="lobiBilgi"></p>
+
+    <h2>Oda oluştur</h2>
+    <label for="odaAdIn">Oda adı</label>
+    <input id="odaAdIn" maxlength="24" placeholder="Oda adı">
+    <div class="satir">
+      <div>
+        <label for="maxIn">Maks. oyuncu</label>
+        <select id="maxIn">
+          <option>2</option><option selected>4</option><option>6</option>
+        </select>
+      </div>
+      <div>
+        <label for="sifreIn">Şifre (isteğe bağlı)</label>
+        <input id="sifreIn" maxlength="12" placeholder="Boş bırak">
+      </div>
+    </div>
+    <button class="btn ana" id="olusturBtn">Oda oluştur</button>
+
+    <h2>Odaya katıl</h2>
+    <div class="satir">
+      <input id="kodIn" maxlength="6" placeholder="Oda kodu">
+      <input id="katilSifreIn" maxlength="12" placeholder="Şifre">
+    </div>
+    <button class="btn" id="katilBtn">Katıl</button>
+
+    <h2>Açık odalar</h2>
+    <div id="odaListe"><p>Yükleniyor...</p></div>
+    <div class="hata" id="lobiHata"></div>
+    <button class="btn" id="geriUyariBtn">Uyarılara dön</button>
+    <button class="btn" id="anaMenuBtn">Ana menüye dön</button>
+  </div>
+</section>
+
+<!-- 3. Bekleme odası -->
+<section id="bekleme" class="ekran">
+  <div class="kart">
+    <h1 id="odaBaslik">Oda</h1>
+    <p>Oda kodu: <b id="odaKodu"></b> (arkadaşlarına gönder)</p>
+    <h2>Oyuncular</h2>
+    <div id="oyuncuListe"></div>
+    <div class="satir">
+      <button class="btn ana" id="baslaBtn">Oyunu başlat</button>
+    </div>
+    <p id="beklemeNot" style="margin-top:10px"></p>
+    <button class="btn tehlike" id="ayrilBtn">Odadan ayrıl</button>
+    <div class="hata" id="bekHata"></div>
+  </div>
+</section>
+
+<!-- 4. Oyun -->
+<section id="oyun" class="ekran">
+  <canvas id="cv"></canvas>
+  <div id="hud"></div>
+  <div id="mesaj"></div>
+  <div class="pc-ipucu">WASD / yön tuşları: hareket · Shift: koş · F: fener</div>
+  <div id="kontrol-tel">
+    <div id="joy"><div id="joyTop"></div></div>
+    <button class="tusbtn" id="kosBtn">KOŞ</button>
+    <button class="tusbtn" id="fenerBtn">FENER</button>
+  </div>
+  <div id="sonuc">
+    <h1 id="sonucBaslik" style="font-size:32px"></h1>
+    <p id="sonucYazi" style="margin:10px 0 18px"></p>
+    <button class="btn" id="sonucTamam">Odaya dön</button>
+  </div>
+</section>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+
+// Oyun launcher içinde sandbox'lı iframe'de açılabilir; localStorage erişimi olmayabilir.
+// Erişim yoksa veriler sadece bu oturumda bellekte tutulur.
+const bellek = {};
+const depo = {
+  get(k) { try { return localStorage.getItem(k); } catch (_) { return k in bellek ? bellek[k] : null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (_) { bellek[k] = String(v); } }
+};
+
+// ---------- Ayarlar ----------
+const ayar = {
+  ad: depo.get("rg_ad") || "",
+  cihaz: depo.get("rg_cihaz") || (matchMedia("(pointer: coarse)").matches ? "phone" : "pc"),
+  kalite: depo.get("rg_kalite") || "yuksek"
+};
+let pid = depo.get("rg_pid");
+if (!pid) { pid = crypto.randomUUID(); depo.set("rg_pid", pid); }
+
+let ws = null, benimPid = null, benimOda = null, bendeSahip = false;
+let harita = null, anahtarHedef = 3, durum = null, oyunda = false, sonHata = 0;
+let odaListesi = [], benimOdaSayisi = 0;
+
+// ---------- Ekran yönetimi ----------
+function ekran(id) {
+  for (const e of document.querySelectorAll(".ekran")) e.classList.remove("aktif");
+  $(id).classList.add("aktif");
+  document.body.classList.toggle("oyunda", id === "oyun");
+  document.body.classList.toggle("pc", ayar.cihaz === "pc");
+}
+function bildir(metin, sure = 2500) {
+  const m = $("mesaj");
+  m.textContent = metin; m.style.opacity = 1;
+  clearTimeout(bildir.t);
+  bildir.t = setTimeout(() => (m.style.opacity = 0), sure);
+}
+function hataYaz(id, metin) { $(id).textContent = metin; }
+
+// ---------- Uyarı ekranı ----------
+function cihazSec(c) {
+  ayar.cihaz = c;
+  depo.set("rg_cihaz", c);
+  $("cihazPc").classList.toggle("secili", c === "pc");
+  $("cihazTel").classList.toggle("secili", c === "phone");
+}
+function uyariDogrula() {
+  $("devamBtn").disabled = !($("onayIn").checked && $("adIn").value.trim().length > 0);
+}
+$("adIn").value = ayar.ad;
+$("kaliteIn").value = ayar.kalite;
+cihazSec(ayar.cihaz);
+$("cihazPc").onclick = () => cihazSec("pc");
+$("cihazTel").onclick = () => cihazSec("phone");
+$("adIn").oninput = uyariDogrula;
+$("onayIn").onchange = uyariDogrula;
+uyariDogrula();
+$("devamBtn").onclick = () => {
+  ayar.ad = $("adIn").value.trim().slice(0, 16);
+  ayar.kalite = $("kaliteIn").value;
+  depo.set("rg_ad", ayar.ad);
+  depo.set("rg_kalite", ayar.kalite);
+  ekran("lobi");
+  lobiBilgiYaz();
+  wsBaglan();
+};
+$("geriUyariBtn").onclick = () => ekran("uyari");
+// Launcher (pc/android) bu mesajı dinler ve oyunu kapatıp ana menüye döner
+$("anaMenuBtn").onclick = () => parent.postMessage({ type: "ana" }, "*");
+
+// Launcher, giriş yapmış kullanıcının adını gönderirse ad alanını doldur
+window.addEventListener("message", e => {
+  const d = e.data;
+  if (d && d.t === "robloxgo-kullanici" && typeof d.ad === "string" && !$("adIn").value) {
+    $("adIn").value = d.ad.slice(0, 16);
+    uyariDogrula();
+  }
+});
+
+if (params.get("ad") && !ayar.ad) { $("adIn").value = params.get("ad").slice(0, 16); uyariDogrula(); }
+if (params.get("oda")) $("kodIn").value = params.get("oda").toUpperCase().slice(0, 6);
+
+function lobiBilgiYaz() {
+  $("lobiBilgi").textContent = ayar.ad + " olarak giriş yaptın · " + (ayar.cihaz === "phone" ? "Telefon" : "PC");
+}
+
+// ---------- Bağlantı ----------
+async function wsAdresi() {
+  if (params.get("ws")) return params.get("ws");
+  const r = await fetch("https://raw.githubusercontent.com/scpyedektr/robloxgo/main/adres-horror.txt?t=" + Date.now());
+  return (await r.text()).trim();
+}
+async function wsBaglan() {
+  if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
+  try {
+    const url = await wsAdresi();
+    ws = new WebSocket(url);
+  } catch (e) {
+    hataYaz("lobiHata", "Sunucu adresi alınamadı."); return setTimeout(wsBaglan, 4000);
+  }
+  ws.onopen = () => {
+    send({ t: "giris", pid, ad: ayar.ad, cihaz: ayar.cihaz });
+    hataYaz("lobiHata", "");
+  };
+  ws.onmessage = e => { try { mesajIsle(JSON.parse(e.data)); } catch (_) {} };
+  ws.onclose = () => {
+    hataYaz("lobiHata", "Bağlantı koptu, yeniden bağlanılıyor...");
+    if (oyunda) { oyunda = false; ekran("lobi"); }
+    setTimeout(wsBaglan, 3000);
+  };
+}
+function send(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); }
+
+function mesajIsle(m) {
+  switch (m.t) {
+    case "giris_tamam":
+      benimPid = m.pid;
+      if (params.get("oda") && $("kodIn").value) {
+        // Bağlantı kurulunca davet bağlantısıyla gelen oda kodunu hazır tut
+        bildir("Oda kodu dolduruldu: " + $("kodIn").value, 2500);
+      }
+      break;
+    case "odalar":
+      odaListesi = m.liste; benimOdaSayisi = m.benimOda || 0;
+      odaListeYaz();
+      break;
+    case "odaya_girdin":
+      benimOda = m.kod;
+      bendeSahip = m.sahipId === benimPid;
+      $("odaBaslik").textContent = m.ad;
+      $("odaKodu").textContent = m.kod;
+      ekran("bekleme");
+      break;
+    case "oyuncular":
+      oyuncuListeYaz(m.liste);
+      break;
+    case "hata":
+      if (oyunda || $("bekleme").classList.contains("aktif")) hataYaz("bekHata", m.mesaj);
+      else hataYaz("lobiHata", m.mesaj);
+      break;
+    case "basladi":
+      harita = m.harita; anahtarHedef = m.anahtarHedef; oyunda = true;
+      $("sonuc").classList.remove("aktif");
+      ekran("oyun");
+      break;
+    case "durum":
+      durum = m;
+      break;
+    case "olum":
+      if (m.pid === benimPid) bildir("Yakalandın... izliyorsun", 3500);
+      else bildir(m.ad + " yakalandı", 2000);
+      break;
+    case "bitti":
+      oyunBitti(m.sonuc);
+      break;
+    case "lobiye_dondu":
+      oyunda = false; ekran("bekleme");
+      break;
+    case "lobi":
+      oyunda = false; ekran("lobi");
+      break;
+  }
+}
+
+function oyuncuListeYaz(liste) {
+  bendeSahip = liste.some(p => p.pid === benimPid && p.sahip);
+  $("oyuncuListe").innerHTML = "";
+  for (const p of liste) {
+    const d = document.createElement("div");
+    d.className = "oyuncu";
+    d.textContent = (p.sahip ? "👑 " : "") + p.ad + " · " + (p.cihaz === "phone" ? "Telefon" : "PC") + (p.pid === benimPid ? " (sen)" : "");
+    $("oyuncuListe").appendChild(d);
+  }
+  $("baslaBtn").style.display = bendeSahip ? "inline-block" : "none";
+  $("beklemeNot").textContent = bendeSahip ? "Oyuncular hazır olunca başlatabilirsin." : "Oda sahibinin oyunu başlatmasını bekle.";
+}
+
+// ---------- Lobi ----------
+function odaListeYaz() {
+  const k = $("odaListe");
+  k.innerHTML = "";
+  if (!odaListesi.length) { k.innerHTML = "<p>Açık oda yok. İlkini sen aç!</p>"; return; }
+  for (const o of odaListesi) {
+    const d = document.createElement("div");
+    d.className = "oda";
+    const bilgi = document.createElement("div");
+    bilgi.innerHTML = "<b></b><br><small></small>";
+    bilgi.querySelector("b").textContent = o.ad + (o.sifreli ? " 🔒" : "");
+    bilgi.querySelector("small").textContent = o.sahip + " · " + o.oyuncu + "/" + o.max + " · " + (o.durum === "oyun" ? "oyun devam ediyor" : "bekliyor") + " · kod " + o.kod;
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = "Katıl";
+    b.disabled = o.durum !== "bekle" || o.oyuncu >= o.max;
+    b.onclick = () => {
+      if (o.sifreli) { $("kodIn").value = o.kod; $("katilSifreIn").focus(); return bildir("Şifreyi gir ve Katıl'a bas"); }
+      send({ t: "odaya_katil", kod: o.kod });
+    };
+    d.appendChild(bilgi); d.appendChild(b);
+    k.appendChild(d);
+  }
+}
+$("olusturBtn").onclick = () => {
+  if (benimOdaSayisi >= 4) return hataYaz("lobiHata", "En fazla 4 oda açabilirsin.");
+  send({ t: "oda_olustur", ad: $("odaAdIn").value.trim(), max: $("maxIn").value, sifre: $("sifreIn").value });
+};
+$("katilBtn").onclick = () => {
+  const kod = $("kodIn").value.trim().toUpperCase();
+  if (kod.length !== 6) return hataYaz("lobiHata", "Oda kodu 6 karakter olmalı.");
+  send({ t: "odaya_katil", kod, sifre: $("katilSifreIn").value });
+};
+$("baslaBtn").onclick = () => send({ t: "basla" });
+$("ayrilBtn").onclick = () => send({ t: "odadan_ayril" });
+
+// ---------- Oyun girdisi ----------
+const tuslar = { up: false, down: false, left: false, right: false, kos: false, fener: false };
+const joy = { aktif: false, dx: 0, dy: 0, id: null };
+let fenerToggle = false, kosToggle = false;
+
+addEventListener("keydown", e => {
+  if (!oyunda) return;
+  const k = e.key.toLowerCase();
+  if (k === "w" || e.key === "ArrowUp") tuslar.up = true;
+  else if (k === "s" || e.key === "ArrowDown") tuslar.down = true;
+  else if (k === "a" || e.key === "ArrowLeft") tuslar.left = true;
+  else if (k === "d" || e.key === "ArrowRight") tuslar.right = true;
+  else if (e.key === "Shift") tuslar.kos = true;
+  else if (k === "f" && !e.repeat) fenerToggle = !fenerToggle;
+});
+addEventListener("keyup", e => {
+  const k = e.key.toLowerCase();
+  if (k === "w" || e.key === "ArrowUp") tuslar.up = false;
+  else if (k === "s" || e.key === "ArrowDown") tuslar.down = false;
+  else if (k === "a" || e.key === "ArrowLeft") tuslar.left = false;
+  else if (k === "d" || e.key === "ArrowRight") tuslar.right = false;
+  else if (e.key === "Shift") tuslar.kos = false;
+});
+
+const joyEl = $("joy"), joyTop = $("joyTop");
+joyEl.addEventListener("pointerdown", e => { joy.aktif = true; joy.id = e.pointerId; joyEl.setPointerCapture(e.pointerId); joyHareket(e); });
+joyEl.addEventListener("pointermove", e => { if (joy.aktif && e.pointerId === joy.id) joyHareket(e); });
+const joyBitir = e => { if (e.pointerId === joy.id) { joy.aktif = false; joy.dx = 0; joy.dy = 0; joyTop.style.transform = ""; } };
+joyEl.addEventListener("pointerup", joyBitir);
+joyEl.addEventListener("pointercancel", joyBitir);
+function joyHareket(e) {
+  const r = joyEl.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  let dx = e.clientX - cx, dy = e.clientY - cy;
+  const m = Math.hypot(dx, dy), max = r.width / 2 - 28;
+  if (m > max) { dx = dx / m * max; dy = dy / m * max; }
+  joy.dx = dx / max; joy.dy = dy / max;
+  joyTop.style.transform = `translate(${dx}px, ${dy}px)`;
+}
+const kosBtn = $("kosBtn"), fenerBtn = $("fenerBtn");
+kosBtn.onclick = () => { kosToggle = !kosToggle; kosBtn.classList.toggle("acik", kosToggle); };
+fenerBtn.onclick = () => { fenerToggle = !fenerToggle; fenerBtn.classList.toggle("acik", fenerToggle); };
+
+setInterval(() => {
+  if (!oyunda || !ws) return;
+  let dx = (tuslar.right ? 1 : 0) - (tuslar.left ? 1 : 0);
+  let dy = (tuslar.down ? 1 : 0) - (tuslar.up ? 1 : 0);
+  if (joy.aktif) { dx = joy.dx; dy = joy.dy; }
+  send({ t: "girdi", dx, dy, kos: tuslar.kos || kosToggle, fener: fenerToggle });
+}, 100);
+
+function oyunBitti(sonuc) {
+  oyunda = false;
+  $("sonucBaslik").textContent = sonuc === "kazandiniz" ? "KAÇTINIZ" : "YAKALANDINIZ";
+  $("sonucBaslik").style.color = sonuc === "kazandiniz" ? "#6fe39a" : "#ff5a5a";
+  $("sonucYazi").textContent = sonuc === "kazandiniz" ? "Anahtarları topladınız ve çıkışa ulaştınız." : "Canavarlar herkesi yakaladı.";
+  $("sonuc").classList.add("aktif");
+}
+$("sonucTamam").onclick = () => { $("sonuc").classList.remove("aktif"); ekran("bekleme"); };
+
+// ---------- Render ----------
+const cv = $("cv"), ctx = cv.getContext("2d");
+const karanlik = document.createElement("canvas"), kctx = karanlik.getContext("2d");
+const T = 40;
+
+function boyutAyarla() {
+  cv.width = innerWidth * devicePixelRatio;
+  cv.height = innerHeight * devicePixelRatio;
+  karanlik.width = cv.width; karanlik.height = cv.height;
+}
+addEventListener("resize", boyutAyarla);
+boyutAyarla();
+
+function isik(c, x, y, r, a) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, "rgba(0,0,0," + a + ")");
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  c.globalCompositeOperation = "destination-out";
+  c.fillStyle = g;
+  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  c.globalCompositeOperation = "source-over";
+}
+
+function ciz(zaman) {
+  requestAnimationFrame(ciz);
+  if (!oyunda || !harita || !durum) { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cv.width, cv.height); return; }
+  const s = devicePixelRatio;
+  const me = durum.oyuncular.find(p => p.pid === benimPid);
+  const kamX = me ? me.x : 460, kamY = me ? me.y : 460;
+
+  let sars = 0;
+  const sanity = me ? me.sanity : 100;
+  if (ayar.kalite === "yuksek" && sanity < 25) sars = (Math.random() - 0.5) * (25 - sanity) * 0.4;
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(s, 0, 0, s, innerWidth * s / 2 - kamX * s + sars * s, innerHeight * s / 2 - kamY * s + sars * s * 0.5);
+
+  // Duvar ve zemin
+  for (let y = 0; y < harita.length; y++) {
+    const satir = harita[y];
+    for (let x = 0; x < satir.length; x++) {
+      ctx.fillStyle = satir[x] === "1" ? "#0a0a0e" : "#1d1c24";
+      ctx.fillRect(x * T, y * T, T, T);
+      if (satir[x] === "0" && (x + y) % 3 === 0) { ctx.fillStyle = "#23222c"; ctx.fillRect(x * T + 6, y * T + 6, 6, 6); }
+    }
+  }
+
+  // Çıkış
+  const acik = durum.anahtar >= anahtarHedef;
+  ctx.beginPath();
+  ctx.fillStyle = acik ? "rgba(80,220,140," + (0.5 + 0.3 * Math.sin(zaman / 200)) + ")" : "#3a2a2a";
+  ctx.arc(durum.cikis.x, durum.cikis.y, 16, 0, Math.PI * 2); ctx.fill();
+
+  // Pil ve anahtar
+  for (const p of durum.pil) { ctx.fillStyle = "#6fe39a"; ctx.fillRect(p.x - 5, p.y - 8, 10, 16); }
+  for (const k of durum.anahtarlar) { ctx.fillStyle = "#f2c94c"; ctx.fillRect(k.x - 6, k.y - 6, 12, 12); }
+
+  // Oyuncular
+  for (const p of durum.oyuncular) {
+    ctx.globalAlpha = p.olu ? 0.25 : 1;
+    ctx.fillStyle = p.pid === benimPid ? "#ffffff" : "#c9c9d8";
+    ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "11px system-ui"; ctx.textAlign = "center";
+    ctx.fillText(p.ad, p.x, p.y - 16);
+    ctx.globalAlpha = 1;
+  }
+
+  // Canavarlar
+  for (const c of durum.canavarlar) {
+    const j = ayar.kalite === "yuksek" ? Math.sin(zaman / 90 + c.x) * 1.5 : 0;
+    ctx.fillStyle = "#4a0909";
+    ctx.beginPath(); ctx.arc(c.x, c.y + j, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ff3b3b";
+    ctx.fillRect(c.x - 7, c.y + j - 4, 4, 3); ctx.fillRect(c.x + 3, c.y + j - 4, 4, 3);
+  }
+
+  // Karanlık katmanı: ambiyans + fener ışıkları
+  kctx.setTransform(1, 0, 0, 1, 0, 0);
+  kctx.globalCompositeOperation = "source-over";
+  kctx.fillStyle = "rgba(0,0,0," + (ayar.kalite === "yuksek" ? 0.96 : 0.8) + ")";
+  kctx.fillRect(0, 0, karanlik.width, karanlik.height);
+  kctx.setTransform(s, 0, 0, s, innerWidth * s / 2 - kamX * s + sars * s, innerHeight * s / 2 - kamY * s + sars * s * 0.5);
+  isik(kctx, kamX, kamY, 70, 0.9);
+  for (const p of durum.oyuncular) if (!p.olu && p.fener) isik(kctx, p.x, p.y, 240, 1);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(karanlik, 0, 0);
+
+  // Akıl sağlığı efekti (yüksek kalite)
+  if (ayar.kalite === "yuksek" && sanity < 70) {
+    const g = ctx.createRadialGradient(cv.width / 2, cv.height / 2, cv.width * 0.3, cv.width / 2, cv.height / 2, cv.width * 0.7);
+    g.addColorStop(0, "rgba(120,0,0,0)");
+    g.addColorStop(1, "rgba(120,0,0," + ((70 - sanity) / 70 * 0.6).toFixed(3) + ")");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+  }
+
+  // HUD (değerler güncellenir, DOM yeniden kurulmaz)
+  if (!hudEl.anahtar) return;
+  hudEl.anahtar.textContent = durum.anahtar + "/" + anahtarHedef;
+  hudEl.fener.textContent = me && me.fener ? "AÇIK" : "KAPALI";
+  hudEl.pil.style.width = (me ? me.pil : 0) + "%";
+  hudEl.akil.style.width = sanity + "%";
+}
+const hudEl = {};
+function hudKur() {
+  const h = $("hud");
+  h.innerHTML = '<div>Anahtar: <span></span></div><div>Fener: <span></span></div>' +
+    '<div>Pil<div class="cubuk"><i></i></div></div><div>Akıl sağlığı<div class="cubuk"><i id="akil"></i></div></div>';
+  const sp = h.querySelectorAll("span");
+  hudEl.anahtar = sp[0]; hudEl.fener = sp[1];
+  hudEl.pil = h.querySelectorAll(".cubuk i")[0];
+  hudEl.akil = h.querySelector("#akil");
+}
+hudKur();
+requestAnimationFrame(ciz);
+
+// Telefon ise dokunmatik kontroller (joystick + tuşlar) gösterilir
+document.body.classList.toggle("telefon", ayar.cihaz === "phone");
+
+// Başlangıç
+ekran("uyari");
+})();
+</script>
+</body>
+</html>
