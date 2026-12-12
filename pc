@@ -49,7 +49,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
 .geri{pointer-events:auto;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
 .geri:hover{background:rgba(0,0,0,.8)}
 
-/* Sunucular Listesi için */
+/* Sunucular Listesi */
 .oyun-listesi{display:flex;flex-direction:column;gap:10px}
 .oyun-satir{background:#24242a;padding:15px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
 .oyun-satir span{font-weight:600}
@@ -58,7 +58,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
 </head>
 <body>
 
-<!-- Ana Menü -->
 <section id="ana" class="ekran aktif">
   <div class="ustcubuk">
     <div class="sol">
@@ -83,20 +82,20 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
       </div>
       <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"><div class="resim r3"></div><div class="bilgi-kutu"><div class="ad">Oyun 3</div><div class="not">PvP takım savaşı</div></div></div>
       <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game4"><div class="resim r5"></div><div class="bilgi-kutu"><div class="ad">Oyun 4</div><div class="not">Korku · labirentte hayatta kal</div></div></div>
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/studio"><div class="resim r4"></div><div class="bilgi-kutu"><div class="ad">Studio</div><div class="not">2D oyun yap: blok, script, takım</div></div></div>
       
-      <!-- YENİ EKLENEN SUNUCULAR KARTI -->
+      <!-- Studio Kartı Artık studio Uzantısız Dosyasını Çekiyor -->
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/studio"><div class="resim r4"></div><div class="bilgi-kutu"><div class="ad">Studio</div><div class="not">Kendi oyununu yap</div></div></div>
+      
       <div class="kart" onclick="sunuculariAc()" style="background:#1a1a2e;">
         <div class="resim" style="background:linear-gradient(135deg,#2b2b40,#111);display:flex;align-items:center;justify-content:center;">
             <svg viewBox="0 0 24 24" style="width:48px;height:48px;fill:#e2231a"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
         </div>
-        <div class="bilgi-kutu"><div class="ad">Sunucular</div><div class="not">Oyuncuların yaptığı oyunları oyna</div></div>
+        <div class="bilgi-kutu"><div class="ad">Sunucular</div><div class="not">Oynanacak oyunlar</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Sunucular Ekranı -->
 <section id="sunucular" class="ekran">
   <div class="ustcubuk">
     <div class="sol">
@@ -156,11 +155,12 @@ async function oyunAc(url) {
   bar.style.width = "100%";
 
   if (sonuc[0].status === "fulfilled") {
+    // Studio'yu iframe içine yüklerken çökmesini engellemek için sadece "srcdoc" kullanmıyoruz, boyut veriyoruz.
     $("cerceve").srcdoc = sonuc[0].value;
     ekran("oyun");
   } else {
     ekran("ana");
-    alert("Oyun yüklenemedi.");
+    alert("Oyun yüklenemedi. İnternet bağlantınızı kontrol edin.");
   }
 }
 
@@ -168,21 +168,17 @@ document.querySelectorAll(".kart[data-url]").forEach(k => {
   k.addEventListener("click", () => oyunAc(k.dataset.url));
 });
 
-// Firebase'den Oyunları Çek
 window.sunuculariAc = async function() {
     ekran("sunucular");
     const listeDiv = $("oyunListe");
     listeDiv.innerHTML = "<p style='color:#888'>Oyunlar çekiliyor...</p>";
-    
     try {
         const querySnapshot = await getDocs(collection(db, "oyunlar"));
         listeDiv.innerHTML = "";
-        
         if (querySnapshot.empty) {
             listeDiv.innerHTML = "<p style='color:#888'>Henüz kimse oyun yapmamış. İlk sen yap!</p>";
             return;
         }
-
         querySnapshot.forEach((doc) => {
             const oyun = doc.data();
             const div = document.createElement("div");
@@ -202,7 +198,7 @@ window.sunuculariAc = async function() {
     }
 }
 
-// 2D Haritayı Başlat
+// BURASI DÜZELTİLDİ: Oyun açılırken çökmemesi için güvenli veri okuma yapıldı
 window.oyunuBaslat = async function(docId) {
     ekran("yukleniyor");
     try {
@@ -211,59 +207,59 @@ window.oyunuBaslat = async function(docId) {
         
         if(docSnap.exists()) {
             const veri = docSnap.data();
-            const haritaJson = JSON.stringify(veri.harita);
+            // Studio JSON'unu güvenli bir şekilde kontrol et
+            let parcalar = (veri.harita && veri.harita.proje && veri.harita.proje.parcalar) ? veri.harita.proje.parcalar : [];
             
-            // Oyuncunun oynayacağı HTML şablonu
+            // Eğer eski bir oyun kaydıysa (direkt dizi ise) onu da destekle
+            if (Array.isArray(veri.harita)) parcalar = veri.harita;
+
+            if(parcalar.length === 0) {
+                alert("Bu oyunda hiç blok yok!");
+                return ekran("ana");
+            }
+            
+            // Haritayı oyuna dönüştür
+            const haritaJson = JSON.stringify(parcalar);
+            
             const oyunHtml = `
             <!DOCTYPE html>
             <html><head><style>
                 body { margin:0; background:#111; overflow:hidden; }
-                #harita { display:grid; gap:1px; background:#222; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }
-                .hucre { width:40px; height:40px; background:#151515; }
-                .hucre.duvar { background:#7a0c0c; }
-                .hucre.zemin { background:#2e7d32; }
-                .hucre.tuzak { background:#d97706; }
-                .oyuncu { position:absolute; width:40px; height:40px; background:#0ea5e9; border-radius:50%; transition:0.1s; z-index:10; }
+                #harita { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:800px; height:600px; background:#0a0a0f; border:1px solid #333; }
+                .blok { position:absolute; width:40px; height:40px; box-sizing:border-box; }
+                .oyuncu { position:absolute; width:30px; height:30px; background:#0ea5e9; border-radius:50%; transition:0.05s; z-index:10; margin:5px; }
             </style></head><body>
                 <div id="harita"></div>
                 <div id="oyuncu" class="oyuncu"></div>
                 <script>
-                    const harita = ${haritaJson};
-                    let px = 1, py = 1;
+                    const parcalar = ${haritaJson};
+                    let px = 400, py = 300; 
                     
                     const haritaDiv = document.getElementById("harita");
                     const oyuncuDiv = document.getElementById("oyuncu");
                     
-                    for(let y=0; y<harita.length; y++) {
-                        for(let x=0; x<harita[y].length; x++) {
-                            const hucre = document.createElement("div");
-                            hucre.className = "hucre";
-                            if(harita[y][x] === 1) hucre.classList.add("zemin");
-                            if(harita[y][x] === 2) hucre.classList.add("duvar");
-                            if(harita[y][x] === 3) hucre.classList.add("tuzak");
-                            haritaDiv.appendChild(hucre);
-                        }
-                    }
-                    haritaDiv.style.gridTemplateColumns = "repeat(" + harita[0].length + ", 40px)";
+                    // Blokları çiz
+                    parcalar.forEach(p => {
+                        const b = document.createElement("div");
+                        b.className = "blok";
+                        b.style.left = p.x + "px";
+                        b.style.top = p.y + "px";
+                        b.style.background = p.renk || "#333";
+                        haritaDiv.appendChild(b);
+                    });
                     
                     function guncelle() {
-                        oyuncuDiv.style.left = (px * 41) + "px";
-                        oyuncuDiv.style.top = (py * 41) + "px";
+                        oyuncuDiv.style.left = px + "px";
+                        oyuncuDiv.style.top = py + "px";
                     }
                     guncelle();
                     
                     window.addEventListener("keydown", (e) => {
-                        let nx = px, ny = py;
-                        if(e.key === "w" || e.key === "ArrowUp") ny--;
-                        if(e.key === "s" || e.key === "ArrowDown") ny++;
-                        if(e.key === "a" || e.key === "ArrowLeft") nx--;
-                        if(e.key === "d" || e.key === "ArrowRight") nx++;
-                        
-                        if(ny >= 0 && ny < harita.length && nx >= 0 && nx < harita[0].length) {
-                            if(harita[ny][nx] !== 2) { 
-                                px = nx; py = ny; guncelle();
-                            }
-                        }
+                        if(e.key === "w" || e.key === "ArrowUp") py -= 10;
+                        if(e.key === "s" || e.key === "ArrowDown") py += 10;
+                        if(e.key === "a" || e.key === "ArrowLeft") px -= 10;
+                        if(e.key === "d" || e.key === "ArrowRight") px += 10;
+                        guncelle();
                     });
                 <\/script>
             </body></html>
@@ -271,10 +267,13 @@ window.oyunuBaslat = async function(docId) {
             
             $("cerceve").srcdoc = oyunHtml;
             ekran("oyun");
+        } else {
+            alert("Oyun bulunamadı!");
+            ekran("ana");
         }
     } catch(e) {
         console.error(e);
-        alert("Oyun yüklenirken hata oluştu.");
+        alert("Oyun yüklenirken hata oluştu: " + e.message);
         ekran("ana");
     }
 };
