@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>robloxgo Studio - Pro Tarayıcı</title>
+<!-- CodeMirror (Kod Editörü) -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
@@ -33,18 +34,23 @@ header{height:55px;background:#15151c;display:flex;align-items:center;padding:0 
 
 /* Ana Gövde */
 .main{display:flex;flex:1;overflow:hidden}
+
+/* Sol Editör Alanı */
 .editor-alani{width:50%;display:flex;flex-direction:column;border-right:1px solid #2a2a35;background:#0e0e12}
 .sekmeler{display:flex;background:#15151c;border-bottom:1px solid #2a2a35;padding:0 10px;gap:5px;overflow-x:auto}
 .sekme{padding:12px 20px;font-size:13px;font-weight:600;color:#888;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:0.2s}
 .sekme:hover{color:#ccc}
 .sekme.aktif{color:#fff;border-bottom-color:#e2231a;background:#0e0e12}
 
+/* CodeMirror */
 .CodeMirror { height: calc(100vh - 108px) !important; font-family: 'Consolas', monospace; font-size: 14px; background: #0e0e12 !important; color: #4ade80 !important; }
 
+/* Sağ Önizleme */
 .onizleme-alani{width:50%;display:flex;flex-direction:column;background:#fff}
 .onizleme-baslik{background:#15151c;color:#fff;padding:12px 20px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2a35}
 iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
 
+/* Tarayıcı Paneli */
 #tarayici-panel { display: none; flex-direction: column; height: calc(100vh - 108px); padding: 20px; background: #0e0e12; overflow-y:auto;}
 #tarayici-panel.aktif { display: flex; }
 #tarayici-panel h3 { color: #fd7e14; margin-bottom: 15px; display:flex; align-items:center; gap:8px;}
@@ -54,12 +60,15 @@ iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
 .rapor-satir span:last-child { font-weight: bold; color: #4ade80; }
 .uyari-kutu { background: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #ff5a5a; padding: 12px; border-radius: 8px; font-size: 13px; margin-top: 10px; display:none;}
 
+/* Modal */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;justify-content:center;align-items:center;z-index:1000;backdrop-filter:blur(5px)}
 .modal.aktif{display:flex}
 .modal-kutu{background:#1a1a21;border:1px solid #333;border-radius:12px;width:90%;max-width:400px;padding:30px;box-shadow:0 20px 40px rgba(0,0,0,0.6)}
 .modal-kutu h3{margin-bottom:20px;font-size:22px;text-align:center;color:#fff}
 .giris-input{width:100%;background:#0e0e12;border:1px solid #333;color:#fff;padding:12px;border-radius:6px;font-size:14px;outline:none;margin-bottom:15px;transition:0.2s}
+.giris-input:focus{border-color:#e2231a}
 
+/* Bildirim */
 #bildirim{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:#28a745;color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;font-size:14px;box-shadow:0 4px 15px rgba(0,0,0,0.4);opacity:0;transition:0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);z-index:999;pointer-events:none}
 #bildirim.aktif{transform:translateX(-50%) translateY(0);opacity:1}
 #bildirim.hata{background:#dc3545}
@@ -71,27 +80,25 @@ iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
     <div class="logo">robloxgo<span>.</span> Studio <span style="font-size:12px;color:#888;font-weight:normal;margin-left:10px">PRO</span></div>
     <input type="text" id="projeAdi" class="proje-input" placeholder="Proje Adı" maxlength="30">
     
-    <button class="btn mavi" id="btnGirisAc" onclick="girisEkraniAc()" style="display:none">🔑 Giriş Yap</button>
-    <div class="kullanici-bilgi" id="kullaniciBilgi" onclick="cikisYap()">
+    <button class="btn mavi" id="btnGirisAc" onclick="window.girisEkraniAc()" style="display:none">🔑 Giriş Yap</button>
+    <div class="kullanici-bilgi" id="kullaniciBilgi" onclick="window.cikisYap()">
         <span id="kAdi"></span> (Çıkış)
     </div>
 
-    <!-- GOB0X BUTONU EKLENDİ -->
-    <button class="btn mor" onclick="goboxIdSor()">💰 Gobox</button>
-
-    <button class="btn turuncu" onclick="sistemiTara()">🔍 Sistemi Tara</button>
-    <button class="btn yesil" onclick="oyunuYayinla()">🚀 Yayınla</button>
-    <button class="btn" onclick="koduCalistir()">▶ Çalıştır</button>
-    <button class="btn" style="margin-left:auto" onclick="anaMenu()">← Ana Menü</button>
+    <button class="btn mor" onclick="window.goboxIdSor()">💰 Gobox</button>
+    <button class="btn turuncu" onclick="window.sistemiTara()">🔍 Sistemi Tara</button>
+    <button class="btn yesil" onclick="window.oyunuYayinla()">🚀 Yayınla</button>
+    <button class="btn" onclick="window.koduCalistir()">▶ Çalıştır</button>
+    <button class="btn" style="margin-left:auto" onclick="window.anaMenu()">← Ana Menü</button>
 </header>
 
 <div class="main">
     <div class="editor-alani">
         <div class="sekmeler">
-            <div class="sekme aktif" onclick="sekmeDegistir('html', this)">index.html</div>
-            <div class="sekme" onclick="sekmeDegistir('css', this)">style.css</div>
-            <div class="sekme" onclick="sekmeDegistir('js', this)">script.js</div>
-            <div class="sekme" onclick="sekmeDegistir('tarayici', this)">🔍 Tarayıcı Raporu</div>
+            <div class="sekme aktif" onclick="window.sekmeDegistir('html', this)">index.html</div>
+            <div class="sekme" onclick="window.sekmeDegistir('css', this)">style.css</div>
+            <div class="sekme" onclick="window.sekmeDegistir('js', this)">script.js</div>
+            <div class="sekme" onclick="window.sekmeDegistir('tarayici', this)">🔍 Tarayıcı Raporu</div>
         </div>
         
         <div id="editor-container" style="display:flex; flex:1;">
@@ -125,8 +132,8 @@ iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
         <h3>Studio Girişi</h3>
         <input type="text" id="gAd" class="giris-input" placeholder="Kullanıcı Adı" maxlength="14">
         <input type="password" id="gSifre" class="giris-input" placeholder="Şifre">
-        <button class="btn yesil" style="width:100%;justify-content:center;padding:14px;" onclick="girisYap()">Giriş Yap</button>
-        <button class="btn" style="width:100%;justify-content:center;margin-top:10px;padding:12px;" onclick="girisEkraniKapat()">İptal</button>
+        <button class="btn yesil" style="width:100%;justify-content:center;padding:14px;" onclick="window.girisYap()">Giriş Yap</button>
+        <button class="btn" style="width:100%;justify-content:center;margin-top:10px;padding:12px;" onclick="window.girisEkraniKapat()">İptal</button>
     </div>
 </div>
 
@@ -147,7 +154,7 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 let cmHtml, cmCss, cmJs;
-let aktifGoboxId = null; // Gobox ID'sini tutacağımız değişken
+let aktifGoboxId = null;
 
 document.addEventListener("DOMContentLoaded", () => {
     cmHtml = CodeMirror.fromTextArea(document.getElementById("kod-html"), { mode: "htmlmixed", theme: "dracula", lineNumbers: true, autoCloseTags: true });
@@ -207,24 +214,65 @@ window.koduCalistir = () => {
         </html>
     `;
     document.getElementById("onizlemeFrame").srcdoc = tamKod;
-    gosterBildirim("Kod başarıyla çalıştırıldı!");
+    window.gosterBildirim("Kod başarıyla çalıştırıldı!");
 };
 
-// GOB0X ID SORMA FONKSİYONU
 window.goboxIdSor = () => {
-    const id = prompt("Creator panelinden aldığınız Gobox ID'sini girin:\n(Boş bırakırsanız oyun ücretsiz olarak yayınlanır)");
+    const id = prompt("Creator panelinden aldığınız Gobox ID'sini girin:\n(Boş bırakırsanız oyun ücretsiz olur)");
     if(id !== null) {
         if(id.trim() === "") {
             aktifGoboxId = null;
             alert("Gobox ID kaldırıldı. Oyununuz ÜCRETSİZ (Free) olarak yayınlanacak.");
         } else {
             aktifGoboxId = id.trim();
-            alert("✅ Gobox ID ayarlandı: " + aktifGoboxId + "\nOyununuz bu ID ile ücretli olarak yayınlanacak.");
+            alert("✅ Gobox ID ayarlandı: " + aktifGoboxId);
         }
     }
 };
 
-window.sistemiTara = () => { /* ... Tarayıcı kodu aynen duruyor ... */ };
+window.sistemiTara = () => {
+    window.sekmeDegistir('tarayici', document.querySelectorAll('.sekme')[3]);
+    
+    const html = cmHtml.getValue();
+    const css = cmCss.getValue();
+    const js = cmJs.getValue();
+    const tumKod = html + "\n" + css + "\n" + js;
+
+    const satirSayisi = tumKod.split('\n').length;
+    const karakterSayisi = tumKod.length;
+    const disLinkler = (tumKod.match(/https?:\/\//g) || []).length;
+    const etiketler = (html.match(/<[a-z][\s\S]*?>/gi) || []).length;
+    const fonksiyonlar = (js.match(/function|=>/g) || []).length;
+    
+    let uyarilar = [];
+    if (tumKod.includes('fetch(')) uyarilar.push("Dış istek (fetch) tespit edildi. CORS hatası verebilir.");
+    if (tumKod.includes('XMLHttpRequest')) uyarilar.push("XHR kullanımı tespit edildi. Engellenebilir.");
+    if (tumKod.includes('eval(')) uyarilar.push("eval() fonksiyonu güvenlik açığı oluşturabilir.");
+    
+    let raporHTML = `
+        <div class="rapor-satir"><span>Toplam Satır</span><span>${satirSayisi}</span></div>
+        <div class="rapor-satir"><span>Toplam Karakter</span><span>${karakterSayisi}</span></div>
+        <div class="rapor-satir"><span>HTML Etiket Sayısı</span><span>${etiketler}</span></div>
+        <div class="rapor-satir"><span>JS Fonksiyon Sayısı</span><span>${fonksiyonlar}</span></div>
+        <div class="rapor-satir"><span>Dış Bağlantı</span><span style="color:${disLinkler>0?'#fd7e14':'#4ade80'}">${disLinkler}</span></div>
+    `;
+    document.getElementById("raporIcerik").innerHTML = raporHTML;
+
+    const uyariAlani = document.getElementById("uyariAlani");
+    if (uyarilar.length > 0) {
+        uyariAlani.style.display = "block";
+        uyariAlani.style.borderColor = "#dc3545";
+        uyariAlani.style.background = "rgba(220, 53, 69, 0.1)";
+        uyariAlani.style.color = "#ff5a5a";
+        uyariAlani.innerHTML = "<b>⚠️ Tespit Edilen Riskler:</b><br>" + uyarilar.join("<br>");
+    } else {
+        uyariAlani.style.display = "block";
+        uyariAlani.style.borderColor = "#28a745";
+        uyariAlani.style.background = "rgba(40, 167, 69, 0.1)";
+        uyariAlani.style.color = "#4ade80";
+        uyariAlani.innerHTML = "<b>✅ Harika!</b> Kodunuzda herhangi bir risk bulunamadı.";
+    }
+};
 
 let suankiKullanici = null;
 onAuthStateChanged(auth, user => {
@@ -247,20 +295,20 @@ window.girisEkraniKapat = () => document.getElementById("girisModal").classList.
 window.girisYap = async () => {
     const ad = document.getElementById("gAd").value.trim().toLowerCase();
     const sifre = document.getElementById("gSifre").value;
-    if (!ad || !sifre) return gosterBildirim("Bilgileri girin!", true);
+    if (!ad || !sifre) return window.gosterBildirim("Bilgileri girin!", true);
     try {
         await signInWithEmailAndPassword(auth, ad + "@robloxgo.app", sifre);
-        gosterBildirim("Giriş başarılı!");
-        girisEkraniKapat();
-    } catch (e) { gosterBildirim("Hatalı giriş!", true); }
+        window.gosterBildirim("Giriş başarılı!");
+        window.girisEkraniKapat();
+    } catch (e) { window.gosterBildirim("Hatalı giriş!", true); }
 };
 
-window.cikisYap = async () => { await signOut(auth); gosterBildirim("Çıkış yapıldı."); };
+window.cikisYap = async () => { await signOut(auth); window.gosterBildirim("Çıkış yapıldı."); };
 
 window.oyunuYayinla = async () => {
-    if (!suankiKullanici) return gosterBildirim("Giriş yapmalısınız!", true);
+    if (!suankiKullanici) return window.gosterBildirim("Giriş yapmalısınız!", true);
     const ad = document.getElementById("projeAdi").value.trim();
-    if (!ad) return gosterBildirim("Projeye isim verin!", true);
+    if (!ad) return window.gosterBildirim("Projeye isim verin!", true);
     
     const html = cmHtml.getValue(), css = cmCss.getValue(), js = cmJs.getValue();
     try {
@@ -270,17 +318,17 @@ window.oyunuYayinla = async () => {
             html, 
             css, 
             js, 
-            goboxId: aktifGoboxId, // GOB0X ID'Sİ BURAYA KAYDEDİLİYOR
+            goboxId: aktifGoboxId, // GOB0X ID BURADA KAYDEDİLİYOR
             tarih: serverTimestamp()
         });
-        gosterBildirim("Proje başarıyla yayınlandı! 🚀");
+        window.gosterBildirim("Proje başarıyla yayınlandı! 🚀");
     } catch (e) {
-        gosterBildirim("Hata: " + e.message, true);
+        window.gosterBildirim("Hata: " + e.message, true);
     }
 };
 
 let bildirimTimer;
-function gosterBildirim(mesaj, hata = false) {
+window.gosterBildirim = function(mesaj, hata = false) {
     const b = document.getElementById("bildirim");
     b.innerText = mesaj; b.className = "aktif" + (hata ? " hata" : "");
     clearTimeout(bildirimTimer); bildirimTimer = setTimeout(() => b.className = "", 3000);
