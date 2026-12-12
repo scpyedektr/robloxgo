@@ -22,6 +22,13 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;display:flex;
 .cikis{background:#2c2c33;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;flex-shrink:0}
 .cikis:active{background:#3a3a43}
 
+/* Cüzdan ve Ödül */
+.sag-ust{display:flex;align-items:center;gap:8px}
+.cuzdan{background:#2a1a10;color:#fd7e14;border:1px solid #fd7e14;padding:5px 10px;border-radius:8px;font-weight:800;display:flex;align-items:center;gap:4px;font-size:12px}
+.odul-btn{background:#8b5cf6;color:#fff;border:0;padding:6px 10px;border-radius:8px;font-weight:700;cursor:pointer;transition:0.2s;font-size:12px;display:flex;align-items:center;gap:4px}
+.odul-btn:active{background:#7c3aed}
+.odul-btn:disabled{background:#333;color:#888;cursor:not-allowed}
+
 /* İçerik */
 .govde{padding:8px 16px 16px;overflow-y:auto;flex:1}
 .baslik{font-size:16px;font-weight:700;margin:8px 0 12px}
@@ -34,7 +41,7 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;display:flex;
 .r3{background:linear-gradient(135deg,#dc2626,#1e88e5 55%,#7c3aed)}
 .r4{background:linear-gradient(135deg,#f59e0b,#ef4444 55%,#8b5cf6)}
 .r5{background:linear-gradient(135deg,#1a0000,#7a0c0c 55%,#000)}
-.bilgi{padding:12px 14px}
+.bilgi{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
 .ad{font-weight:700;font-size:16px}
 .not{font-size:12px;color:#999;margin-top:4px}
 
@@ -52,90 +59,39 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;display:flex;
 .ust{position:absolute;top:0;left:0;right:0;z-index:2;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;pointer-events:none;display:none}
 .geri{pointer-events:auto;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
 
-/* GİRİŞ EKRANI - YENİ TASARIM */
-.giris{
-  align-items:center;justify-content:center;
-  background: radial-gradient(circle at top, #1e1e2d 0%, #0b0b12 70%);
-  padding: calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 16px);
-  overflow-y:auto;
-}
-.giris-kutu{
-  width:100%; max-width:400px;
-  background: rgba(26, 26, 34, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
-  padding: 32px 24px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
-  position: relative;
-}
-.giris-kutu::before {
-  content: ''; position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
-  width: 60%; height: 4px;
-  background: linear-gradient(90deg, transparent, #e2231a, transparent);
-  border-radius: 50%; filter: blur(4px); opacity: 0.7;
-}
-.giris-kutu .logo{
-  font-size: 34px; text-align: center; font-weight: 900;
-  letter-spacing: -1px; margin-bottom: 6px;
-  text-shadow: 0 0 20px rgba(226, 35, 26, 0.4);
-}
-.giris-kutu .logo span{ color: #e2231a; }
-.giris-kutu .alt{ text-align: center; color: #8a8a9e; font-size: 14px; margin-bottom: 28px; }
-
-.sekmeler{
-  display: flex; background: rgba(0,0,0,0.3); border-radius: 12px; padding: 5px; margin-bottom: 24px;
-  border: 1px solid rgba(255,255,255,0.05);
-}
-.sekmeler button{
-  flex: 1; border: 0; background: transparent; color: #8a8a9e;
-  font-size: 14px; font-weight: 700; padding: 12px; border-radius: 10px;
-  cursor: pointer; transition: all 0.3s ease;
-}
-.sekmeler button.secili{
-  background: #2a2a35; color: #fff;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-}
-
-.giris-kutu label{ display: block; font-size: 12px; color: #a0a0b0; margin: 0 0 8px 4px; font-weight: 600; letter-spacing: 0.5px; }
-.giris-kutu input{
-  width: 100%; background: rgba(10,10,15,0.6); border: 1px solid rgba(255,255,255,0.1);
-  color: #fff; border-radius: 12px; padding: 15px 16px; font-size: 16px; outline: none;
-  transition: all 0.3s ease; margin-bottom: 16px;
-}
-.giris-kutu input:focus{
-  border-color: #e2231a; background: rgba(10,10,15,0.9);
-  box-shadow: 0 0 0 3px rgba(226,35,26,0.15);
-}
-.giris-kutu input::placeholder { color: #555566; }
-
-.giris-btn{
-  width: 100%; margin-top: 10px; background: linear-gradient(135deg, #e2231a, #b01610);
-  color: #fff; border: 0; border-radius: 12px; padding: 16px;
-  font-size: 16px; font-weight: 800; cursor: pointer;
-  transition: transform 0.1s, box-shadow 0.2s;
-  box-shadow: 0 8px 20px rgba(226,35,26,0.3);
-}
-.giris-btn:active{ transform: scale(0.97); box-shadow: 0 4px 10px rgba(226,35,26,0.2); }
-.giris-btn:disabled{ opacity: 0.7; transform: none; }
-
-.giris-hata{
-  min-height: 22px; margin-top: 16px; font-size: 13px; color: #ff6b6b;
-  text-align: center; font-weight: 600;
-  animation: sallan 0.4s ease-in-out;
-}
-@keyframes sallan {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-4px); }
-  75% { transform: translateX(4px); }
-}
+/* Giriş Ekranı */
+.giris{align-items:center;justify-content:center;background:radial-gradient(circle at top, #1e1e2d 0%, #0b0b12 70%);padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 16px);overflow-y:auto}
+.giris-kutu{width:100%;max-width:400px;background:rgba(26,26,34,0.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:32px 24px;box-shadow:0 20px 40px rgba(0,0,0,0.5);position:relative}
+.giris-kutu::before{content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:60%;height:4px;background:linear-gradient(90deg,transparent,#e2231a,transparent);border-radius:50%;filter:blur(4px);opacity:0.7}
+.giris-kutu .logo{font-size:34px;text-align:center;font-weight:900;letter-spacing:-1px;margin-bottom:6px;text-shadow:0 0 20px rgba(226,35,26,0.4)}
+.giris-kutu .logo span{color:#e2231a}
+.giris-kutu .alt{text-align:center;color:#8a8a9e;font-size:14px;margin-bottom:28px}
+.sekmeler{display:flex;background:rgba(0,0,0,0.3);border-radius:12px;padding:5px;margin-bottom:24px;border:1px solid rgba(255,255,255,0.05)}
+.sekmeler button{flex:1;border:0;background:transparent;color:#8a8a9e;font-size:14px;font-weight:700;padding:12px;border-radius:10px;cursor:pointer;transition:all 0.3s ease}
+.sekmeler button.secili{background:#2a2a35;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+.giris-kutu label{display:block;font-size:12px;color:#a0a0b0;margin:0 0 8px 4px;font-weight:600;letter-spacing:0.5px}
+.giris-kutu input{width:100%;background:rgba(10,10,15,0.6);border:1px solid rgba(255,255,255,0.1);color:#fff;border-radius:12px;padding:15px 16px;font-size:16px;outline:none;transition:all 0.3s ease;margin-bottom:16px}
+.giris-kutu input:focus{border-color:#e2231a;background:rgba(10,10,15,0.9);box-shadow:0 0 0 3px rgba(226,35,26,0.15)}
+.giris-kutu input::placeholder{color:#555566}
+.giris-btn{width:100%;margin-top:10px;background:linear-gradient(135deg,#e2231a,#b01610);color:#fff;border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:800;cursor:pointer;transition:transform 0.1s,box-shadow 0.2s;box-shadow:0 8px 20px rgba(226,35,26,0.3)}
+.giris-btn:active{transform:scale(0.97);box-shadow:0 4px 10px rgba(226,35,26,0.2)}
+.giris-hata{min-height:22px;margin-top:16px;font-size:13px;color:#ff6b6b;text-align:center;font-weight:600;animation:sallan 0.4s ease-in-out}
+@keyframes sallan{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 
 /* Sunucular Listesi */
 .oyun-listesi{display:flex;flex-direction:column;gap:10px}
 .oyun-satir{background:#24242a;padding:15px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
 .oyun-satir span{font-weight:600;font-size:15px}
 .oyun-satir small{color:#888;display:block;margin-top:4px;font-size:12px}
+
+/* Etiketler */
+.fiyat-etiket{background:#8b5cf6;color:#fff;font-weight:bold;padding:3px 8px;border-radius:4px;font-size:11px;margin-left:8px}
+.ucretsiz-etiket{background:#28a745;color:#fff;font-weight:bold;padding:3px 8px;border-radius:4px;font-size:11px;margin-left:8px}
+
+/* Bildirim */
+#bildirim{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:#28a745;color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;font-size:14px;box-shadow:0 4px 15px rgba(0,0,0,0.4);opacity:0;transition:0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);z-index:999;pointer-events:none}
+#bildirim.aktif{transform:translateX(-50%) translateY(0);opacity:1}
+#bildirim.hata{background:#dc3545}
 </style>
 </head>
 <body>
@@ -152,7 +108,7 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;display:flex;
     <form id="girisForm" autocomplete="on">
       <label for="gAd">KULLANICI ADI</label>
       <input id="gAd" type="text" maxlength="14" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="robloxcu_123">
-      <div class="ipucu" id="adIpucu" style="display:none;font-size:11px;color:#666;margin:-10px 0 12px 4px">3-14 karakter: harf, rakam ve _ kullanabilirsin.</div>
+      <div class="ipucu" id="adIpucu" style="display:none;font-size:11px;color:#666;margin:-10px 0 12px 4px">3-14 karakter: harf, rakam ve _</div>
       
       <label for="gSifre">ŞİFRE</label>
       <input id="gSifre" type="password" autocomplete="current-password" placeholder="••••••••">
@@ -178,6 +134,10 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;display:flex;
         Discord
       </a>
     </div>
+    <div class="sag-ust">
+        <div class="cuzdan">💰 <span id="cuzdanBakiye">0</span> Gobox</div>
+        <button class="odul-btn" id="odulBtn" onclick="window.gunlukOdulAl()">🎁 Günlük Ödül</button>
+    </div>
     <div class="kullanici"><span><b id="kullaniciAdi"></b></span><button class="cikis" id="cikisBtn">Çıkış</button></div>
   </header>
   <div class="govde">
@@ -185,22 +145,22 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;display:flex;
     <div class="izgara">
       <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game1">
         <div class="resim r1"></div>
-        <div class="bilgi"><div class="ad">Oyun 1</div><div class="not">Zombi dalgası</div></div>
+        <div class="bilgi"><div><div class="ad">Oyun 1</div><div class="not">Zombi</div></div></div>
       </div>
       <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game2">
         <div class="resim r2"></div>
-        <div class="bilgi"><div class="ad">Oyun 2</div><div class="not">RP - şehir hayatı</div></div>
+        <div class="bilgi"><div><div class="ad">Oyun 2</div><div class="not">RP</div></div></div>
       </div>
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"><div class="resim r3"></div><div class="bilgi"><div class="ad">Oyun 3</div><div class="not">PvP takım savaşı</div></div></div>
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game4"><div class="resim r5"></div><div class="bilgi"><div class="ad">Oyun 4</div><div class="not">Korku · labirentte hayatta kal</div></div></div>
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"><div class="resim r3"></div><div class="bilgi"><div><div class="ad">Oyun 3</div><div class="not">PvP</div></div></div></div>
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game4"><div class="resim r5"></div><div class="bilgi"><div><div class="ad">Oyun 4</div><div class="not">Korku</div></div></div></div>
       
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/studio"><div class="resim r4"></div><div class="bilgi"><div class="ad">Web Studio</div><div class="not">HTML/JS ile kodla</div></div></div>
+      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/studio"><div class="resim r4"></div><div class="bilgi"><div><div class="ad">Web Studio</div><div class="not">Kodla</div></div></div></div>
       
       <div class="kart" onclick="window.sunuculariAc()" style="background:#1a1a2e;">
         <div class="resim" style="background:linear-gradient(135deg,#2b2b40,#111);display:flex;align-items:center;justify-content:center;">
             <svg viewBox="0 0 24 24" style="width:48px;height:48px;fill:#e2231a"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
         </div>
-        <div class="bilgi"><div class="ad">Sunucular</div><div class="not">Topluluk oyunları</div></div>
+        <div class="bilgi"><div><div class="ad">Sunucular</div><div class="not">Oyna/Satın Al</div></div></div>
       </div>
     </div>
   </div>
@@ -222,26 +182,25 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;display:flex;
   </div>
 </section>
 
-<!-- Yükleniyor Ekranı -->
 <section id="yukleniyor" class="ekran yukleniyor ilk aktif">
   <div class="logo">robloxgo<span>.</span></div>
   <div class="bar"><i id="bar"></i></div>
   <p id="yukMetin">Oturum kontrol ediliyor...</p>
 </section>
 
-<!-- Oyun Ekranı -->
 <section id="oyun" class="ekran oyun">
   <div class="ust" id="oyunUst" style="display:none">
       <button class="geri" onclick="window.ekran('sunucular')">← Geri</button>
   </div>
-  <!-- GÜVENLİK: allow-same-origin YOK -->
   <iframe id="cerceve" title="Oyun" sandbox="allow-scripts allow-forms allow-pointer-lock"></iframe>
 </section>
+
+<div id="bildirim"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, getDocs, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyAFZWYdn2e5kiW3GKMgxiLg3dLumEX18XU",
@@ -256,7 +215,10 @@ const db = getFirestore(app);
 
 const EPOSTA_ALAN = "@robloxgo.app";
 let kayitModu = false;
-let islemde = false; 
+let islemde = false;
+let kullaniciUid = null;
+let kullaniciGobox = 0;
+let kullaniciSatinAlinanlar = [];
 
 const epostaYap = ad => ad + EPOSTA_ALAN;
 const adGecerli = ad => /^[a-z0-9_]{3,14}$/.test(ad);
@@ -307,10 +269,10 @@ async function profilGaranti(user, ad) {
   const ref = doc(db, "users", user.uid);
   const snap = await getDoc(ref);
   if (!snap.exists()) {
-    await setDoc(ref, { ad, olusturma: serverTimestamp() });
-    return ad;
+    await setDoc(ref, { ad, olusturma: serverTimestamp(), gobox: 100, satinAlinanlar: [] }); // İlk kayıtta 100 Gobox hediye
+    return { ad, gobox: 100, satinAlinanlar: [] };
   }
-  return snap.data().ad || ad;
+  return snap.data();
 }
 
 $("girisForm").addEventListener("submit", async ev => {
@@ -330,8 +292,8 @@ $("girisForm").addEventListener("submit", async ev => {
     let cred;
     if (kayitModu) cred = await createUserWithEmailAndPassword(auth, epostaYap(ad), sifre);
     else cred = await signInWithEmailAndPassword(auth, epostaYap(ad), sifre);
-    const gorunenAd = await profilGaranti(cred.user, ad);
-    $("kullaniciAdi").textContent = gorunenAd;
+    await profilGaranti(cred.user, ad);
+    $("kullaniciAdi").textContent = ad;
     $("gSifre").value = ""; $("gSifre2").value = "";
     window.ekran("ana");
   } catch (e) {
@@ -345,50 +307,58 @@ $("cikisBtn").addEventListener("click", async () => {
   try { await signOut(auth); } catch (_) {}
 });
 
+// --- KULLANICI BAKİYESİ VE GÜNLÜK ÖDÜL ---
 onAuthStateChanged(auth, async user => {
   if (islemde) return;
   if (user) {
-    try {
-      const ad = user.email ? user.email.replace(EPOSTA_ALAN, "") : "oyuncu";
-      $("kullaniciAdi").textContent = await profilGaranti(user, ad);
-    } catch (_) {
-      $("kullaniciAdi").textContent = user.email ? user.email.replace(EPOSTA_ALAN, "") : "oyuncu";
+    kullaniciUid = user.uid;
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+    
+    if (userSnap.exists()) {
+        const data = userSnap.data();
+        kullaniciGobox = data.gobox || 0;
+        kullaniciSatinAlinanlar = data.satinAlinanlar || [];
+        $("cuzdanBakiye").innerText = kullaniciGobox;
+
+        const sonGunluk = data.sonGunluk ? data.sonGunluk.toDate() : null;
+        const simdi = new Date();
+        
+        if (sonGunluk) {
+            const farkSaat = (simdi - sonGunluk) / (1000 * 60 * 60);
+            if (farkSaat < 24) {
+                $("odulBtn").disabled = true;
+                $("odulBtn").innerText = "Yarın Gel";
+            }
+        }
+        $("kullaniciAdi").textContent = data.ad || user.email.replace(EPOSTA_ALAN, "");
     }
     window.ekran("ana");
   } else {
     $("cerceve").srcdoc = "";
     window.ekran("giris");
   }
-}, (error) => {
-  console.error("Firebase Auth Hatası:", error);
-  window.ekran("giris");
 });
 
-// Orijinal Oyunları Aç
-async function oyunAc(url) {
-  window.ekran("yukleniyor");
-  const bar = $("bar"); let p = 0; bar.style.width = "0%";
-  const zamanlayici = setInterval(() => { p = Math.min(p + 6, 90); bar.style.width = p + "%"; }, 150);
+window.gunlukOdulAl = async () => {
+    if (!kullaniciUid) return;
+    try {
+        const userRef = doc(db, "users", kullaniciUid);
+        await updateDoc(userRef, {
+            gobox: kullaniciGobox + 50,
+            sonGunluk: new Date()
+        });
+        kullaniciGobox += 50;
+        $("cuzdanBakiye").innerText = kullaniciGobox;
+        $("odulBtn").disabled = true;
+        $("odulBtn").innerText = "Yarın Gel";
+        gosterBildirim("Günlük 50 Gobox hesabına eklendi!");
+    } catch(e) {
+        gosterBildirim("Ödül alınamadı!", true);
+    }
+};
 
-  const istek = fetch(url + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.text());
-  const sonuc = await Promise.allSettled([istek, new Promise(r => setTimeout(r, 2000))]);
-  clearInterval(zamanlayici); bar.style.width = "100%";
-
-  if (sonuc[0].status === "fulfilled") {
-    $("oyunUst").style.display = "none";
-    $("cerceve").sandbox = "allow-scripts allow-forms allow-pointer-lock allow-popups allow-same-origin";
-    $("cerceve").srcdoc = sonuc[0].value;
-    window.ekran("oyun");
-  } else {
-    window.ekran("ana"); alert("Oyun yüklenemedi.");
-  }
-}
-
-document.querySelectorAll(".kart[data-url]").forEach(k => {
-  k.addEventListener("click", () => oyunAc(k.dataset.url));
-});
-
-// Sunucular Menüsü (Topluluk Oyunları)
+// --- SUNUCULAR LİSTESİ ---
 window.sunuculariAc = async function() {
     window.ekran("sunucular");
     const listeDiv = $("oyunListe");
@@ -396,36 +366,76 @@ window.sunuculariAc = async function() {
     try {
         const querySnapshot = await getDocs(collection(db, "html_oyunlar"));
         listeDiv.innerHTML = "";
+        
         if (querySnapshot.empty) {
-            listeDiv.innerHTML = "<p style='color:#888'>Henüz kimse proje yapmamış.</p>";
+            listeDiv.innerHTML = "<p style='color:#888'>Henüz oyun yok.</p>";
             return;
         }
-        querySnapshot.forEach((doc) => {
-            const oyun = doc.data();
+
+        for (const document of querySnapshot.docs) {
+            const oyun = document.data();
+            let fiyatHTML = '<span class="ucretsiz-etiket">Ücretsiz</span>';
+            let oyunFiyat = 0;
+
+            if (oyun.goboxId) {
+                const gameDoc = await getDoc(doc(db, "creator_games", oyun.goboxId));
+                if (gameDoc.exists()) {
+                    oyunFiyat = gameDoc.data().fiyat;
+                    fiyatHTML = `<span class="fiyat-etiket">${oyunFiyat} Gobox</span>`;
+                }
+            }
+
+            const sahipMi = kullaniciSatinAlinanlar.includes(document.id);
+            const butonYazi = sahipMi ? "Oyna" : (oyunFiyat > 0 ? "Satın Al" : "Oyna");
+
             const div = document.createElement("div");
             div.className = "oyun-satir";
             div.innerHTML = `
                 <div>
-                    <span>${oyun.ad}</span>
+                    <span>${oyun.ad} ${fiyatHTML}</span>
                     <small>Geliştirici: ${oyun.yapimci}</small>
                 </div>
-                <button class="cikis" onclick='window.toplulukOyunuBaslat("${doc.id}")'>Oyna</button>
+                <button class="cikis" onclick='window.oyunuBaslat("${document.id}", ${oyunFiyat})'>${butonYazi}</button>
             `;
             listeDiv.appendChild(div);
-        });
+        }
     } catch(e) {
         console.error(e);
         listeDiv.innerHTML = "<p style='color:red'>Hata oluştu.</p>";
     }
 }
 
-// Topluluk Oyununu Çalıştır (Güvenli)
-window.toplulukOyunuBaslat = async function(docId) {
+window.oyunuBaslat = async function(docId, fiyat) {
+    if (kullaniciSatinAlinanlar.includes(docId) || fiyat === 0) {
+        return oyunuYukle(docId);
+    }
+
+    if (kullaniciGobox < fiyat) {
+        return gosterBildirim("Yetersiz Gobox bakiyesi!", true);
+    }
+
+    try {
+        const userRef = doc(db, "users", kullaniciUid);
+        await updateDoc(userRef, {
+            gobox: kullaniciGobox - fiyat,
+            satinAlinanlar: arrayUnion(docId)
+        });
+        
+        kullaniciGobox -= fiyat;
+        kullaniciSatinAlinanlar.push(docId);
+        $("cuzdanBakiye").innerText = kullaniciGobox;
+        
+        gosterBildirim("Oyun başarıyla satın alındı!");
+        oyunuYukle(docId);
+    } catch(e) {
+        gosterBildirim("Satın alma başarısız!", true);
+    }
+};
+
+window.oyunuYukle = async function(docId) {
     window.ekran("yukleniyor");
     try {
-        const docRef = doc(db, "html_oyunlar", docId);
-        const docSnap = await getDoc(docRef);
-        
+        const docSnap = await getDoc(doc(db, "html_oyunlar", docId));
         if(docSnap.exists()) {
             const veri = docSnap.data();
             const guvenliHtml = `
@@ -433,18 +443,16 @@ window.toplulukOyunuBaslat = async function(docId) {
             <html>
             <head>
                 <meta charset="UTF-8">
-                <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;">
+                <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https:;">
                 <style>${veri.css || ""}</style>
             </head>
             <body style="margin:0;overflow:hidden">
                 ${veri.html || ""}
                 <script>
-                    // GÜVENLİK KATMANI
                     window.fetch = () => { return Promise.reject(); };
                     window.XMLHttpRequest = function() { throw new Error(); };
                     window.WebSocket = function() { throw new Error(); };
-                    window.navigator.sendBeacon = () => false;
-                    try { ${veri.js || ""} } catch(e) {}
+                    try { ${veri.js || ""} } catch(e) { console.log(e); }
                 <\/script>
             </body>
             </html>
@@ -453,15 +461,35 @@ window.toplulukOyunuBaslat = async function(docId) {
             $("cerceve").sandbox = "allow-scripts allow-forms allow-pointer-lock";
             $("cerceve").srcdoc = guvenliHtml;
             window.ekran("oyun");
-        } else {
-            alert("Proje bulunamadı!");
-            window.ekran("ana");
         }
-    } catch(e) {
-        console.error(e);
-        window.ekran("ana");
-    }
+    } catch(e) { window.ekran("ana"); }
 };
+
+// Sabit Oyunlar
+document.querySelectorAll(".kart[data-url]").forEach(k => {
+  k.addEventListener("click", async () => {
+    window.ekran("yukleniyor");
+    const bar = $("bar"); let p = 0; bar.style.width = "0%";
+    const zamanlayici = setInterval(() => { p = Math.min(p + 6, 90); bar.style.width = p + "%"; }, 150);
+    const istek = fetch(k.dataset.url + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.text());
+    const sonuc = await Promise.allSettled([istek, new Promise(r => setTimeout(r, 1000))]);
+    clearInterval(zamanlayici); bar.style.width = "100%";
+
+    if (sonuc[0].status === "fulfilled") {
+      $("oyunUst").style.display = "none";
+      $("cerceve").sandbox = "allow-scripts allow-forms allow-pointer-lock allow-popups allow-same-origin";
+      $("cerceve").srcdoc = sonuc[0].value;
+      window.ekran("oyun");
+    } else { window.ekran("ana"); alert("Oyun yüklenemedi."); }
+  });
+});
+
+let bildirimTimer;
+function gosterBildirim(mesaj, hata = false) {
+    const b = document.getElementById("bildirim");
+    b.innerText = mesaj; b.className = "aktif" + (hata ? " hata" : "");
+    clearTimeout(bildirimTimer); bildirimTimer = setTimeout(() => b.className = "", 3000);
+}
 
 window.addEventListener("message", e => {
   if (e.data && e.data.type === "ana") { $("cerceve").srcdoc = ""; window.ekran("ana"); }
