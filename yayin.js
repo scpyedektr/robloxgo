@@ -7,13 +7,13 @@ const path = require("path");
 const DIR = __dirname;
 const LOG = path.join(DIR, "yayin-log.txt");
 
+// Arkadaşlar servisi iptal edildi. Sadece oyunlar ve hesap sistemi var.
 const OYUNLAR = [
   { etiket: "zombi", dosya: "server.js", port: 8080, adres: "adres.txt" },
   { etiket: "rp", dosya: "rp-sunucu.js", port: 8081, adres: "adres-rp.txt" },
   { etiket: "pvp", dosya: "pvp-sunucu.js", port: 8082, adres: "adres-pvp.txt" },
   { etiket: "korku", dosya: "horror-sunucu.js", port: 8083, adres: "adres-horror.txt" },
-  { etiket: "hesap", dosya: "hesap-sunucu.js", port: 8084, adres: "adres-hesap.txt" },
-  { etiket: "arkadaşlar", dosya: "friends-sunucu.js", port: 8085, adres: "adres-friends.txt" }
+  { etiket: "hesap", dosya: "hesap-sunucu.js", port: 8084, adres: "adres-hesap.txt" }
 ];
 
 function log(...args) {
