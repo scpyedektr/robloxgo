@@ -143,18 +143,27 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;display:flex;
   <div class="govde">
     <div class="baslik">Oyunlar</div>
     <div class="izgara">
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game1">
+      <div class="kart" onclick="window.oyunAc('https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game1')">
         <div class="resim r1"></div>
         <div class="bilgi"><div><div class="ad">Oyun 1</div><div class="not">Zombi</div></div></div>
       </div>
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game2">
+      <div class="kart" onclick="window.oyunAc('https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game2')">
         <div class="resim r2"></div>
         <div class="bilgi"><div><div class="ad">Oyun 2</div><div class="not">RP</div></div></div>
       </div>
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"><div class="resim r3"></div><div class="bilgi"><div><div class="ad">Oyun 3</div><div class="not">PvP</div></div></div></div>
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game4"><div class="resim r5"></div><div class="bilgi"><div><div class="ad">Oyun 4</div><div class="not">Korku</div></div></div></div>
+      <div class="kart" onclick="window.oyunAc('https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3')">
+        <div class="resim r3"></div>
+        <div class="bilgi"><div><div class="ad">Oyun 3</div><div class="not">PvP</div></div></div>
+      </div>
+      <div class="kart" onclick="window.oyunAc('https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game4')">
+        <div class="resim r5"></div>
+        <div class="bilgi"><div><div class="ad">Oyun 4</div><div class="not">Korku</div></div></div>
+      </div>
       
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/studio"><div class="resim r4"></div><div class="bilgi"><div><div class="ad">Web Studio</div><div class="not">Kodla</div></div></div></div>
+      <div class="kart" onclick="window.oyunAc('https://raw.githubusercontent.com/scpyedektr/robloxgo/main/studio')">
+        <div class="resim r4"></div>
+        <div class="bilgi"><div><div class="ad">Web Studio</div><div class="not">Kodla</div></div></div>
+      </div>
       
       <div class="kart" onclick="window.sunuculariAc()" style="background:#1a1a2e;">
         <div class="resim" style="background:linear-gradient(135deg,#2b2b40,#111);display:flex;align-items:center;justify-content:center;">
@@ -269,7 +278,7 @@ async function profilGaranti(user, ad) {
   const ref = doc(db, "users", user.uid);
   const snap = await getDoc(ref);
   if (!snap.exists()) {
-    await setDoc(ref, { ad, olusturma: serverTimestamp(), gobox: 100, satinAlinanlar: [] }); // İlk kayıtta 100 Gobox hediye
+    await setDoc(ref, { ad, olusturma: serverTimestamp(), gobox: 100, satinAlinanlar: [] }); 
     return { ad, gobox: 100, satinAlinanlar: [] };
   }
   return snap.data();
@@ -407,7 +416,7 @@ window.sunuculariAc = async function() {
 
 window.oyunuBaslat = async function(docId, fiyat) {
     if (kullaniciSatinAlinanlar.includes(docId) || fiyat === 0) {
-        return oyunuYukle(docId);
+        return window.oyunuYukle(docId);
     }
 
     if (kullaniciGobox < fiyat) {
@@ -426,7 +435,7 @@ window.oyunuBaslat = async function(docId, fiyat) {
         $("cuzdanBakiye").innerText = kullaniciGobox;
         
         gosterBildirim("Oyun başarıyla satın alındı!");
-        oyunuYukle(docId);
+        window.oyunuYukle(docId);
     } catch(e) {
         gosterBildirim("Satın alma başarısız!", true);
     }
@@ -466,12 +475,11 @@ window.oyunuYukle = async function(docId) {
 };
 
 // Sabit Oyunlar
-document.querySelectorAll(".kart[data-url]").forEach(k => {
-  k.addEventListener("click", async () => {
+window.oyunAc = async function(url) {
     window.ekran("yukleniyor");
     const bar = $("bar"); let p = 0; bar.style.width = "0%";
     const zamanlayici = setInterval(() => { p = Math.min(p + 6, 90); bar.style.width = p + "%"; }, 150);
-    const istek = fetch(k.dataset.url + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.text());
+    const istek = fetch(url + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.text());
     const sonuc = await Promise.allSettled([istek, new Promise(r => setTimeout(r, 1000))]);
     clearInterval(zamanlayici); bar.style.width = "100%";
 
@@ -481,11 +489,10 @@ document.querySelectorAll(".kart[data-url]").forEach(k => {
       $("cerceve").srcdoc = sonuc[0].value;
       window.ekran("oyun");
     } else { window.ekran("ana"); alert("Oyun yüklenemedi."); }
-  });
-});
+};
 
 let bildirimTimer;
-function gosterBildirim(mesaj, hata = false) {
+window.gosterBildirim = function(mesaj, hata = false) {
     const b = document.getElementById("bildirim");
     b.innerText = mesaj; b.className = "aktif" + (hata ? " hata" : "");
     clearTimeout(bildirimTimer); bildirimTimer = setTimeout(() => b.className = "", 3000);
