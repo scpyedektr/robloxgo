@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>robloxgo Studio - Pro</title>
-<!-- CodeMirror (Kod Editörü) -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
@@ -80,7 +79,6 @@ iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
         <span id="kAdi"></span> (Çıkış)
     </div>
 
-    <!-- Gobox Butonu Artık Modal Açıyor -->
     <button class="btn mor" onclick="window.goboxModalAc()">💰 Gobox</button>
     <button class="btn turuncu" onclick="window.sistemiTara()">🔍 Sistemi Tara</button>
     <button class="btn yesil" onclick="window.oyunuYayinla()">🚀 Yayınla</button>
@@ -117,6 +115,7 @@ iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
             <span>Canlı Önizleme</span>
             <span style="color:#4ade80;">● Hazır</span>
         </div>
+        <!-- 'allow-modals' eklendi, böylece iframe içinde alert/prompt çalışabilir -->
         <iframe id="onizlemeFrame" sandbox="allow-scripts allow-forms allow-pointer-lock allow-modals"></iframe>
     </div>
 </div>
@@ -134,7 +133,7 @@ iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
     </div>
 </div>
 
-<!-- Gobox ID Modalı (YENİ) -->
+<!-- Gobox ID Modalı -->
 <div class="modal" id="goboxModal">
     <div class="modal-kutu" style="border-color:#8b5cf6">
         <h3 style="color:#8b5cf6">💰 Gobox ID Ekle</h3>
@@ -142,7 +141,6 @@ iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
         <input type="text" id="goboxInput" class="giris-input" placeholder="Örn: AbC123XyZ...">
         <button class="btn mor" style="width:100%;justify-content:center;padding:14px;" onclick="window.goboxKaydet()">ID'yi Kaydet</button>
         <button class="btn" style="width:100%;justify-content:center;margin-top:10px;padding:12px;" onclick="document.getElementById('goboxModal').classList.remove('aktif')">İptal</button>
-        <!-- Creator Paneline Gitme Butonu -->
         <button class="btn" style="width:100%;justify-content:center;margin-top:15px;padding:12px;background:#333;" onclick="window.goboxCreatorGit()">🌐 Gobox Creator Paneline Git</button>
     </div>
 </div>
@@ -227,7 +225,7 @@ window.koduCalistir = () => {
     window.gosterBildirim("Kod başarıyla çalıştırıldı!");
 };
 
-// --- GOB0X MODAL SİSTEMİ (prompt() Yerine) ---
+// --- GOB0X MODAL SİSTEMİ ---
 window.goboxModalAc = () => {
     document.getElementById("goboxInput").value = aktifGoboxId || "";
     document.getElementById("goboxModal").classList.add("aktif");
@@ -237,17 +235,17 @@ window.goboxKaydet = () => {
     const id = document.getElementById("goboxInput").value.trim();
     if(id === "") {
         aktifGoboxId = null;
-        alert("Gobox ID kaldırıldı. Oyununuz ÜCRETSİZ (Free) olarak yayınlanacak.");
+        window.gosterBildirim("Gobox ID kaldırıldı. Oyun ÜCRETSİZ olacak.", true);
     } else {
         aktifGoboxId = id;
-        alert("✅ Gobox ID ayarlandı: " + aktifGoboxId + "\nOyununuz ücretli olarak yayınlanacak.");
+        window.gosterBildirim("✅ Gobox ID ayarlandı: " + aktifGoboxId);
     }
     document.getElementById("goboxModal").classList.remove("aktif");
 };
 
 window.goboxCreatorGit = () => {
-    // Creator paneline yönlendir (Github'daki gobox dosyasına)
-    window.open("https://raw.githubusercontent.com/scpyedektr/robloxgo/main/gobox", "_blank");
+    // Ana menüye mesaj atarak yeni sekmede açmasını sağlıyoruz (Sandbox engelini aşmak için)
+    parent.postMessage({ type: "dis-link", url: "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/gobox" }, "*");
 };
 
 // --- SİSTEM TARAYICI ---
@@ -341,7 +339,7 @@ window.oyunuYayinla = async () => {
             html, 
             css, 
             js, 
-            goboxId: aktifGoboxId, // GOB0X ID BURADA KAYDEDİLİYOR
+            goboxId: aktifGoboxId,
             tarih: serverTimestamp()
         });
         window.gosterBildirim("Proje başarıyla yayınlandı! 🚀");
