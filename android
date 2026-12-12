@@ -10,8 +10,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#15181f;color:#fff;f
 .ekran{position:fixed;inset:0;display:none;flex-direction:column}
 .ekran.aktif{display:flex}
 header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px}
+.sol{display:flex;align-items:center;gap:10px}
 .logo{font-size:22px;font-weight:800}
 .logo span{color:#e2231a}
+.discord-btn{display:flex;align-items:center;gap:4px;background:#5865F2;color:#fff;text-decoration:none;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700}
+.discord-btn svg{width:16px;height:16px;fill:currentColor}
 .govde{padding:8px 16px 16px;overflow-y:auto;flex:1}
 .baslik{font-size:16px;font-weight:700;margin:8px 0 12px}
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
@@ -95,7 +98,17 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 </section>
 
 <section id="ana" class="ekran">
-  <header><div class="logo">robloxgo<span>.</span></div><div class="kullanici"><span><b id="kullaniciAdi"></b></span><button class="cikis" id="cikisBtn">Çıkış</button></div></header>
+  <header>
+    <div class="sol">
+      <div class="logo">robloxgo<span>.</span></div>
+      <!-- Discord Butonu -->
+      <a href="https://discord.gg/UTktHEEkSP" target="_blank" class="discord-btn">
+        <svg viewBox="0 0 127.14 96.36"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
+        Discord
+      </a>
+    </div>
+    <div class="kullanici"><span><b id="kullaniciAdi"></b></span><button class="cikis" id="cikisBtn">Çıkış</button></div>
+  </header>
   <div class="govde">
     <div class="baslik">Oyunlar</div>
     <div class="izgara">
@@ -122,7 +135,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 
 <section id="oyun" class="ekran oyun">
   <iframe id="cerceve" title="Oyun" sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups"></iframe>
-
 </section>
 
 <script>
@@ -133,7 +145,6 @@ function ekran(ad) {
   $("yukMetin").textContent = "Yükleniyor...";
   for (const k in ekranlar) ekranlar[k].classList.toggle("aktif", k === ad);
 }
-// Firebase 8 sn içinde cevap vermezse sonsuz yükleme yerine giriş ekranına düş
 setTimeout(() => {
   if (ekranlar.yukleniyor.classList.contains("ilk")) {
     ekran("giris");
@@ -169,7 +180,6 @@ document.querySelectorAll(".kart").forEach(k => {
   k.addEventListener("click", () => oyunAc(k.dataset.url));
 });
 
-// Oyun yüklenince giriş yapmış kullanıcının adını oyuna bildir
 $("cerceve").addEventListener("load", () => {
   const ad = $("kullaniciAdi").textContent;
   if (ad) $("cerceve").contentWindow.postMessage({ t: "robloxgo-kullanici", ad }, "*");
@@ -209,7 +219,7 @@ const db = getFirestore(app);
 
 const EPOSTA_ALAN = "@robloxgo.app";
 let kayitModu = false;
-let islemde = false; // kayıt sırasında onAuthStateChanged ana ekrana geçmesin
+let islemde = false; 
 
 const epostaYap = ad => ad + EPOSTA_ALAN;
 const adGecerli = ad => /^[a-z0-9_]{3,14}$/.test(ad);
@@ -244,7 +254,6 @@ function hataMetni(e) {
 }
 
 async function profilGaranti(user, ad) {
-  // users/{uid} dokümanı yoksa oluştur (kayıt yarım kaldıysa onarır)
   const ref = doc(db, "users", user.uid);
   const snap = await getDoc(ref);
   if (!snap.exists()) {
@@ -262,46 +271,4 @@ $("girisForm").addEventListener("submit", async ev => {
   hata.textContent = "";
 
   if (!adGecerli(ad)) { hata.textContent = "Kullanıcı adı 3-14 karakter olmalı: harf, rakam veya _"; return; }
-  if (sifre.length < 6) { hata.textContent = "Şifre en az 6 karakter olmalı."; return; }
-  if (kayitModu && sifre !== $("gSifre2").value) { hata.textContent = "Şifreler aynı değil."; return; }
-
-  const btn = $("gonderBtn");
-  btn.disabled = true; islemde = true;
-  try {
-    let cred;
-    if (kayitModu) cred = await createUserWithEmailAndPassword(auth, epostaYap(ad), sifre);
-    else cred = await signInWithEmailAndPassword(auth, epostaYap(ad), sifre);
-    const gorunenAd = await profilGaranti(cred.user, ad);
-    $("kullaniciAdi").textContent = gorunenAd;
-    $("gSifre").value = ""; $("gSifre2").value = "";
-    ekran("ana");
-  } catch (e) {
-    hata.textContent = hataMetni(e);
-  } finally {
-    btn.disabled = false; islemde = false;
-  }
-});
-
-$("cikisBtn").addEventListener("click", async () => {
-  try { await signOut(auth); } catch (_) {}
-});
-
-// Uygulama açılışında / oturum değişince
-onAuthStateChanged(auth, async user => {
-  if (islemde) return;
-  if (user) {
-    try {
-      const ad = user.email ? user.email.replace(EPOSTA_ALAN, "") : "oyuncu";
-      $("kullaniciAdi").textContent = await profilGaranti(user, ad);
-    } catch (_) {
-      $("kullaniciAdi").textContent = user.email ? user.email.replace(EPOSTA_ALAN, "") : "oyuncu";
-    }
-    ekran("ana");
-  } else {
-    $("cerceve").srcdoc = "";
-    ekran("giris");
-  }
-});
-</script>
-</body>
-</html>
+  if (sifre.length < 6) { hata.textContent = "Şifre en az
