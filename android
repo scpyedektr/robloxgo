@@ -9,12 +9,20 @@
 html,body{width:100%;height:100%;overflow:hidden;background:#15181f;color:#fff;font-family:system-ui,Arial,sans-serif}
 .ekran{position:fixed;inset:0;display:none;flex-direction:column}
 .ekran.aktif{display:flex}
-header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px}
-.sol{display:flex;align-items:center;gap:10px}
+
+/* DÜZELTİLEN KISIM (Header ve Çıkış Butonu) */
+header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;width:100%}
+.sol{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .logo{font-size:22px;font-weight:800}
 .logo span{color:#e2231a}
 .discord-btn{display:flex;align-items:center;gap:4px;background:#5865F2;color:#fff;text-decoration:none;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700}
 .discord-btn svg{width:16px;height:16px;fill:currentColor}
+.kullanici{display:flex;align-items:center;gap:8px;font-size:13px;color:#ccc;flex-shrink:1;justify-content:flex-end;min-width:0}
+.kullanici b{color:#fff;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}
+.cikis{background:#2c2c33;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;flex-shrink:0}
+.cikis:active{background:#3a3a43}
+/* --------------------------------------- */
+
 .govde{padding:8px 16px 16px;overflow-y:auto;flex:1}
 .baslik{font-size:16px;font-weight:700;margin:8px 0 12px}
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
@@ -39,11 +47,6 @@ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px}
 .geri{pointer-events:auto;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
 .hata{padding:24px;text-align:center;color:#ff8a80;font-size:15px}
 
-header{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.kullanici{display:flex;align-items:center;gap:8px;font-size:13px;color:#ccc;min-width:0}
-.kullanici b{color:#fff;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}
-.cikis{background:#2c2c33;color:#fff;border:0;border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600}
-.cikis:active{background:#3a3a43}
 .giris{align-items:center;justify-content:center;background:#0e0e11;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);overflow-y:auto}
 .giris-kutu{width:100%;max-width:380px;background:#1f1f24;border:1px solid #2c2c33;border-radius:16px;padding:24px 20px}
 .giris-kutu .logo{font-size:30px;text-align:center;margin-bottom:4px}
@@ -145,7 +148,6 @@ function ekran(ad) {
   for (const k in ekranlar) ekranlar[k].classList.toggle("aktif", k === ad);
 }
 
-// Firebase takılırsa 3 saniye sonra zorla giriş ekranına at
 setTimeout(() => {
   if (ekranlar.yukleniyor.classList.contains("ilk")) {
     ekran("giris");
