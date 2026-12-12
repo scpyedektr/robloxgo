@@ -1,5 +1,5 @@
 // robloxgo - RP oyunu sunucusu
-// Ev, araba, iş, polis, suç, tutuklama, hapis, kıyafet, sohbet
+// Ev, araba, iş, polis, suç, tutuklama, hapis, kıyafet, sohbet, parkur
 const { WebSocketServer } = require("ws");
 
 const PORT = process.env.PORT || 8081;
@@ -18,13 +18,21 @@ const BINA = {
   emlak:   { x: 1000, y: 1500, w: 200, h: 140, ad: "Emlakçı" },
   is:      { x: 1500, y: 1500, w: 200, h: 140, ad: "İş Merkezi" },
   kiyafet: { x: 500,  y: 1000, w: 180, h: 140, ad: "Kıyafetçi" },
-  suc:     { x: 500,  y: 1500, w: 180, h: 140, ad: "Sokak" }
+  suc:     { x: 500,  y: 1500, w: 180, h: 140, ad: "Sokak" },
+  parkur:  { x: 2100, y: 900,  w: 140, h: 120, ad: "Parkur" }
 };
 const HAPIS_NOKTA = { x: 1100, y: 1080 };
 const CIKIS_NOKTA = { x: 1100, y: 1220 };
 const DOGUS = [[700, 950], [1700, 950], [700, 1450], [1700, 1450], [2100, 300], [300, 2100]];
 const RENKLER = ["#e53935", "#1e88e5", "#43a047", "#fdd835", "#8e24aa", "#fb8c00", "#ffffff", "#263238"];
 const AP_LIMIT = { ten: 4, sac: 3, sacRenk: 4, ust: 7, alt: 7, sapka: 2 };
+
+// Parkur ayarları
+const PARKUR_ODUL = 5000;
+const PARKUR_SURE_MS = 60000;
+const PARKUR_HEDEF_SAYISI = 6;
+const PARKUR_YARICAP = 34;
+const PARKUR_ALAN = { x: 2000, y: 700, w: 500, h: 400 };
 
 const odalar = new Map();
 let sayac = 1;
@@ -93,6 +101,7 @@ function oyuncuOlustur(ws, isim) {
     x: d[0], y: d[1], aci: 0, ap: rastgeleGorunum(),
     rol: "vatandas", para: 500, aranan: 0, sonAranan: 0,
     arac: null, hapis: 0, sonIs: 0, sonSuc: 0,
+    parkur: null,
     ws, timer: null
   };
 }
@@ -134,6 +143,7 @@ function odayaKatil(ws, oda, isim) {
 function kaldir(oda, p) {
   if (p.ws) return;
   cikar(oda, p);
+  p.parkur = null;
   oda.evler.forEach(e => { if (e.sahip === p.id) e.sahip = null; });
   oda.araclar.forEach(c => { if (c.sahip === p.id) c.sahip = null; });
   oda.oyuncular.delete(p.id);
@@ -152,6 +162,55 @@ function ayril(ws) {
   if (!p || p.ws !== ws) return;
   p.ws = null;
   p.timer = setTimeout(() => kaldir(oda, p), KOPUK_MS);
+}
+
+// ---------- Parkur ----------
+function parkurBaslat(oda, p) {
+  if (p.parkur) return bildir(p, "Zaten parkurdasın");
+  if (p.hapis) return;
+  if (p.arac) return bildir(p, "Araçtan inmelisin");
+
+  const hedefler = [];
+  for (let i = 0; i < PARKUR_HEDEF_SAYISI; i++) {
+    hedefler.push({
+      x: PARKUR_ALAN.x + 30 + rastgele(PARKUR_ALAN.w - 60),
+      y: PARKUR_ALAN.y + 30 + rastgele(PARKUR_ALAN.h - 60)
+    });
+  }
+  p.parkur = {
+    hedefler,
+    index: 0,
+    baslangic: Date.now()
+  };
+  p.x = PARKUR.x + PARKUR.w / 2;
+  p.y = PARKUR.y + PARKUR.h + 40;
+  bildir(p, "Parkur başladı! " + PARKUR_HEDEF_SAYISI + " hedefe ulaş, +$" + PARKUR_ODUL);
+}
+
+function parkurIptal(p, sebep) {
+  if (!p.parkur) return;
+  p.parkur = null;
+  if (sebep) bildir(p, sebep);
+}
+
+function parkurKontrol(oda, p) {
+  if (!p.parkur) return;
+  const simdi = Date.now();
+  if (simdi - p.parkur.baslangic > PARKUR_SURE_MS) {
+    return parkurIptal(p, "Parkur süresi doldu!");
+  }
+  const h = p.parkur.hedefler[p.parkur.index];
+  if (!h) return;
+  if (Math.hypot(p.x - h.x, p.y - h.y) <= PARKUR_YARICAP) {
+    p.parkur.index++;
+    if (p.parkur.index >= p.parkur.hedefler.length) {
+      p.para += PARKUR_ODUL;
+      p.parkur = null;
+      bildir(p, "Parkuru tamamladın! +$" + PARKUR_ODUL);
+    } else {
+      bildir(p, "Hedef " + p.parkur.index + "/" + p.parkur.hedefler.length + " tamam!");
+    }
+  }
 }
 
 // ---------- Etkileşimler ----------
@@ -187,6 +246,7 @@ function etkilesim(oda, p, tur, id) {
       return;
     }
     if (p.arac) return;
+    parkurIptal(p, "Araçtayken parkur olmaz.");
     if (c.sahip === p.id) {
       if (c.surucu) return bildir(p, "Araç başka biri tarafından kullanılıyor");
       c.surucu = p.id;
@@ -208,6 +268,11 @@ function etkilesim(oda, p, tur, id) {
     const b = BINA[id];
     if (!b || kutuMesafe(p, b) > 60) return;
     const simdi = Date.now();
+
+    if (id === "parkur") {
+      parkurBaslat(oda, p);
+      return;
+    }
 
     if (id === "karakol") {
       p.rol = p.rol === "polis" ? "vatandas" : "polis";
@@ -240,6 +305,7 @@ function etkilesim(oda, p, tur, id) {
     const h = oda.oyuncular.get(id);
     if (!h || h === p || p.rol !== "polis" || h.aranan <= 0 || h.hapis > 0 || mesafe(p, h) > 80) return;
     cikar(oda, h);
+    parkurIptal(h, "Tutuklandın, parkur iptal.");
     h.hapis = Date.now() + HAPIS_MS;
     h.aranan = 0;
     h.x = HAPIS_NOKTA.x;
@@ -258,7 +324,13 @@ function anlik(oda) {
       id: p.id, name: p.name,
       x: Math.round(p.x), y: Math.round(p.y), aci: Number(p.aci.toFixed(2)),
       ap: p.ap, rol: p.rol, aranan: p.aranan, para: p.para,
-      hapis: p.hapis > 0, arac: p.arac
+      hapis: p.hapis > 0, arac: p.arac,
+      parkur: p.parkur ? {
+        index: p.parkur.index,
+        toplam: p.parkur.hedefler.length,
+        hedef: p.parkur.hedefler[p.parkur.index] || null,
+        kalan: Math.max(0, PARKUR_SURE_MS - (Date.now() - p.parkur.baslangic))
+      } : null
     })),
     araclar: oda.araclar.map(c => ({
       id: c.id, ad: c.ad, x: Math.round(c.x), y: Math.round(c.y),
@@ -352,6 +424,7 @@ wss.on("connection", ws => {
         p.x = sinirla(Number(m.x) || 0, R, DUNYA - R);
         p.y = sinirla(Number(m.y) || 0, R, DUNYA - R);
         p.aci = Number(m.aci) || 0;
+        parkurKontrol(oda, p);
         if (p.arac) {
           const c = oda.araclar.find(x => x.id === p.arac);
           if (c && c.surucu === p.id) {
