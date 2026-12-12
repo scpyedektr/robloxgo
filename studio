@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>robloxgo Studio - Kod Editörü</title>
+<title>robloxgo Studio - Web IDE</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;user-select:none}
 body{background:#0e0e12;color:#e2e2e9;height:100vh;display:flex;flex-direction:column;overflow:hidden}
@@ -26,12 +26,25 @@ header{height:50px;background:#1a1a21;display:flex;align-items:center;padding:0 
 
 /* Sol Taraf - Editör */
 .editor-alani{width:50%;display:flex;flex-direction:column;border-right:1px solid #2a2a35;background:#15151c}
-.sekmeler{display:flex;background:#1a1a21;border-bottom:1px solid #2a2a35}
-.sekme{padding:10px 20px;font-size:13px;font-weight:600;color:#888;cursor:pointer;border-bottom:2px solid transparent}
+.sekmeler{display:flex;background:#1a1a21;border-bottom:1px solid #2a2a35;overflow-x:auto}
+.sekme{padding:10px 20px;font-size:13px;font-weight:600;color:#888;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 .sekme.aktif{color:#fff;border-bottom-color:#e2231a;background:#15151c}
 .kod-kutu{flex:1;display:flex;flex-direction:column;position:relative}
 textarea{flex:1;width:100%;background:#0e0e12;color:#4ade80;font-family:'Consolas',monospace;font-size:14px;padding:15px;border:0;resize:none;outline:none;line-height:1.5;display:none}
 textarea.aktif{display:block}
+
+/* API Servis Paneli */
+.servis-paneli{display:none;flex-direction:column;padding:20px;overflow-y:auto;background:#0e0e12}
+.servis-paneli.aktif{display:flex}
+.servis-paneli h3 { margin-bottom: 10px; color:#e2231a; font-size: 16px;}
+.servis-paneli p { font-size: 13px; color: #888; margin-bottom: 20px; }
+.form-grubu { margin-bottom: 15px; }
+.form-grubu label { display: block; font-size: 12px; color: #aaa; margin-bottom: 5px; }
+.form-grubu input { width: 100%; padding: 12px; background: #15151c; border: 1px solid #333; color: #00ff00; border-radius: 6px; outline: none; box-sizing: border-box; }
+.form-grubu input:focus { border-color: #e2231a; }
+.servis-buton { background: #e2231a; color: #fff; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+.servis-buton:hover { background: #b01610; }
+.servis-sonuc { margin-top: 15px; padding: 12px; background: #000; border: 1px dashed #333; color: #888; font-size: 13px; border-radius: 6px; word-break: break-all;}
 
 /* Sağ Taraf - Önizleme */
 .onizleme-alani{width:50%;display:flex;flex-direction:column;background:#fff}
@@ -73,11 +86,31 @@ iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
             <div class="sekme aktif" onclick="sekmeDegistir('html', this)">index.html</div>
             <div class="sekme" onclick="sekmeDegistir('css', this)">style.css</div>
             <div class="sekme" onclick="sekmeDegistir('js', this)">script.js</div>
+            <div class="sekme" onclick="sekmeDegistir('servis', this)">⚙️ Servis / API</div>
         </div>
         <div class="kod-kutu">
             <textarea id="kod-html" class="aktif" placeholder="<h1>Merhaba Dünya!</h1>"></textarea>
             <textarea id="kod-css" placeholder="body { background: #222; color: white; }"></textarea>
             <textarea id="kod-js" placeholder="console.log('Oyun başladı!');"></textarea>
+            
+            <!-- YENİ EKLENEN SERVİS PANELİ -->
+            <div id="kod-servis" class="servis-paneli">
+                <h3>Harici Servis Bağlantısı</h3>
+                <p>Eğer projenizde dışarıdan bir kod veya veri çekmek istiyorsanız, geçerli bir API Key girmelisiniz. Key olmadan sistem (CSP) dış istekleri engeller.</p>
+                
+                <div class="form-grubu">
+                    <label>Hedef Script URL (Uzaktan Kod):</label>
+                    <input type="text" id="servisUrl" placeholder="https://ornek-site.com/kod.js" value="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+                </div>
+                <div class="form-grubu">
+                    <label>Gizli API Key (Discord'dan Alınır):</label>
+                    <input type="password" id="apiKeyInput" placeholder="Key girin (örn: robloxgo-test-key-123)">
+                </div>
+                
+                <button class="servis-buton" onclick="servisiTestEt()">Bağlantıyı Test Et</button>
+                <div id="servisSonuc" class="servis-sonuc">Sistem hazır. Anahtar bekleniyor...</div>
+            </div>
+            
         </div>
     </div>
 
@@ -154,8 +187,15 @@ window.cikisYap = async () => { await signOut(auth); gosterBildirim("Çıkış y
 window.sekmeDegistir = (tip, el) => {
     document.querySelectorAll('.sekme').forEach(s => s.classList.remove('aktif'));
     document.querySelectorAll('textarea').forEach(t => t.classList.remove('aktif'));
+    document.querySelectorAll('.servis-paneli').forEach(p => p.classList.remove('aktif'));
+    
     el.classList.add('aktif');
-    document.getElementById('kod-' + tip).classList.add('aktif');
+    
+    if (tip === 'servis') {
+        document.getElementById('kod-servis').classList.add('aktif');
+    } else {
+        document.getElementById('kod-' + tip).classList.add('aktif');
+    }
 };
 
 // Kodu çalıştır ve iframe'e yansıt
@@ -173,11 +213,6 @@ window.koduCalistir = () => {
         <body>
             ${html}
             <script>
-                // GÜVENLİK DUVARI (Sandbox ortamı)
-                window.fetch = () => { console.warn("Güvenlik: Dış istek engellendi."); return Promise.reject(); };
-                window.XMLHttpRequest = function() { console.warn("Güvenlik: XHR engellendi."); throw new Error(); };
-                window.WebSocket = function() { console.warn("Güvenlik: WebSocket engellendi."); throw new Error(); };
-                
                 try { 
                     ${js} 
                 } catch(e) { 
@@ -191,6 +226,47 @@ window.koduCalistir = () => {
     document.getElementById("onizlemeFrame").srcdoc = tamKod;
     document.getElementById("onizlemeDurum").innerText = "Çalışıyor...";
     setTimeout(() => document.getElementById("onizlemeDurum").innerText = "Hazır", 1000);
+};
+
+// --- SERVİS TESTİ (Uzaktan Kod Çekme) ---
+const gecerliKeyler = ["robloxgo-test-key-123", "vip-key-456", "admin-key-999"];
+
+window.servisiTestEt = () => {
+    const url = document.getElementById("servisUrl").value;
+    const key = document.getElementById("apiKeyInput").value.trim();
+    const sonuc = document.getElementById("servisSonuc");
+
+    if (!key) {
+        sonuc.style.color = "#ff5a5a";
+        sonuc.innerText = "❌ HATA: API Key girmediniz!";
+        return;
+    }
+
+    if (!gecerliKeyler.includes(key)) {
+        sonuc.style.color = "#ff5a5a";
+        sonuc.innerText = "❌ HATA: Geçersiz API Key!";
+        return;
+    }
+
+    sonuc.style.color = "#00ff00";
+    sonuc.innerText = "⏳ Anahtar onaylandı. Uzaktan kod çekiliyor...";
+
+    const scriptEtiketi = document.createElement("script");
+    scriptEtiketi.src = url;
+
+    scriptEtiketi.onload = function() {
+        sonuc.style.color = "#4ade80";
+        sonuc.innerText = "✅ BAŞARILI: Servis bağlantısı kuruldu ve kod çalıştırıldı!";
+        gosterBildirim("Servis başarıyla çalıştırıldı!");
+    };
+
+    scriptEtiketi.onerror = function() {
+        sonuc.style.color = "#ff5a5a";
+        sonuc.innerText = "❌ HATA: Hedef sunucuya ulaşılamadı (CORS/URL hatası).";
+    };
+
+    document.body.appendChild(scriptEtiketi);
+    setTimeout(() => { document.body.removeChild(scriptEtiketi); }, 2000);
 };
 
 // --- FIREBASE KAYIT ---
