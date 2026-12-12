@@ -2,66 +2,114 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>robloxgo - Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>robloxgo Studio</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Arial,sans-serif}
-body{background:#111;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
-.ust{background:#1f1f24;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #333}
-.logo{font-size:20px;font-weight:800}.logo span{color:#e2231a}
-.butonlar{display:flex;gap:10px}
-button{background:#e2231a;color:#fff;border:0;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer;font-size:14px}
-button:hover{background:#c91d15}
-button.ikincil{background:#333}
-button.ikincil:hover{background:#444}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Arial,sans-serif;user-select:none}
+body{background:#0f0f13;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.ustcubuk{background:#1b1b22;height:50px;display:flex;align-items:center;padding:0 15px;border-bottom:1px solid #2a2a35;gap:15px}
+.logo{font-weight:800;font-size:18px;margin-right:10px}.logo span{color:#e2231a}
+.ust-btn{background:#2a2a35;color:#fff;border:0;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600}
+.ust-btn:hover{background:#3a3a45}
+.ust-btn.yesil{background:#28a745;color:#fff}
+.ust-btn.yesil:hover{background:#218838}
+.ust-btn.kirmizi{background:#dc3545;color:#fff}
+.ust-btn.kirmizi:hover{background:#c82333}
+
 .orta{display:flex;flex:1;overflow:hidden}
-.kenar{width:200px;background:#1a1a1f;border-right:1px solid #333;padding:15px;display:flex;flex-direction:column;gap:10px}
-.kenar h3{font-size:14px;color:#888;margin-bottom:10px}
-.blok-sec{border:2px solid #333;padding:10px;border-radius:6px;text-align:center;cursor:pointer;font-size:14px;font-weight:600}
-.blok-sec.aktif{border-color:#e2231a;background:#2a1a1a}
-.izgara-alani{flex:1;background:#0a0a0f;position:relative;overflow:auto;display:flex;justify-content:center;align-items:center;padding:20px}
-#harita{display:grid;grid-template-columns:repeat(20, 30px);grid-template-rows:repeat(15, 30px);gap:1px;background:#222;border:2px solid #444}
-.hucre{width:30px;height:30px;background:#151515;cursor:pointer;transition:0.1s}
-.hucre:hover{opacity:0.7}
-.hucre.duvar{background:#7a0c0c}
-.hucre.zemin{background:#2e7d32}
-.hucre.tuzak{background:#d97706}
-.alt{height:60px;background:#1f1f24;border-top:1px solid #333;display:flex;align-items:center;justify-content:center;padding:0 20px;gap:10px}
-input{background:#0a0a0f;border:1px solid #444;color:#fff;padding:10px;border-radius:6px;width:250px;font-size:14px;outline:none}
+.sol-panel{width:220px;background:#1b1b22;border-right:1px solid #2a2a35;display:flex;flex-direction:column}
+.panel-baslik{padding:10px;font-size:12px;color:#888;font-weight:700;border-bottom:1px solid #2a2a35;text-transform:uppercase}
+.agac-eleman{padding:8px 15px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;color:#ccc}
+.agac-eleman:hover{background:#2a2a35;color:#fff}
+.agac-eleman.secili{background:#2a2a35;color:#fff;border-left:3px solid #e2231a}
+
+.sag-panel{flex:1;position:relative;background:#0a0a0f;display:flex;justify-content:center;align-items:center;overflow:hidden}
+#tahta{position:relative;background:#15151a;border:1px solid #333;box-shadow:0 0 20px rgba(0,0,0,0.5)}
+.grid-cizgi{position:absolute;inset:0;background-image:linear-gradient(#222 1px,transparent 1px),linear-gradient(90deg,#222 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+#nesneler{position:absolute;inset:0}
+
+.obje{position:absolute;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:bold;cursor:grab;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.2)}
+.obje:active{cursor:grabbing}
+.obje.secilmis{outline:2px solid #e2231a;z-index:999}
+
+.sag-menu{width:260px;background:#1b1b22;border-left:1px solid #2a2a35;display:flex;flex-direction:column}
+.ozellik-satir{display:flex;padding:8px 10px;font-size:12px;border-bottom:1px solid #2a2a35;align-items:center}
+.ozellik-satir label{width:60px;color:#888}
+.ozellik-satir input{flex:1;background:#0f0f13;border:1px solid #333;color:#fff;padding:4px 8px;border-radius:4px;outline:none}
+
+.alt-panel{height:200px;background:#1b1b22;border-top:1px solid #2a2a35;display:flex;flex-direction:column}
+.alt-baslik{padding:8px 15px;font-size:12px;color:#888;border-bottom:1px solid #2a2a35;display:flex;justify-content:space-between;align-items:center}
+textarea{flex:1;background:#0f0f13;border:0;color:#00ff00;padding:10px;font-family:monospace;font-size:13px;resize:none;outline:none}
+
+/* Modal */
+.modal-arka{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:1000}
+.modal-arka.aktif{display:flex}
+.modal{background:#1b1b22;padding:20px;border-radius:8px;width:90%;max-width:600px;border:1px solid #333}
+.modal h3{margin-bottom:10px}
+.modal textarea{height:200px;background:#0a0a0f;border:1px solid #333;border-radius:4px}
 </style>
 </head>
 <body>
 
-<div class="ust">
-    <div class="logo">robloxgo<span>.</span> studio</div>
-    <div class="butonlar">
-        <button class="ikincil" onclick="anaMenu()">Ana Menü</button>
-        <button onclick="oyunuKaydet()">Oyunu Yayınla</button>
-    </div>
+<div class="ustcubuk">
+    <div class="logo">robloxgo<span>.</span> Studio</div>
+    <input type="text" id="oyunAdi" placeholder="Oyun Adı (Örn: Macera)" style="background:#0f0f13;border:1px solid #333;color:#fff;padding:6px 10px;border-radius:4px;outline:none">
+    <button class="ust-btn yesil" onclick="oyunuYayinla()">🚀 Oyunu Yayınla</button>
+    <button class="ust-btn" onclick="disaAktar()">Dışa Aktar (JSON)</button>
+    <button class="ust-btn" style="margin-left:auto" onclick="anaMenu()">Ana Menü</button>
 </div>
 
 <div class="orta">
-    <div class="kenar">
-        <h3>Bloklar</h3>
-        <div class="blok-sec aktif" onclick="blokSec(this, 0)">Boşluk (Sil)</div>
-        <div class="blok-sec" onclick="blokSec(this, 1)">Zemin (Yürünebilir)</div>
-        <div class="blok-sec" onclick="blokSec(this, 2)">Duvar (Geçilmez)</div>
-        <div class="blok-sec" onclick="blokSec(this, 3)">Tuzak (Öldürür)</div>
+    <div class="sol-panel">
+        <div class="panel-baslik">Araçlar</div>
+        <div class="agac-eleman secili" onclick="objeEkleTipi('Zemin')">🟩 Zemin (Yürünebilir)</div>
+        <div class="agac-eleman" onclick="objeEkleTipi('Duvar')">🟥 Duvar (Engel)</div>
+        <div class="agac-eleman" onclick="objeEkleTipi('Altın')">🟨 Altın (Puan)</div>
+        <div class="agac-eleman" onclick="objeEkleTipi('Spawn')">👤 Spawn (Başlangıç)</div>
+        <div class="agac-eleman" onclick="objeEkleTipi('Platform')">🟦 Platform</div>
+        
+        <div class="panel-baslik" style="margin-top:20px">Sahneler</div>
+        <div class="agac-eleman secili">Workspace (Sahne)</div>
     </div>
-    <div class="izgara-alani">
-        <div id="harita"></div>
+
+    <div class="sag-panel">
+        <div id="tahta" style="width: 800px; height: 600px;">
+            <div class="grid-cizgi"></div>
+            <div id="nesneler"></div>
+        </div>
+    </div>
+
+    <div class="sag-menu">
+        <div class="panel-baslik">Özellikler</div>
+        <div id="ozellikler">
+            <div style="padding:15px;font-size:13px;color:#888;text-align:center">Düzenlemek için bir obje seçin.</div>
+        </div>
     </div>
 </div>
 
-<div class="alt">
-    <input type="text" id="oyunAdi" placeholder="Oyunun Adı (Örn: Ali'nin Arenası)" maxlength="30">
-    <span style="color:#888;font-size:13px" id="durumYazi">Hazır</span>
+<div class="alt-panel">
+    <div class="alt-baslik">
+        <span>Script Editörü</span>
+        <span id="scriptHedef" style="color:#e2231a">Seçili obje yok</span>
+    </div>
+    <textarea id="scriptAlani" placeholder="-- Buraya kod yazın (örn: print('Merhaba'))" disabled></textarea>
+</div>
+
+<!-- JSON Modal -->
+<div class="modal-arka" id="jsonModal">
+    <div class="modal">
+        <h3>Oyun Verisi (JSON)</h3>
+        <p style="font-size:12px;color:#888;margin-bottom:10px">Bu veriyi kopyalayıp Firebase'e kaydedebilirsiniz.</p>
+        <textarea id="jsonCikti" readonly></textarea>
+        <button class="ust-btn" style="margin-top:10px" onclick="document.getElementById('jsonModal').classList.remove('aktif')">Kapat</button>
+    </div>
 </div>
 
 <script type="module">
+// Firebase Modülleri
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyAFZWYdn2e5kiW3GKMgxiLg3dLumEX18XU",
@@ -71,79 +119,168 @@ const app = initializeApp({
   messagingSenderId: "253952550476",
   appId: "1:253952550476:web:e59168182e0a612a79b6e9"
 });
-const auth = getAuth(app);
 const db = getFirestore(app);
+const auth = getAuth(app);
 
 let suankiKullanici = null;
-let seciliBlok = 0; // 0: boş, 1: zemin, 2: duvar, 3: tuzak
-const SATIR = 15;
-const SUTUN = 20;
-let haritaVerisi = Array(SATIR).fill().map(() => Array(SUTUN).fill(0));
-
 onAuthStateChanged(auth, user => {
-    if (user) {
-        suankiKullanici = user.email.replace("@robloxgo.app", "");
-    } else {
-        document.getElementById("durumYazi").textContent = "Giriş yapılmamış!";
+    if (user) suankiKullanici = user.email.replace("@robloxgo.app", "");
+});
+
+// Editör Değişkenleri
+let objeler = [];
+let seciliObje = null;
+let siraId = 1;
+let yeniObjeTipi = "Zemin";
+
+const renkler = {
+    "Zemin": "#43a047",
+    "Duvar": "#e53935",
+    "Altın": "#fdd835",
+    "Spawn": "#ffffff",
+    "Platform": "#1e88e5"
+};
+
+const nesnelerDiv = document.getElementById("nesneler");
+const tahta = document.getElementById("tahta");
+
+// Tıklama ile obje ekleme (Sahneye tıklayınca)
+tahta.addEventListener("click", (e) => {
+    if (e.target.classList.contains("obje") || e.target.tagName === "INPUT") return;
+    const rect = tahta.getBoundingClientRect();
+    let x = e.clientX - rect.left;
+    let y = e.clientY - rect.top;
+    
+    // Izgaraya hizala (40px)
+    x = Math.floor(x / 40) * 40;
+    y = Math.floor(y / 40) * 40;
+
+    objeEkle(x, y, 40, 40, yeniObjeTipi, "");
+});
+
+function objeEkleTipi(tip) {
+    yeniObjeTipi = tip;
+    document.querySelectorAll('.agac-eleman').forEach(el => el.classList.remove('secili'));
+    event.currentTarget.classList.add('secili');
+}
+
+function objeEkle(x, y, w, h, tip, kod) {
+    const id = "obj" + (siraId++);
+    const obje = { id, tip, x, y, w, h, renk: renkler[tip] || "#888", kod: kod };
+    objeler.push(obje);
+    objeCiz(obje);
+}
+
+function objeCiz(obje) {
+    const div = document.createElement("div");
+    div.className = "obje";
+    div.id = obje.id;
+    div.style.left = obje.x + "px";
+    div.style.top = obje.y + "px";
+    div.style.width = obje.w + "px";
+    div.style.height = obje.h + "px";
+    div.style.background = obje.renk;
+    div.innerText = obje.tip;
+
+    // Tıklayınca seç
+    div.addEventListener("mousedown", (e) => {
+        e.stopPropagation();
+        objeSec(obje, div);
+    });
+
+    nesnelerDiv.appendChild(div);
+}
+
+function objeSec(obje, div) {
+    document.querySelectorAll('.obje').forEach(el => el.classList.remove('secilmis'));
+    div.classList.add('secilmis');
+    seciliObje = obje;
+    
+    document.getElementById("scriptHedef").innerText = obje.id;
+    const scriptAlani = document.getElementById("scriptAlani");
+    scriptAlani.disabled = false;
+    scriptAlani.value = obje.kod || "";
+    
+    ozellikleriGuncelle(obje);
+}
+
+function ozellikleriGuncelle(obje) {
+    const ozellikDiv = document.getElementById("ozellikler");
+    ozellikDiv.innerHTML = `
+        <div class="ozellik-satir"><label>ID</label> <input type="text" value="${obje.id}" disabled></div>
+        <div class="ozellik-satir"><label>Tip</label> <input type="text" id="ozTip" value="${obje.tip}"></div>
+        <div class="ozellik-satir"><label>X</label> <input type="number" id="ozX" value="${obje.x}"></div>
+        <div class="ozellik-satir"><label>Y</label> <input type="number" id="ozY" value="${obje.y}"></div>
+    `;
+
+    document.getElementById("ozX").addEventListener("change", (e) => {
+        obje.x = parseInt(e.target.value);
+        document.getElementById(obje.id).style.left = obje.x + "px";
+    });
+    document.getElementById("ozY").addEventListener("change", (e) => {
+        obje.y = parseInt(e.target.value);
+        document.getElementById("ozellikler").querySelector("input").value = obje.y;
+        document.getElementById(obje.id).style.top = obje.y + "px";
+    });
+}
+
+// Script alanına yazınca kaydet
+document.getElementById("scriptAlani").addEventListener("input", (e) => {
+    if (seciliObje) {
+        seciliObje.kod = e.target.value;
     }
 });
 
-// Haritayı oluştur
-const haritaDiv = document.getElementById("harita");
-for (let y = 0; y < SATIR; y++) {
-    for (let x = 0; x < SUTUN; x++) {
-        const hucre = document.createElement("div");
-        hucre.className = "hucre";
-        hucre.dataset.x = x;
-        hucre.dataset.y = y;
-        hucre.onclick = () => hucreTikla(hucre, x, y);
-        haritaDiv.appendChild(hucre);
-    }
+// --- YAYINLAMA VE JSON ---
+function projeVerisiAl() {
+    return {
+        v: 1,
+        proje: {
+            parcalar: objeler,
+            scriptler: objeler.filter(o => o.kod && o.kod.trim() !== ""),
+            takimlar: [{ id: "t1", ad: "Kirmizi", renk: "#ef4444" }, { id: "t2", ad: "Mavi", renk: "#3b82f6" }]
+        }
+    };
 }
 
-function hucreTikla(hucre, x, y) {
-    haritaVerisi[y][x] = seciliBlok;
-    hucre.className = "hucre";
-    if (seciliBlok === 1) hucre.classList.add("zemin");
-    if (seciliBlok === 2) hucre.classList.add("duvar");
-    if (seciliBlok === 3) hucre.classList.add("tuzak");
+function disaAktar() {
+    const json = JSON.stringify(projeVerisiAl(), null, 2);
+    document.getElementById("jsonCikti").value = json;
+    document.getElementById("jsonModal").classList.add("aktif");
 }
 
-function blokSec(eleman, tip) {
-    seciliBlok = tip;
-    document.querySelectorAll(".blok-sec").forEach(el => el.classList.remove("aktif"));
-    eleman.classList.add("aktif");
-}
+async function oyunuYayinla() {
+    const ad = document.getElementById("oyunAdi").value.trim();
+    if (!ad) return alert("Lütfen oyununuza bir isim verin!");
+    if (!suankiKullanici) return alert("Oyunu yayınlamak için önce ana menüden giriş yapmalısınız!");
+    if (objeler.length === 0) return alert("Boş bir oyunu yayınlayamazsınız, en az bir blok koyun!");
 
-// Firebase'e Kaydet
-async function oyunuKaydet() {
-    const oyunAdi = document.getElementById("oyunAdi").value.trim();
-    const durum = document.getElementById("durumYazi");
-    
-    if (!suankiKullanici) return alert("Önce ana menüden giriş yapmalısın!");
-    if (!oyunAdi) return alert("Lütfen oyununa bir isim ver!");
-    
-    durum.textContent = "Yayınlanıyor...";
-    
+    const btn = event.target;
+    btn.innerText = "Yayınlanıyor...";
+    btn.disabled = true;
+
     try {
+        const veri = projeVerisiAl();
         await addDoc(collection(db, "oyunlar"), {
-            ad: oyunAdi,
+            ad: ad,
             yapimci: suankiKullanici,
-            harita: haritaVerisi,
+            harita: veri, // Tüm JSON'u buraya kaydediyoruz
             tarih: serverTimestamp()
         });
-        durum.textContent = "Başarıyla Yayınlandı!";
-        durum.style.color = "#4ade80";
-        setTimeout(() => { durum.textContent = "Hazır"; durum.style.color = "#888"; }, 3000);
+        alert("Harika! Oyununuz başarıyla yayınlandı. Ana menüdeki Sunucular sekmesinden oynayabilirsiniz.");
+        btn.innerText = "🚀 Oyunu Yayınla";
     } catch (e) {
         console.error(e);
-        durum.textContent = "Hata oluştu!";
-        durum.style.color = "#ff5a5a";
+        alert("Yayınlama hatası: " + e.message);
+        btn.innerText = "Hata!";
+    } finally {
+        btn.disabled = false;
     }
 }
 
-window.blokSec = blokSec;
-window.oyunuKaydet = oyunuKaydet;
+window.objeEkleTipi = objeEkleTipi;
+window.disaAktar = disaAktar;
+window.oyunuYayinla = oyunuYayinla;
 window.anaMenu = () => parent.postMessage({ type: "ana" }, "*");
 </script>
 </body>
