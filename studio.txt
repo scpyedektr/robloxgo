@@ -22,8 +22,9 @@ header{height:50px;background:#1a1a21;display:flex;align-items:center;padding:0 
 .btn.yesil{background:#28a745}.btn.yesil:hover{background:#218838}
 .btn.mavi{background:#0d6efd}.btn.mavi:hover{background:#0b5ed7}
 
-/* Kullanıcı Bilgisi (Giriş yapınca görünür) */
-.kullanici-bilgi{display:none;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#4ade80;background:#112a1c;padding:6px 12px;border-radius:6px;border:1px solid #1e4d33}
+/* Kullanıcı Bilgisi */
+.kullanici-bilgi{display:none;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#4ade80;background:#112a1c;padding:6px 12px;border-radius:6px;border:1px solid #1e4d33;cursor:pointer;transition:0.2s}
+.kullanici-bilgi:hover{background:#1e4d33}
 .kullanici-bilgi.aktif{display:flex}
 
 /* Ana Gövde */
@@ -73,10 +74,9 @@ header{height:50px;background:#1a1a21;display:flex;align-items:center;padding:0 
     <div class="logo">robloxgo<span>.</span> Studio</div>
     <input type="text" id="oyunAdi" class="oyun-adi-input" placeholder="Oyun Adı" maxlength="30">
     
-    <!-- Giriş Butonu ve Bilgisi -->
-    <button class="btn mavi" id="btnGirisAc" onclick="girisEkraniAc()">🔑 Giriş Yap</button>
-    <div class="kullanici-bilgi" id="kullaniciBilgi">
-        <span id="kAdi"></span>
+    <button class="btn mavi" id="btnGirisAc" onclick="girisEkraniAc()" style="display:none">🔑 Giriş Yap</button>
+    <div class="kullanici-bilgi" id="kullaniciBilgi" onclick="cikisYap()">
+        <span id="kAdi"></span> (Çıkış Yap)
     </div>
 
     <button class="btn yesil" onclick="oyunuYayinla()">🚀 Oyunu Yayınla</button>
@@ -117,7 +117,7 @@ header{height:50px;background:#1a1a21;display:flex;align-items:center;padding:0 
 
 <div id="bildirim"></div>
 
-<!-- Giriş Modalı (Başlangıçta gizli) -->
+<!-- Giriş Modalı -->
 <div class="modal" id="girisModal">
     <div class="modal-kutu">
         <h3>Studio'ya Giriş Yap</h3>
@@ -146,7 +146,7 @@ const auth = getAuth(app);
 
 let suankiKullanici = null;
 
-// Sayfa açıldığında Firebase'den oturum kontrolü yap
+// FIREBASE OTURUM KONTROLÜ (Sayfa açılır açılmaz çalışır)
 onAuthStateChanged(auth, user => {
     const btnGiris = document.getElementById("btnGirisAc");
     const kutu = document.getElementById("kullaniciBilgi");
@@ -163,23 +163,28 @@ onAuthStateChanged(auth, user => {
     }
 });
 
-// Giriş Fonksiyonları
 window.girisEkraniAc = () => document.getElementById("girisModal").classList.add("aktif");
 window.girisEkraniKapat = () => document.getElementById("girisModal").classList.remove("aktif");
 
 window.girisYap = async () => {
     const ad = document.getElementById("gAd").value.trim().toLowerCase();
     const sifre = document.getElementById("gSifre").value;
-    
     if (!ad || !sifre) return gosterBildirim("Kullanıcı adı ve şifre gerekli!", true);
     
     try {
         await signInWithEmailAndPassword(auth, ad + "@robloxgo.app", sifre);
         gosterBildirim("Giriş başarılı! Artık oyun yayınlayabilirsiniz.");
         girisEkraniKapat();
+        document.getElementById("gAd").value = "";
+        document.getElementById("gSifre").value = "";
     } catch (e) {
-        gosterBildirim("Hatalı giriş! Şifrenizi kontrol edin.", true);
+        gosterBildirim("Hatalı giriş! Bilgilerinizi kontrol edin.", true);
     }
+};
+
+window.cikisYap = async () => {
+    await signOut(auth);
+    gosterBildirim("Çıkış yapıldı.");
 };
 
 // Editör Değişkenleri
@@ -238,10 +243,9 @@ function gosterBildirim(mesaj, hata = false) {
     bildirimTimer = setTimeout(() => b.className = "", 3000);
 }
 
-// Yayınlama
 window.oyunuYayinla = async () => {
+    if (!suankiKullanici) return gosterBildirim("Lütfen sağ üstten giriş yapın!", true);
     const ad = document.getElementById("oyunAdi").value.trim();
-    if (!suankiKullanici) return gosterBildirim("Lütfen önce sağ üstten giriş yapın!", true);
     if (!ad) return gosterBildirim("Oyununuza bir isim verin!", true);
     if (objeler.length === 0) return gosterBildirim("Boş bir oyunu yayınlayamazsınız!", true);
 
@@ -253,6 +257,7 @@ window.oyunuYayinla = async () => {
         await addDoc(collection(db, "oyunlar"), {
             ad: ad, yapimci: suankiKullanici, harita: jsonVeri, tarih: serverTimestamp()
         });
+        
         gosterBildirim("Oyun başarıyla yayınlandı! 🚀");
         btn.innerText = "🚀 Oyunu Yayınla"; btn.disabled = false;
     } catch (e) {
