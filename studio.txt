@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>robloxgo - Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Arial,sans-serif}
+body{background:#111;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.ust{background:#1f1f24;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #333}
+.logo{font-size:20px;font-weight:800}.logo span{color:#e2231a}
+.butonlar{display:flex;gap:10px}
+button{background:#e2231a;color:#fff;border:0;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer;font-size:14px}
+button:hover{background:#c91d15}
+button.ikincil{background:#333}
+button.ikincil:hover{background:#444}
+.orta{display:flex;flex:1;overflow:hidden}
+.kenar{width:200px;background:#1a1a1f;border-right:1px solid #333;padding:15px;display:flex;flex-direction:column;gap:10px}
+.kenar h3{font-size:14px;color:#888;margin-bottom:10px}
+.blok-sec{border:2px solid #333;padding:10px;border-radius:6px;text-align:center;cursor:pointer;font-size:14px;font-weight:600}
+.blok-sec.aktif{border-color:#e2231a;background:#2a1a1a}
+.izgara-alani{flex:1;background:#0a0a0f;position:relative;overflow:auto;display:flex;justify-content:center;align-items:center;padding:20px}
+#harita{display:grid;grid-template-columns:repeat(20, 30px);grid-template-rows:repeat(15, 30px);gap:1px;background:#222;border:2px solid #444}
+.hucre{width:30px;height:30px;background:#151515;cursor:pointer;transition:0.1s}
+.hucre:hover{opacity:0.7}
+.hucre.duvar{background:#7a0c0c}
+.hucre.zemin{background:#2e7d32}
+.hucre.tuzak{background:#d97706}
+.alt{height:60px;background:#1f1f24;border-top:1px solid #333;display:flex;align-items:center;justify-content:center;padding:0 20px;gap:10px}
+input{background:#0a0a0f;border:1px solid #444;color:#fff;padding:10px;border-radius:6px;width:250px;font-size:14px;outline:none}
+</style>
+</head>
+<body>
+
+<div class="ust">
+    <div class="logo">robloxgo<span>.</span> studio</div>
+    <div class="butonlar">
+        <button class="ikincil" onclick="anaMenu()">Ana Menü</button>
+        <button onclick="oyunuKaydet()">Oyunu Yayınla</button>
+    </div>
+</div>
+
+<div class="orta">
+    <div class="kenar">
+        <h3>Bloklar</h3>
+        <div class="blok-sec aktif" onclick="blokSec(this, 0)">Boşluk (Sil)</div>
+        <div class="blok-sec" onclick="blokSec(this, 1)">Zemin (Yürünebilir)</div>
+        <div class="blok-sec" onclick="blokSec(this, 2)">Duvar (Geçilmez)</div>
+        <div class="blok-sec" onclick="blokSec(this, 3)">Tuzak (Öldürür)</div>
+    </div>
+    <div class="izgara-alani">
+        <div id="harita"></div>
+    </div>
+</div>
+
+<div class="alt">
+    <input type="text" id="oyunAdi" placeholder="Oyunun Adı (Örn: Ali'nin Arenası)" maxlength="30">
+    <span style="color:#888;font-size:13px" id="durumYazi">Hazır</span>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyAFZWYdn2e5kiW3GKMgxiLg3dLumEX18XU",
+  authDomain: "robloxgo-e32ee.firebaseapp.com",
+  projectId: "robloxgo-e32ee",
+  storageBucket: "robloxgo-e32ee.firebasestorage.app",
+  messagingSenderId: "253952550476",
+  appId: "1:253952550476:web:e59168182e0a612a79b6e9"
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let suankiKullanici = null;
+let seciliBlok = 0; // 0: boş, 1: zemin, 2: duvar, 3: tuzak
+const SATIR = 15;
+const SUTUN = 20;
+let haritaVerisi = Array(SATIR).fill().map(() => Array(SUTUN).fill(0));
+
+onAuthStateChanged(auth, user => {
+    if (user) {
+        suankiKullanici = user.email.replace("@robloxgo.app", "");
+    } else {
+        document.getElementById("durumYazi").textContent = "Giriş yapılmamış!";
+    }
+});
+
+// Haritayı oluştur
+const haritaDiv = document.getElementById("harita");
+for (let y = 0; y < SATIR; y++) {
+    for (let x = 0; x < SUTUN; x++) {
+        const hucre = document.createElement("div");
+        hucre.className = "hucre";
+        hucre.dataset.x = x;
+        hucre.dataset.y = y;
+        hucre.onclick = () => hucreTikla(hucre, x, y);
+        haritaDiv.appendChild(hucre);
+    }
+}
+
+function hucreTikla(hucre, x, y) {
+    haritaVerisi[y][x] = seciliBlok;
+    hucre.className = "hucre";
+    if (seciliBlok === 1) hucre.classList.add("zemin");
+    if (seciliBlok === 2) hucre.classList.add("duvar");
+    if (seciliBlok === 3) hucre.classList.add("tuzak");
+}
+
+function blokSec(eleman, tip) {
+    seciliBlok = tip;
+    document.querySelectorAll(".blok-sec").forEach(el => el.classList.remove("aktif"));
+    eleman.classList.add("aktif");
+}
+
+// Firebase'e Kaydet
+async function oyunuKaydet() {
+    const oyunAdi = document.getElementById("oyunAdi").value.trim();
+    const durum = document.getElementById("durumYazi");
+    
+    if (!suankiKullanici) return alert("Önce ana menüden giriş yapmalısın!");
+    if (!oyunAdi) return alert("Lütfen oyununa bir isim ver!");
+    
+    durum.textContent = "Yayınlanıyor...";
+    
+    try {
+        await addDoc(collection(db, "oyunlar"), {
+            ad: oyunAdi,
+            yapimci: suankiKullanici,
+            harita: haritaVerisi,
+            tarih: serverTimestamp()
+        });
+        durum.textContent = "Başarıyla Yayınlandı!";
+        durum.style.color = "#4ade80";
+        setTimeout(() => { durum.textContent = "Hazır"; durum.style.color = "#888"; }, 3000);
+    } catch (e) {
+        console.error(e);
+        durum.textContent = "Hata oluştu!";
+        durum.style.color = "#ff5a5a";
+    }
+}
+
+window.blokSec = blokSec;
+window.oyunuKaydet = oyunuKaydet;
+window.anaMenu = () => parent.postMessage({ type: "ana" }, "*");
+</script>
+</body>
+</html>
