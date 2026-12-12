@@ -7,22 +7,27 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;user-select:none}
 body{background:#0e0e12;color:#e2e2e9;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+::-webkit-scrollbar { width: 0; height: 0; }
 
 /* Üst Çubuk */
 header{height:50px;background:#1a1a21;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #2a2a35;gap:16px;z-index:10}
 .logo{font-weight:900;font-size:20px;letter-spacing:-0.5px;display:flex;align-items:center;gap:2px}
 .logo span{color:#e2231a}
-.oyun-adi-input{background:#0e0e12;border:1px solid #333;color:#fff;padding:8px 12px;border-radius:6px;width:260px;font-size:13px;outline:none;transition:0.2s}
+.oyun-adi-input{background:#0e0e12;border:1px solid #333;color:#fff;padding:8px 12px;border-radius:6px;width:220px;font-size:13px;outline:none;transition:0.2s}
 .oyun-adi-input:focus{border-color:#e2231a}
-.btn-yayinla{background:#28a745;color:#fff;border:0;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:0.2s}
-.btn-yayinla:hover{background:#218838}
-.btn-ana{background:#2a2a35;color:#fff;border:0;padding:8px 16px;border-radius:6px;font-weight:600;cursor:pointer;margin-left:auto;transition:0.2s}
-.btn-ana:hover{background:#3a3a45}
+
+/* Butonlar */
+.btn{background:#2a2a35;color:#fff;border:0;padding:8px 16px;border-radius:6px;font-weight:600;cursor:pointer;font-size:13px;transition:0.2s;display:flex;align-items:center;gap:6px}
+.btn:hover{background:#3a3a45}
+.btn.yesil{background:#28a745}.btn.yesil:hover{background:#218838}
+.btn.mavi{background:#0d6efd}.btn.mavi:hover{background:#0b5ed7}
+
+/* Kullanıcı Bilgisi (Giriş yapınca görünür) */
+.kullanici-bilgi{display:none;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#4ade80;background:#112a1c;padding:6px 12px;border-radius:6px;border:1px solid #1e4d33}
+.kullanici-bilgi.aktif{display:flex}
 
 /* Ana Gövde */
 .main{display:flex;flex:1;overflow:hidden}
-
-/* Sol Araç Çubuğu */
 .araçlar{width:240px;background:#1a1a21;border-right:1px solid #2a2a35;display:flex;flex-direction:column}
 .panel-baslik{padding:12px 16px;font-size:11px;color:#888;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #2a2a35}
 .araç-btn{padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;font-weight:600;color:#a0a0b0;border-left:3px solid transparent;transition:0.1s}
@@ -32,47 +37,53 @@ header{height:50px;background:#1a1a21;display:flex;align-items:center;padding:0 
 
 /* Orta Sahne */
 .sahne{flex:1;position:relative;background:#0a0a0f;overflow:auto;display:flex;justify-content:center;align-items:center;padding:40px}
-.tahta{width:800px;height:600px;background:#15151c;border:1px solid #2a2a35;box-shadow:0 0 40px rgba(0,0,0,0.5);position:relative;overflow:hidden;background-image:linear-gradient(#222 1px,transparent 1px),linear-gradient(90deg,#222 1px,transparent 1px);background-size:40px 40px}
+.tahta{width:800px;height:600px;background:#15151c;border:1px solid #2a2a35;box-shadow:0 0 40px rgba(0,0,0,0.5);position:relative;overflow:hidden;background-image:linear-gradient(#222 1px,transparent 1px),linear-gradient(90deg,#222 1px,transparent 1px);background-size:40px 40px;flex-shrink:0}
 .obje{position:absolute;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:rgba(255,255,255,0.8);cursor:grab;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.1);transition:outline 0.1s}
 .obje:active{cursor:grabbing}
 .obje.secilmis{outline:3px solid #e2231a;z-index:99;box-shadow:0 0 15px rgba(226,35,26,0.5)}
 
-/* Sağ Panel (Özellikler) */
+/* Sağ Panel */
 .ozellikler{width:260px;background:#1a1a21;border-left:1px solid #2a2a35;display:flex;flex-direction:column}
 .ozel-satir{display:flex;align-items:center;padding:10px 16px;font-size:13px;border-bottom:1px solid #22222b}
 .ozel-satir label{width:50px;color:#888;font-weight:600}
 .ozel-satir input{flex:1;background:#0e0e12;border:1px solid #333;color:#fff;padding:6px 10px;border-radius:4px;outline:none}
-.ozel-satir input:focus{border-color:#e2231a}
 
-/* Alt Panel (Script) */
+/* Alt Panel */
 .alt-panel{height:200px;background:#1a1a21;border-top:1px solid #2a2a35;display:flex;flex-direction:column}
 .alt-baslik{padding:10px 16px;font-size:12px;color:#888;border-bottom:1px solid #22222b;display:flex;justify-content:space-between;align-items:center;font-weight:600}
 .script-alani{flex:1;background:#0e0e12;border:0;color:#4ade80;padding:12px;font-family:'Consolas',monospace;font-size:14px;resize:none;outline:none;line-height:1.5}
 
-/* Bildirim Sistemi (Hata yerine) */
+/* Bildirim */
 #bildirim{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:#28a745;color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.3);opacity:0;transition:0.3s;z-index:999;pointer-events:none}
 #bildirim.aktif{transform:translateX(-50%) translateY(0);opacity:1}
 #bildirim.hata{background:#dc3545}
 
-/* JSON Modal */
+/* Giriş Modalı */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;justify-content:center;align-items:center;z-index:1000;backdrop-filter:blur(3px)}
 .modal.aktif{display:flex}
-.modal-kutu{background:#1a1a21;border:1px solid #333;border-radius:10px;width:90%;max-width:600px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
-.modal-kutu h3{margin-bottom:10px;font-size:18px}
-.modal-kutu textarea{width:100%;height:250px;background:#0e0e12;border:1px solid #333;color:#4ade80;padding:10px;border-radius:6px;font-family:monospace;font-size:12px;resize:none;outline:none;margin-bottom:15px}
+.modal-kutu{background:#1a1a21;border:1px solid #333;border-radius:10px;width:90%;max-width:400px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+.modal-kutu h3{margin-bottom:20px;font-size:20px;text-align:center}
+.giris-input{width:100%;background:#0e0e12;border:1px solid #333;color:#fff;padding:12px;border-radius:6px;font-size:14px;outline:none;margin-bottom:12px}
+.giris-input:focus{border-color:#e2231a}
 </style>
 </head>
 <body>
 
 <header>
     <div class="logo">robloxgo<span>.</span> Studio</div>
-    <input type="text" id="oyunAdi" class="oyun-adi-input" placeholder="Oyun Adı (Örn: Macera Adası)" maxlength="30">
-    <button class="btn-yayinla" onclick="oyunuYayinla()">🚀 Oyunu Yayınla</button>
-    <button class="btn-ana" onclick="anaMenu()">← Ana Menü</button>
+    <input type="text" id="oyunAdi" class="oyun-adi-input" placeholder="Oyun Adı" maxlength="30">
+    
+    <!-- Giriş Butonu ve Bilgisi -->
+    <button class="btn mavi" id="btnGirisAc" onclick="girisEkraniAc()">🔑 Giriş Yap</button>
+    <div class="kullanici-bilgi" id="kullaniciBilgi">
+        <span id="kAdi"></span>
+    </div>
+
+    <button class="btn yesil" onclick="oyunuYayinla()">🚀 Oyunu Yayınla</button>
+    <button class="btn" style="margin-left:auto" onclick="anaMenu()">← Ana Menü</button>
 </header>
 
 <div class="main">
-    <!-- Sol Panel -->
     <div class="araçlar">
         <div class="panel-baslik">Bloklar (Araçlar)</div>
         <div class="araç-btn aktif" onclick="aracSec(this, 'Zemin')"><div class="renk-kare" style="background:#43a047"></div> Zemin</div>
@@ -80,17 +91,14 @@ header{height:50px;background:#1a1a21;display:flex;align-items:center;padding:0 
         <div class="araç-btn" onclick="aracSec(this, 'Altın')"><div class="renk-kare" style="background:#fdd835"></div> Altın</div>
         <div class="araç-btn" onclick="aracSec(this, 'Spawn')"><div class="renk-kare" style="background:#ffffff"></div> Spawn Noktası</div>
         <div class="araç-btn" onclick="aracSec(this, 'Platform')"><div class="renk-kare" style="background:#1e88e5"></div> Platform</div>
-        
         <div class="panel-baslik" style="margin-top:20px">Sahneler</div>
         <div class="araç-btn aktif" style="cursor:default"><div class="renk-kare" style="background:#2a2a35"></div> Workspace</div>
     </div>
 
-    <!-- Orta Sahne -->
     <div class="sahne">
         <div class="tahta" id="tahta"></div>
     </div>
 
-    <!-- Sağ Panel -->
     <div class="ozellikler">
         <div class="panel-baslik">Özellikler</div>
         <div id="ozelIcerik">
@@ -99,7 +107,6 @@ header{height:50px;background:#1a1a21;display:flex;align-items:center;padding:0 
     </div>
 </div>
 
-<!-- Alt Panel -->
 <div class="alt-panel">
     <div class="alt-baslik">
         <span>📜 Script Editörü</span>
@@ -108,25 +115,23 @@ header{height:50px;background:#1a1a21;display:flex;align-items:center;padding:0 
     <textarea id="scriptAlani" class="script-alani" placeholder="-- Blok seçin ve buraya kod yazın..." disabled></textarea>
 </div>
 
-<!-- Bildirim -->
 <div id="bildirim"></div>
 
-<!-- JSON Modal -->
-<div class="modal" id="jsonModal">
+<!-- Giriş Modalı (Başlangıçta gizli) -->
+<div class="modal" id="girisModal">
     <div class="modal-kutu">
-        <h3>Dışa Aktarılan Veri</h3>
-        <p style="font-size:12px;color:#888;margin-bottom:10px">Bu JSON kodunu kopyalayıp dilediğiniz yerde kullanabilirsiniz.</p>
-        <textarea id="jsonCikti" readonly></textarea>
-        <div style="display:flex;justify-content:flex-end;gap:10px">
-            <button class="btn-ana" style="margin:0" onclick="document.getElementById('jsonModal').classList.remove('aktif')">Kapat</button>
-        </div>
+        <h3>Studio'ya Giriş Yap</h3>
+        <input type="text" id="gAd" class="giris-input" placeholder="Kullanıcı Adı" maxlength="14">
+        <input type="password" id="gSifre" class="giris-input" placeholder="Şifre">
+        <button class="btn yesil" style="width:100%;justify-content:center;padding:12px;font-size:15px" onclick="girisYap()">Giriş Yap</button>
+        <button class="btn" style="width:100%;justify-content:center;margin-top:10px" onclick="girisEkraniKapat()">İptal</button>
     </div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyAFZWYdn2e5kiW3GKMgxiLg3dLumEX18XU",
@@ -140,31 +145,57 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 let suankiKullanici = null;
+
+// Sayfa açıldığında Firebase'den oturum kontrolü yap
 onAuthStateChanged(auth, user => {
-    if (user) suankiKullanici = user.email.replace("@robloxgo.app", "");
+    const btnGiris = document.getElementById("btnGirisAc");
+    const kutu = document.getElementById("kullaniciBilgi");
+    
+    if (user) {
+        suankiKullanici = user.email.replace("@robloxgo.app", "");
+        document.getElementById("kAdi").innerText = "🟢 " + suankiKullanici;
+        btnGiris.style.display = "none";
+        kutu.classList.add("aktif");
+    } else {
+        suankiKullanici = null;
+        btnGiris.style.display = "flex";
+        kutu.classList.remove("aktif");
+    }
 });
 
+// Giriş Fonksiyonları
+window.girisEkraniAc = () => document.getElementById("girisModal").classList.add("aktif");
+window.girisEkraniKapat = () => document.getElementById("girisModal").classList.remove("aktif");
+
+window.girisYap = async () => {
+    const ad = document.getElementById("gAd").value.trim().toLowerCase();
+    const sifre = document.getElementById("gSifre").value;
+    
+    if (!ad || !sifre) return gosterBildirim("Kullanıcı adı ve şifre gerekli!", true);
+    
+    try {
+        await signInWithEmailAndPassword(auth, ad + "@robloxgo.app", sifre);
+        gosterBildirim("Giriş başarılı! Artık oyun yayınlayabilirsiniz.");
+        girisEkraniKapat();
+    } catch (e) {
+        gosterBildirim("Hatalı giriş! Şifrenizi kontrol edin.", true);
+    }
+};
+
+// Editör Değişkenleri
 let objeler = [];
 let seciliObje = null;
 let siraId = 1;
 let aktifArac = "Zemin";
-
 const renkler = { "Zemin": "#43a047", "Duvar": "#e53935", "Altın": "#fdd835", "Spawn": "#ffffff", "Platform": "#1e88e5" };
 const tahta = document.getElementById("tahta");
 
-// Sahneye tıklayınca blok ekle
 tahta.addEventListener("click", (e) => {
-    if (e.target !== tahta) return; // Sadece boş alana tıklanınca
+    if (e.target !== tahta) return;
     const rect = tahta.getBoundingClientRect();
     let x = Math.floor((e.clientX - rect.left) / 40) * 40;
     let y = Math.floor((e.clientY - rect.top) / 40) * 40;
-    
-    // Aynı yere iki blok konmasını engelle (Spawn hariç)
-    if (aktifArac !== "Spawn" && objeler.find(o => o.x === x && o.y === y)) {
-        gosterBildirim("Bu alanda zaten bir blok var!", true);
-        return;
-    }
-
+    if (aktifArac !== "Spawn" && objeler.find(o => o.x === x && o.y === y)) return gosterBildirim("Bu alanda zaten blok var!", true);
     const yeniObje = { id: "obj_" + (siraId++), tip: aktifArac, x, y, w: 40, h: 40, renk: renkler[aktifArac], kod: "" };
     objeler.push(yeniObje);
     blokCiz(yeniObje);
@@ -175,11 +206,7 @@ function blokCiz(obje) {
     div.className = "obje"; div.id = obje.id;
     div.style.cssText = `left:${obje.x}px; top:${obje.y}px; width:${obje.w}px; height:${obje.h}px; background:${obje.renk};`;
     div.innerText = obje.tip;
-
-    div.addEventListener("mousedown", (e) => {
-        e.stopPropagation();
-        blokSec(obje, div);
-    });
+    div.addEventListener("mousedown", (e) => { e.stopPropagation(); blokSec(obje, div); });
     tahta.appendChild(div);
 }
 
@@ -187,88 +214,54 @@ function blokSec(obje, div) {
     document.querySelectorAll('.obje').forEach(el => el.classList.remove('secilmis'));
     div.classList.add('secilmis');
     seciliObje = obje;
-
     document.getElementById("scriptHedef").innerText = obje.id + " (" + obje.tip + ")";
     const scriptAlani = document.getElementById("scriptAlani");
     scriptAlani.disabled = false;
     scriptAlani.value = obje.kod || "";
-    
     document.getElementById("ozelIcerik").innerHTML = `
         <div class="ozel-satir"><label>ID</label> <input type="text" value="${obje.id}" disabled></div>
-        <div class="ozel-satir"><label>Tip</label> <input type="text" value="${obje.tip}" disabled></div>
         <div class="ozel-satir"><label>X</label> <input type="number" id="ozX" value="${obje.x}"></div>
         <div class="ozel-satir"><label>Y</label> <input type="number" id="ozY" value="${obje.y}"></div>
     `;
-
-    document.getElementById("ozX").addEventListener("change", (e) => {
-        obje.x = parseInt(e.target.value);
-        div.style.left = obje.x + "px";
-    });
-    document.getElementById("ozY").addEventListener("change", (e) => {
-        obje.y = parseInt(e.target.value);
-        div.style.top = obje.y + "px";
-    });
+    document.getElementById("ozX").addEventListener("change", (e) => { obje.x = parseInt(e.target.value); div.style.left = obje.x + "px"; });
+    document.getElementById("ozY").addEventListener("change", (e) => { obje.y = parseInt(e.target.value); div.style.top = obje.y + "px"; });
 }
 
-document.getElementById("scriptAlani").addEventListener("input", (e) => {
-    if (seciliObje) seciliObje.kod = e.target.value;
-});
+document.getElementById("scriptAlani").addEventListener("input", (e) => { if (seciliObje) seciliObje.kod = e.target.value; });
+window.aracSec = (eleman, tip) => { aktifArac = tip; document.querySelectorAll('.araç-btn').forEach(el => el.classList.remove('aktif')); eleman.classList.add('aktif'); };
 
-function aracSec(eleman, tip) {
-    aktifArac = tip;
-    document.querySelectorAll('.araç-btn').forEach(el => el.classList.remove('aktif'));
-    eleman.classList.add('aktif');
-}
-
-// --- BİLDİRİM SİSTEMİ ---
 let bildirimTimer;
 function gosterBildirim(mesaj, hata = false) {
     const b = document.getElementById("bildirim");
-    b.innerText = mesaj;
-    b.className = "aktif" + (hata ? " hata" : "");
+    b.innerText = mesaj; b.className = "aktif" + (hata ? " hata" : "");
     clearTimeout(bildirimTimer);
     bildirimTimer = setTimeout(() => b.className = "", 3000);
 }
 
-// --- FIREBASE İŞLEMLERİ ---
-function jsonAl() {
-    return { v: 1, proje: { parcalar: objeler, takimlar: [{id:"t1", ad:"Kirmizi", renk:"#ef4444"}, {id:"t2", ad:"Mavi", renk:"#3b82f6"}] } };
-}
-
-function disaAktar() {
-    document.getElementById("jsonCikti").value = JSON.stringify(jsonAl(), null, 2);
-    document.getElementById("jsonModal").classList.add("aktif");
-}
-
-async function oyunuYayinla() {
+// Yayınlama
+window.oyunuYayinla = async () => {
     const ad = document.getElementById("oyunAdi").value.trim();
-    if (!ad) return gosterBildirim("Lütfen oyununuza bir isim verin!", true);
-    if (!suankiKullanici) return gosterBildirim("Yayınlamak için giriş yapmalısınız!", true);
+    if (!suankiKullanici) return gosterBildirim("Lütfen önce sağ üstten giriş yapın!", true);
+    if (!ad) return gosterBildirim("Oyununuza bir isim verin!", true);
     if (objeler.length === 0) return gosterBildirim("Boş bir oyunu yayınlayamazsınız!", true);
 
     try {
-        const btn = document.querySelector(".btn-yayinla");
-        btn.innerText = "Yayınlanıyor...";
-        btn.disabled = true;
+        const btn = document.querySelector(".btn.yesil");
+        btn.innerText = "Yayınlanıyor..."; btn.disabled = true;
 
+        const jsonVeri = { v: 1, proje: { parcalar: objeler, takimlar: [{id:"t1", ad:"Kirmizi", renk:"#ef4444"}, {id:"t2", ad:"Mavi", renk:"#3b82f6"}] } };
         await addDoc(collection(db, "oyunlar"), {
-            ad: ad, yapimci: suankiKullanici, harita: jsonAl(), tarih: serverTimestamp()
+            ad: ad, yapimci: suankiKullanici, harita: jsonVeri, tarih: serverTimestamp()
         });
-        
         gosterBildirim("Oyun başarıyla yayınlandı! 🚀");
-        btn.innerText = "🚀 Oyunu Yayınla";
-        btn.disabled = false;
+        btn.innerText = "🚀 Oyunu Yayınla"; btn.disabled = false;
     } catch (e) {
-        console.error(e);
-        gosterBildirim("Yayınlama hatası: " + e.message, true);
-        document.querySelector(".btn-yayinla").innerText = "🚀 Oyunu Yayınla";
-        document.querySelector(".btn-yayinla").disabled = false;
+        gosterBildirim("Hata: " + e.message, true);
+        document.querySelector(".btn.yesil").innerText = "🚀 Oyunu Yayınla"; 
+        document.querySelector(".btn.yesil").disabled = false;
     }
-}
+};
 
-window.aracSec = aracSec;
-window.oyunuYayinla = oyunuYayinla;
-window.disaAktar = disaAktar;
 window.anaMenu = () => parent.postMessage({ type: "ana" }, "*");
 </script>
 </body>
