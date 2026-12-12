@@ -168,7 +168,7 @@ const BINA = {
   is:      { x: 1500, y: 1500, w: 200, h: 140, ad: "İş Merkezi", renk: "#455a64" },
   kiyafet: { x: 500,  y: 1000, w: 180, h: 140, ad: "Kıyafetçi", renk: "#ad1457" },
   suc:     { x: 500,  y: 1500, w: 180, h: 140, ad: "Sokak", renk: "#4e342e" },
-  parkur:  { x: 2100, y: 900,  w: 140, h: 120, ad: "Parkur", renk: "#7b1fa2" }
+  parkur:  { x: 2100, y: 600,  w: 140, h: 120, ad: "Parkur", renk: "#7b1fa2" }
 };
 const PAL = {
   ten: ["#f1c27d", "#e0ac69", "#c68642", "#8d5524", "#ffdbac"],
@@ -308,6 +308,7 @@ function cik() {
   if (s) { try { s.close(); } catch (_) {} }
   token = null; roomCode = "";
   others.clear(); carMap.clear(); cars = []; houses = []; sohbetEl.innerHTML = "";
+  me.parkur = null;
   ekran("menu");
 }
 $("cik-btn").onclick = cik;
@@ -369,7 +370,8 @@ function snapIsle(m) {
   for (const p of m.oyuncular) {
     gelen.add(p.id);
     if (p.id === myId) {
-      const durumDegisti = (p.arac !== me.arac) || (!!p.hapis !== me.hapis);
+      const parkurBasladi = !me.parkur && p.parkur;
+      const durumDegisti = (p.arac !== me.arac) || (!!p.hapis !== me.hapis) || parkurBasladi;
       Object.assign(me, { rol: p.rol, aranan: p.aranan, para: p.para, hapis: !!p.hapis, arac: p.arac, ap: p.ap, parkur: p.parkur || null });
       if (durumDegisti) { me.x = p.x; me.y = p.y; speed = 0; }
       continue;
@@ -494,8 +496,13 @@ function yakinHesapla() {
   }
 
   for (const [k, b] of Object.entries(BINA)) {
-    if (kutuMesafe(me.x, me.y, b) < 60) {
-      if (k === "parkur") { yakin = { tur: "bina", id: k, yazi: me.parkur ? "Parkurda: " + me.parkur.index + "/" + me.parkur.toplam : "E: Parkura başla (+$5000)" }; return; }
+    const menzil = k === "parkur" ? 80 : 60;
+    if (kutuMesafe(me.x, me.y, b) < menzil) {
+      if (k === "parkur") {
+        if (me.parkur) yakin = { tur: null, yazi: "Parkurda: " + me.parkur.index + "/" + me.parkur.toplam };
+        else yakin = { tur: "bina", id: k, yazi: "E: Parkura başla (+$5000)" };
+        return;
+      }
       if (k === "karakol") yakin = { tur: "bina", id: k, yazi: me.rol === "polis" ? "E: Görevden ayrıl" : "E: Polis ol" };
       else if (k === "is") yakin = { tur: "bina", id: k, yazi: "E: Çalış (+$25)" };
       else if (k === "suc") yakin = { tur: "bina", id: k, yazi: "E: Suç işle (+$200, aranırsın)" };
@@ -668,7 +675,7 @@ function ciz() {
 
   for (const e of houses) drawEv(e);
 
-  // Parkur hedefleri
+  // Parkur hedefleri (sıradaki hedef)
   if (me.parkur && me.parkur.hedef) {
     const h = me.parkur.hedef;
     const t = (Date.now() % 1000) / 1000;
@@ -796,7 +803,7 @@ function listeCiz(odalarList) {
     el.appendChild(d);
   }
 }
-const SURUM = "v4";
+const SURUM = "v5";
 function durumYaz(m) { const e = $("durum-satir"); if (e) e.textContent = m; }
 async function listeYenile() {
   if (!ws || ws.readyState !== 1) {
