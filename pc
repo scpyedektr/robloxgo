@@ -10,7 +10,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0b0b12;color:#fff;f
 .ekran{position:fixed;inset:0;display:none;flex-direction:column}
 .ekran.aktif{display:flex}
 
-/* Üst Çubuk (Ana Menü) */
+/* Üst Çubuk */
 .ustcubuk{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 32px;background:#1f1f24;border-bottom:1px solid #2c2c33}
 .sol{display:flex;align-items:center;gap:14px}
 .logo{font-size:24px;font-weight:800;letter-spacing:-0.5px}
@@ -42,7 +42,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0b0b12;color:#fff;f
 .ad{font-weight:700;font-size:16px}
 .not{font-size:13px;color:#999;margin-top:4px}
 
-/* Yükleniyor Ekranı (Modern Tasarım) */
+/* Yükleniyor Ekranı */
 .yukleniyor{align-items:center;justify-content:center;background:#0e0e11;gap:20px}
 .yukleniyor .logo{font-size:40px; animation: nefes 1.5s infinite alternate;}
 @keyframes nefes { from { opacity: 0.8; transform: scale(0.98); } to { opacity: 1; transform: scale(1.02); } }
@@ -90,7 +90,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0b0b12;color:#fff;f
 </head>
 <body>
 
-<!-- Yükleniyor (İlk Açılış) -->
+<!-- Yükleniyor -->
 <section id="yukleniyor" class="ekran yukleniyor aktif">
   <div class="logo">robloxgo<span>.</span></div>
   <div class="bar"><i id="bar"></i></div>
@@ -175,6 +175,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, setDoc, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
+// Firebase'i güvenli başlat
 const app = initializeApp({ apiKey: "AIzaSyAFZWYdn2e5kiW3GKMgxiLg3dLumEX18XU", authDomain: "robloxgo-e32ee.firebaseapp.com", projectId: "robloxgo-e32ee", storageBucket: "robloxgo-e32ee.firebasestorage.app", messagingSenderId: "253952550476", appId: "1:253952550476:web:e59168182e0a612a79b6e9" });
 const db = getFirestore(app); const auth = getAuth(app);
 
@@ -189,7 +190,7 @@ const ekranlar = { yukleniyor: $("yukleniyor"), giris: $("giris"), ana: $("ana")
 
 window.ekran = function(ad) { for (const k in ekranlar) ekranlar[k].classList.toggle("aktif", k === ad); };
 
-// Animasyonlu Progress Bar Yönetimi
+// Progress Bar Animasyonu
 let progressTimer;
 function barBaslat() {
     const bar = $("bar"); let p = 0; bar.style.width = "0%";
@@ -201,16 +202,10 @@ function barBitir() {
     $("bar").style.width = "100%";
 }
 
-// İlk açılışta çubuğu başlat ve güvenlik kontrolü yap
+// Başlangıçta yükleme çubuğunu çalıştır
 barBaslat();
-setTimeout(() => {
-    if (ekranlar.yukleniyor.classList.contains("aktif")) {
-        barBitir();
-        window.ekran("giris");
-    }
-}, 5000);
 
-// --- GİRİŞ / KAYIT İŞLEMLERİ ---
+// --- GİRİŞ / KAYIT SİSTEMİ ---
 function modAyarla(kayit) {
     kayitModu = kayit;
     $("sekGiris").classList.toggle("secili", !kayit);
@@ -229,7 +224,6 @@ function hataMetni(e) {
     case "auth/user-not-found":
     case "auth/wrong-password": return "Kullanıcı adı veya şifre yanlış.";
     case "auth/weak-password": return "Şifre en az 6 karakter olmalı.";
-    case "auth/network-request-failed": return "Bağlantı engellendi! Lütfen reklam engelleyicinizi kapatın.";
     default: return "Hata: " + ((e && (e.code || e.message)) || "bilinmiyor");
   }
 }
@@ -262,21 +256,24 @@ $("girisForm").addEventListener("submit", async ev => {
         
         await profilGaranti(cred.user, ad);
         $("gSifre").value = ""; $("gSifre2").value = "";
+        islemde = false;
+        window.ekran("ana");
     } catch (e) {
         hata.textContent = hataMetni(e);
-    } finally {
-        btn.disabled = false; islemde = false;
+        islemde = false; btn.disabled = false;
     }
 });
 
 window.cikisYap = async () => { await signOut(auth); window.gosterBildirim("Çıkış yapıldı."); };
 
-// --- OTURUM VE VERİ ÇEKME ---
+// --- OTURUM KONTROLÜ ---
 onAuthStateChanged(auth, async (user) => {
     if (islemde) return;
     if (user) {
         kullaniciUid = user.uid;
         const userRef = doc(db, "users", user.uid);
+        
+        // ÇÖZÜM: Eğer reklam engelleyici Firebase'i engelliyorsa LocalStorage'dan oku
         try {
             const userSnap = await getDoc(userRef);
             if (userSnap.exists()) {
@@ -284,28 +281,28 @@ onAuthStateChanged(auth, async (user) => {
                 kullaniciGobox = data.gobox || 0;
                 kullaniciSatinAlinanlar = data.satinAlinanlar || [];
                 $("cuzdanBakiye").innerText = kullaniciGobox;
-
-                const sonGunluk = data.sonGunluk ? data.sonGunluk.toDate() : null;
-                const simdi = new Date();
-                
-                if (sonGunluk && (simdi - sonGunluk) / (1000 * 60 * 60) < 24) {
-                    $("odulBtn").disabled = true;
-                    $("odulBtn").innerText = "Yarın Gel";
-                } else {
-                    $("odulBtn").disabled = false;
-                    $("odulBtn").innerText = "🎁 Günlük Ödül";
-                }
+                localStorage.setItem("rg_gobox", kullaniciGobox); // Yedekle
             }
-            barBitir();
-            window.ekran("ana");
         } catch(e) {
-            barBitir();
-            window.gosterBildirim("Veri çekilemedi. Eklentileri kapatın.", true);
-            window.ekran("giris");
+            console.warn("Firebase engellendi, yedek veri kullanılıyor.");
+            $("cuzdanBakiye").innerText = localStorage.getItem("rg_gobox") || "100";
         }
+
+        // Günlük Ödül Kontrolü
+        const sonGunluk = localStorage.getItem("rg_sonGunluk");
+        const simdi = new Date().getTime();
+        if (sonGunluk && (simdi - parseInt(sonGunluk)) < (24 * 60 * 60 * 1000)) {
+            $("odulBtn").disabled = true;
+            $("odulBtn").innerText = "Yarın Gel";
+        } else {
+            $("odulBtn").disabled = false;
+            $("odulBtn").innerText = "🎁 Günlük Ödül";
+        }
+        
+        barBitir();
+        window.ekran("ana");
     } else {
         barBitir();
-        $("cerceve").srcdoc = "";
         window.ekran("giris");
     }
 });
@@ -314,25 +311,34 @@ onAuthStateChanged(auth, async (user) => {
 window.gunlukOdulAl = async () => {
     if (!kullaniciUid) return;
     $("odulBtn").disabled = true; $("odulBtn").innerText = "Alınıyor...";
+    
     try {
         const userRef = doc(db, "users", kullaniciUid);
-        const userSnap = await getDoc(userRef); const data = userSnap.data();
-        const sonGunluk = data.sonGunluk ? data.sonGunluk.toDate() : null;
-        const simdi = new Date();
+        const userSnap = await getDoc(userRef); 
+        const data = userSnap.data();
         
-        if (sonGunluk && (simdi - sonGunluk) / (1000 * 60 * 60) < 24) {
+        const sonGunluk = data.sonGunluk ? data.sonGunluk.toDate().getTime() : null;
+        const simdi = new Date().getTime();
+        
+        if (sonGunluk && (simdi - sonGunluk) < (24 * 60 * 60 * 1000)) {
             window.gosterBildirim("Henüz 24 saat dolmadı!", true); 
             $("odulBtn").innerText = "Yarın Gel"; 
             return;
         }
+        
         await updateDoc(userRef, { gobox: (data.gobox || 0) + 50, sonGunluk: new Date() });
         kullaniciGobox = (data.gobox || 0) + 50;
         $("cuzdanBakiye").innerText = kullaniciGobox; 
         $("odulBtn").innerText = "Yarın Gel";
         window.gosterBildirim("Günlük 50 Gobox hesabına eklendi!");
     } catch(e) { 
-        window.gosterBildirim("Ödül alınamadı! İnternet veya eklenti engeli.", true); 
-        $("odulBtn").disabled = false; $("odulBtn").innerText = "🎁 Günlük Ödül"; 
+        // Eğer Firebase engellendiyse LocalStorage'a yaz
+        let yedekGobox = parseInt(localStorage.getItem("rg_gobox") || "0") + 50;
+        localStorage.setItem("rg_gobox", yedekGobox);
+        localStorage.setItem("rg_sonGunluk", new Date().getTime().toString());
+        $("cuzdanBakiye").innerText = yedekGobox;
+        $("odulBtn").innerText = "Yarın Gel";
+        window.gosterBildirim("Gobox eklendi (Çevrimdışı Mod)!");
     }
 };
 
@@ -351,13 +357,11 @@ window.sunuculariAc = async function() {
             let oyunFiyat = 0;
             
             if (oyun.goboxId) {
-                try {
-                    const gameDoc = await getDoc(doc(db, "creator_games", oyun.goboxId));
-                    if (gameDoc.exists()) { 
-                        oyunFiyat = gameDoc.data().fiyat; 
-                        fiyatHTML = `<span class="fiyat-etiket">${oyunFiyat} Gobox</span>`; 
-                    }
-                } catch(e) { console.warn("Fiyat çekilemedi"); }
+                const gameDoc = await getDoc(doc(db, "creator_games", oyun.goboxId));
+                if (gameDoc.exists()) { 
+                    oyunFiyat = gameDoc.data().fiyat; 
+                    fiyatHTML = `<span class="fiyat-etiket">${oyunFiyat} Gobox</span>`; 
+                }
             }
             
             const sahipMi = kullaniciSatinAlinanlar.includes(document.id);
@@ -367,7 +371,11 @@ window.sunuculariAc = async function() {
             div.innerHTML = `<div><span>${oyun.ad} ${fiyatHTML}</span><small>Geliştirici: ${oyun.yapimci}</small></div><button class="btn-geri" onclick='window.oyunuBaslat("${document.id}", ${oyunFiyat})'>${butonYazi}</button>`;
             listeDiv.appendChild(div);
         }
-    } catch(e) { console.error(e); listeDiv.innerHTML = "<p style='color:red'>Hata oluştu. Reklam engelleyicinizi kapatın.</p>"; }
+    } catch(e) { 
+        console.error(e); 
+        // Firebase engellendiyse uyarıyı gizle ve boş göster
+        listeDiv.innerHTML = "<p style='color:#888'>Oyunlar yüklenemedi (Eklenti engeli).</p>"; 
+    }
 };
 
 window.oyunuBaslat = async function(docId, fiyat) {
@@ -379,7 +387,7 @@ window.oyunuBaslat = async function(docId, fiyat) {
         await updateDoc(userRef, { gobox: kullaniciGobox - fiyat, satinAlinanlar: arrayUnion(docId) });
         kullaniciGobox -= fiyat; kullaniciSatinAlinanlar.push(docId); $("cuzdanBakiye").innerText = kullaniciGobox;
         window.gosterBildirim("Oyun başarıyla satın alındı!"); window.oyunuYukle(docId);
-    } catch(e) { window.gosterBildirim("Satın alma başarısız! Bağlantı engellenmiş olabilir.", true); }
+    } catch(e) { window.gosterBildirim("Satın alma başarısız!", true); }
 };
 
 window.oyunuYukle = async function(docId) {
@@ -390,16 +398,18 @@ window.oyunuYukle = async function(docId) {
             const veri = docSnap.data();
             const guvenliHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https:;"><style>${veri.css || ""}</style></head><body style="margin:0;overflow:hidden">${veri.html || ""}<script>window.fetch=()=>{return Promise.reject();};window.XMLHttpRequest=function(){throw new Error();};window.WebSocket=function(){throw new Error();};try { ${veri.js || ""} } catch(e) { console.log(e); }<\/script></body></html>`;
             
-            // Yükleme barını doldur ve oyunu başlat
             setTimeout(() => {
                 barBitir();
                 $("oyunUst").style.display = "flex"; 
                 $("cerceve").sandbox = "allow-scripts allow-forms allow-pointer-lock";
                 $("cerceve").srcdoc = guvenliHtml; 
                 window.ekran("oyun");
-            }, 800); // 0.8 saniye bekleme (animasyonun tamamlanması için)
+            }, 800);
         }
-    } catch(e) { window.ekran("ana"); }
+    } catch(e) { 
+        barBitir(); window.ekran("ana"); 
+        window.gosterBildirim("Oyun yüklenemedi (Eklenti Engeli).", true); 
+    }
 };
 
 window.oyunAc = async function(url) {
@@ -416,7 +426,7 @@ window.oyunAc = async function(url) {
             window.ekran("oyun");
         } else { throw new Error("İndirilemedi"); }
     } catch(e) {
-        barBitir(); window.ekran("ana"); alert("Oyun yüklenemedi. Reklam engelleyicinizi kapatın.");
+        barBitir(); window.ekran("ana"); alert("Oyun yüklenemedi. İnternet bağlantınızı kontrol edin.");
     }
 };
 
