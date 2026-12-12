@@ -3,25 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>robloxgo - Studio</title>
+<title>robloxgo - Gerçek Studio</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Arial,sans-serif}
 body{background:#111;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .ust{background:#1f1f24;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #333}
 .logo{font-size:20px;font-weight:800}.logo span{color:#e2231a}
-.butonlar{display:flex;gap:10px}
 button{background:#e2231a;color:#fff;border:0;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer;font-size:14px}
 button:hover{background:#c91d15}
 button.ikincil{background:#333}
-button.ikincil:hover{background:#444}
 .orta{display:flex;flex:1;overflow:hidden}
-.kenar{width:200px;background:#1a1a1f;border-right:1px solid #333;padding:15px;display:flex;flex-direction:column;gap:10px}
-.kenar h3{font-size:14px;color:#888;margin-bottom:10px}
+.kenar{width:220px;background:#1a1a1f;border-right:1px solid #333;padding:15px;display:flex;flex-direction:column;gap:10px}
 .blok-sec{border:2px solid #333;padding:10px;border-radius:6px;text-align:center;cursor:pointer;font-size:14px;font-weight:600}
 .blok-sec.aktif{border-color:#e2231a;background:#2a1a1a}
-.izgara-alani{flex:1;background:#0a0a0f;position:relative;overflow:auto;display:flex;justify-content:center;align-items:center;padding:20px}
-#harita{display:grid;grid-template-columns:repeat(20, 30px);grid-template-rows:repeat(15, 30px);gap:1px;background:#222;border:2px solid #444}
-.hucre{width:30px;height:30px;background:#151515;cursor:pointer;transition:0.1s}
+.izgara-alani{flex:1;background:#0a0a0f;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center;}
+#kamera{position:absolute; transform-origin: center;}
+#harita{display:grid; gap:1px; background:#222; border:2px solid #444;}
+.hucre{width:30px;height:30px;background:#151515;cursor:crosshair;}
 .hucre:hover{opacity:0.7}
 .hucre.duvar{background:#7a0c0c}
 .hucre.zemin{background:#2e7d32}
@@ -33,7 +31,7 @@ input{background:#0a0a0f;border:1px solid #444;color:#fff;padding:10px;border-ra
 <body>
 
 <div class="ust">
-    <div class="logo">robloxgo<span>.</span> studio</div>
+    <div class="logo">robloxgo<span>.</span> Gerçek Studio</div>
     <div class="butonlar">
         <button class="ikincil" onclick="anaMenu()">Ana Menü</button>
         <button onclick="oyunuKaydet()">Oyunu Yayınla</button>
@@ -42,14 +40,21 @@ input{background:#0a0a0f;border:1px solid #444;color:#fff;padding:10px;border-ra
 
 <div class="orta">
     <div class="kenar">
-        <h3>Bloklar</h3>
-        <div class="blok-sec aktif" onclick="blokSec(this, 0)">Boşluk (Sil)</div>
-        <div class="blok-sec" onclick="blokSec(this, 1)">Zemin (Yürünebilir)</div>
-        <div class="blok-sec" onclick="blokSec(this, 2)">Duvar (Geçilmez)</div>
-        <div class="blok-sec" onclick="blokSec(this, 3)">Tuzak (Öldürür)</div>
+        <h3>Fırça (Bloklar)</h3>
+        <div class="blok-sec aktif" onclick="blokSec(this, 0)">Sil (Boşluk)</div>
+        <div class="blok-sec" onclick="blokSec(this, 1)">Zemin</div>
+        <div class="blok-sec" onclick="blokSec(this, 2)">Duvar</div>
+        <div class="blok-sec" onclick="blokSec(this, 3)">Tuzak</div>
+        
+        <h3 style="margin-top:20px">Servisler (API)</h3>
+        <div style="font-size:12px;color:#888;line-height:1.5">
+            Oyun içinde <code>api.get("playertime")</code> veya <code>api.get("linkservice", {url:"..."})</code> çağırabilirsin.
+        </div>
     </div>
     <div class="izgara-alani">
-        <div id="harita"></div>
+        <div id="kamera">
+            <div id="harita"></div>
+        </div>
     </div>
 </div>
 
@@ -75,20 +80,17 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 let suankiKullanici = null;
-let seciliBlok = 0; // 0: boş, 1: zemin, 2: duvar, 3: tuzak
+let seciliBlok = 0;
 const SATIR = 15;
 const SUTUN = 20;
 let haritaVerisi = Array(SATIR).fill().map(() => Array(SUTUN).fill(0));
+let fareBasili = false;
 
 onAuthStateChanged(auth, user => {
-    if (user) {
-        suankiKullanici = user.email.replace("@robloxgo.app", "");
-    } else {
-        document.getElementById("durumYazi").textContent = "Giriş yapılmamış!";
-    }
+    if (user) suankiKullanici = user.email.replace("@robloxgo.app", "");
+    else document.getElementById("durumYazi").textContent = "Giriş yapılmamış!";
 });
 
-// Haritayı oluştur
 const haritaDiv = document.getElementById("harita");
 for (let y = 0; y < SATIR; y++) {
     for (let x = 0; x < SUTUN; x++) {
@@ -96,10 +98,16 @@ for (let y = 0; y < SATIR; y++) {
         hucre.className = "hucre";
         hucre.dataset.x = x;
         hucre.dataset.y = y;
-        hucre.onclick = () => hucreTikla(hucre, x, y);
+        
+        // Tıklayınca veya fareyle üzerinden geçince blok koy
+        hucre.addEventListener("mousedown", () => { fareBasili = true; hucreTikla(hucre, x, y); });
+        hucre.addEventListener("mouseenter", () => { if(fareBasili) hucreTikla(hucre, x, y); });
+        
         haritaDiv.appendChild(hucre);
     }
 }
+haritaDiv.style.gridTemplateColumns = `repeat(${SUTUN}, 30px)`;
+window.addEventListener("mouseup", () => fareBasili = false);
 
 function hucreTikla(hucre, x, y) {
     haritaVerisi[y][x] = seciliBlok;
@@ -115,16 +123,14 @@ function blokSec(eleman, tip) {
     eleman.classList.add("aktif");
 }
 
-// Firebase'e Kaydet
 async function oyunuKaydet() {
     const oyunAdi = document.getElementById("oyunAdi").value.trim();
     const durum = document.getElementById("durumYazi");
     
-    if (!suankiKullanici) return alert("Önce ana menüden giriş yapmalısın!");
-    if (!oyunAdi) return alert("Lütfen oyununa bir isim ver!");
+    if (!suankiKullanici) return alert("Önce giriş yapmalısın!");
+    if (!oyunAdi) return alert("Oyununa isim ver!");
     
     durum.textContent = "Yayınlanıyor...";
-    
     try {
         await addDoc(collection(db, "oyunlar"), {
             ad: oyunAdi,
@@ -136,8 +142,7 @@ async function oyunuKaydet() {
         durum.style.color = "#4ade80";
         setTimeout(() => { durum.textContent = "Hazır"; durum.style.color = "#888"; }, 3000);
     } catch (e) {
-        console.error(e);
-        durum.textContent = "Hata oluştu!";
+        durum.textContent = "Hata!";
         durum.style.color = "#ff5a5a";
     }
 }
