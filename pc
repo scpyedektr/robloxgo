@@ -49,7 +49,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
 .geri{pointer-events:auto;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
 .geri:hover{background:rgba(0,0,0,.8)}
 
-/* Sunucular Listesi */
 .oyun-listesi{display:flex;flex-direction:column;gap:10px}
 .oyun-satir{background:#24242a;padding:15px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
 .oyun-satir span{font-weight:600}
@@ -83,10 +82,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
       <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"><div class="resim r3"></div><div class="bilgi-kutu"><div class="ad">Oyun 3</div><div class="not">PvP takım savaşı</div></div></div>
       <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game4"><div class="resim r5"></div><div class="bilgi-kutu"><div class="ad">Oyun 4</div><div class="not">Korku · labirentte hayatta kal</div></div></div>
       
-      <!-- Studio Kartı Artık studio Uzantısız Dosyasını Çekiyor -->
+      <!-- Studio Linki (Uzantısız) -->
       <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/studio"><div class="resim r4"></div><div class="bilgi-kutu"><div class="ad">Studio</div><div class="not">Kendi oyununu yap</div></div></div>
       
-      <div class="kart" onclick="sunuculariAc()" style="background:#1a1a2e;">
+      <!-- Sunucular Butonu (Düzeltildi) -->
+      <div class="kart" onclick="window.sunuculariAc()" style="background:#1a1a2e;">
         <div class="resim" style="background:linear-gradient(135deg,#2b2b40,#111);display:flex;align-items:center;justify-content:center;">
             <svg viewBox="0 0 24 24" style="width:48px;height:48px;fill:#e2231a"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
         </div>
@@ -101,7 +101,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
     <div class="sol">
       <div class="logo">robloxgo<span>.</span> Sunucular</div>
     </div>
-    <button class="btn-geri" onclick="ekran('ana')">Geri Dön</button>
+    <button class="btn-geri" onclick="window.ekran('ana')">Geri Dön</button>
   </div>
   <div class="govde">
     <div class="baslik">Yayınlanan Oyunlar</div>
@@ -136,11 +136,15 @@ const app = initializeApp({
 const db = getFirestore(app);
 
 function $(id) { return document.getElementById(id); }
-const ekranlar = { ana: $("ana"), sunucular: $("sunucular"), yukleniyor: $("yukleniyor"), oyun: $("oyun") };
-window.ekran = function(ad) { for (const k in ekranlar) ekranlar[k].classList.toggle("aktif", k === ad); };
+
+// Ekran geçiş fonksiyonunu window'a ata
+window.ekran = function(ad) { 
+    const ekranlar = { ana: $("ana"), sunucular: $("sunucular"), yukleniyor: $("yukleniyor"), oyun: $("oyun") };
+    for (const k in ekranlar) ekranlar[k].classList.toggle("aktif", k === ad); 
+};
 
 async function oyunAc(url) {
-  ekran("yukleniyor");
+  window.ekran("yukleniyor");
   const bar = $("bar");
   let p = 0;
   bar.style.width = "0%";
@@ -150,16 +154,15 @@ async function oyunAc(url) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.text();
   });
-  const sonuc = await Promise.allSettled([istek, new Promise(r => setTimeout(r, 2000))]);
+  const sonuc = await Promise.allSettled([istek, new Promise(r => setTimeout(r, 1000))]);
   clearInterval(zamanlayici);
   bar.style.width = "100%";
 
   if (sonuc[0].status === "fulfilled") {
-    // Studio'yu iframe içine yüklerken çökmesini engellemek için sadece "srcdoc" kullanmıyoruz, boyut veriyoruz.
     $("cerceve").srcdoc = sonuc[0].value;
-    ekran("oyun");
+    window.ekran("oyun");
   } else {
-    ekran("ana");
+    window.ekran("ana");
     alert("Oyun yüklenemedi. İnternet bağlantınızı kontrol edin.");
   }
 }
@@ -168,8 +171,9 @@ document.querySelectorAll(".kart[data-url]").forEach(k => {
   k.addEventListener("click", () => oyunAc(k.dataset.url));
 });
 
+// Fonksiyonu window'a ata ki onclick görebilsin
 window.sunuculariAc = async function() {
-    ekran("sunucular");
+    window.ekran("sunucular");
     const listeDiv = $("oyunListe");
     listeDiv.innerHTML = "<p style='color:#888'>Oyunlar çekiliyor...</p>";
     try {
@@ -188,7 +192,7 @@ window.sunuculariAc = async function() {
                     <span>${oyun.ad}</span>
                     <small>Yapımcı: ${oyun.yapimci}</small>
                 </div>
-                <button class="btn-geri" onclick='oyunuBaslat("${doc.id}")'>Oyna</button>
+                <button class="btn-geri" onclick='window.oyunuBaslat("${doc.id}")'>Oyna</button>
             `;
             listeDiv.appendChild(div);
         });
@@ -198,47 +202,45 @@ window.sunuculariAc = async function() {
     }
 }
 
-// BURASI DÜZELTİLDİ: Oyun açılırken çökmemesi için güvenli veri okuma yapıldı
 window.oyunuBaslat = async function(docId) {
-    ekran("yukleniyor");
+    window.ekran("yukleniyor");
     try {
         const docRef = doc(db, "oyunlar", docId);
         const docSnap = await getDoc(docRef);
         
         if(docSnap.exists()) {
             const veri = docSnap.data();
-            // Studio JSON'unu güvenli bir şekilde kontrol et
             let parcalar = (veri.harita && veri.harita.proje && veri.harita.proje.parcalar) ? veri.harita.proje.parcalar : [];
             
-            // Eğer eski bir oyun kaydıysa (direkt dizi ise) onu da destekle
-            if (Array.isArray(veri.harita)) parcalar = veri.harita;
-
             if(parcalar.length === 0) {
                 alert("Bu oyunda hiç blok yok!");
-                return ekran("ana");
+                return window.ekran("ana");
             }
             
-            // Haritayı oyuna dönüştür
             const haritaJson = JSON.stringify(parcalar);
+            
+            // Spawn noktasını bul
+            const spawn = parcalar.find(p => p.tip === "Spawn") || { x: 400, y: 300 };
+            const baslangicX = spawn.x + 5;
+            const baslangicY = spawn.y + 5;
             
             const oyunHtml = `
             <!DOCTYPE html>
             <html><head><style>
                 body { margin:0; background:#111; overflow:hidden; }
                 #harita { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:800px; height:600px; background:#0a0a0f; border:1px solid #333; }
-                .blok { position:absolute; width:40px; height:40px; box-sizing:border-box; }
+                .blok { position:absolute; width:40px; height:40px; box-sizing:border-box; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.1); }
                 .oyuncu { position:absolute; width:30px; height:30px; background:#0ea5e9; border-radius:50%; transition:0.05s; z-index:10; margin:5px; }
             </style></head><body>
                 <div id="harita"></div>
                 <div id="oyuncu" class="oyuncu"></div>
                 <script>
                     const parcalar = ${haritaJson};
-                    let px = 400, py = 300; 
+                    let px = ${baslangicX}, py = ${baslangicY}; 
                     
                     const haritaDiv = document.getElementById("harita");
                     const oyuncuDiv = document.getElementById("oyuncu");
                     
-                    // Blokları çiz
                     parcalar.forEach(p => {
                         const b = document.createElement("div");
                         b.className = "blok";
@@ -266,20 +268,20 @@ window.oyunuBaslat = async function(docId) {
             `;
             
             $("cerceve").srcdoc = oyunHtml;
-            ekran("oyun");
+            window.ekran("oyun");
         } else {
             alert("Oyun bulunamadı!");
-            ekran("ana");
+            window.ekran("ana");
         }
     } catch(e) {
         console.error(e);
         alert("Oyun yüklenirken hata oluştu: " + e.message);
-        ekran("ana");
+        window.ekran("ana");
     }
 };
 
 window.addEventListener("message", e => {
-  if (e.data && e.data.type === "ana") { $("cerceve").srcdoc = ""; ekran("ana"); }
+  if (e.data && e.data.type === "ana") { $("cerceve").srcdoc = ""; window.ekran("ana"); }
 });
 </script>
 </body>
