@@ -18,7 +18,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
 .discord-btn:hover{background:#4752c4;transform:translateY(-2px)}
 .discord-btn svg{width:18px;height:18px;fill:currentColor}
 
-/* Cüzdan ve Ödül Alanı */
 .sag-ust{display:flex;align-items:center;gap:12px}
 .cuzdan{background:#2a1a10;color:#fd7e14;border:1px solid #fd7e14;padding:6px 14px;border-radius:8px;font-weight:800;display:flex;align-items:center;gap:6px;font-size:14px}
 .odul-btn{background:#8b5cf6;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;transition:0.2s;display:flex;align-items:center;gap:6px;font-size:13px}
@@ -55,17 +54,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
 .geri{pointer-events:auto;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
 .geri:hover{background:rgba(0,0,0,.8)}
 
-/* Sunucular Listesi */
 .oyun-listesi{display:flex;flex-direction:column;gap:10px}
 .oyun-satir{background:#24242a;padding:15px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
 .oyun-satir span{font-weight:600}
 .oyun-satir small{color:#888;display:block;margin-top:4px;font-size:12px}
 
-/* Etiketler */
 .fiyat-etiket{background:#8b5cf6;color:#fff;font-weight:bold;padding:4px 8px;border-radius:4px;font-size:12px;margin-left:10px}
 .ucretsiz-etiket{background:#28a745;color:#fff;font-weight:bold;padding:4px 8px;border-radius:4px;font-size:12px;margin-left:10px}
 
-/* Bildirim */
 #bildirim{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:#28a745;color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;font-size:14px;box-shadow:0 4px 15px rgba(0,0,0,0.4);opacity:0;transition:0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);z-index:999;pointer-events:none}
 #bildirim.aktif{transform:translateX(-50%) translateY(0);opacity:1}
 #bildirim.hata{background:#dc3545}
@@ -73,7 +69,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
 </head>
 <body>
 
-<!-- Ana Menü -->
 <section id="ana" class="ekran aktif">
   <div class="ustcubuk">
     <div class="sol">
@@ -85,24 +80,32 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
     </div>
     <div class="sag-ust">
         <div class="cuzdan">💰 <span id="cuzdanBakiye">0</span> Gobox</div>
-        <button class="odul-btn" id="odulBtn" onclick="gunlukOdulAl()">🎁 Günlük Ödül</button>
+        <button class="odul-btn" id="odulBtn" onclick="window.gunlukOdulAl()">🎁 Günlük Ödül</button>
     </div>
   </div>
   <div class="govde">
     <div class="baslik">robloxgo Oyunları</div>
     <div class="izgara">
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game1">
+      <div class="kart" onclick="window.oyunAc('https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game1')">
         <div class="resim r1"></div>
         <div class="bilgi-kutu"><div><div class="ad">Oyun 1</div><div class="not">Zombi dalgası</div></div></div>
       </div>
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game2">
+      <div class="kart" onclick="window.oyunAc('https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game2')">
         <div class="resim r2"></div>
         <div class="bilgi-kutu"><div><div class="ad">Oyun 2</div><div class="not">RP - şehir hayatı</div></div></div>
       </div>
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3"><div class="resim r3"></div><div class="bilgi-kutu"><div><div class="ad">Oyun 3</div><div class="not">PvP takım savaşı</div></div></div></div>
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game4"><div class="resim r5"></div><div class="bilgi-kutu"><div><div class="ad">Oyun 4</div><div class="not">Korku</div></div></div></div>
-      
-      <div class="kart" data-url="https://raw.githubusercontent.com/scpyedektr/robloxgo/main/studio"><div class="resim r4"></div><div class="bilgi-kutu"><div><div class="ad">Web Studio</div><div class="not">Kodla oyun yap</div></div></div></div>
+      <div class="kart" onclick="window.oyunAc('https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game3')">
+        <div class="resim r3"></div>
+        <div class="bilgi-kutu"><div><div class="ad">Oyun 3</div><div class="not">PvP takım savaşı</div></div></div>
+      </div>
+      <div class="kart" onclick="window.oyunAc('https://raw.githubusercontent.com/scpyedektr/robloxgo/main/game4')">
+        <div class="resim r5"></div>
+        <div class="bilgi-kutu"><div><div class="ad">Oyun 4</div><div class="not">Korku</div></div></div>
+      </div>
+      <div class="kart" onclick="window.oyunAc('https://raw.githubusercontent.com/scpyedektr/robloxgo/main/studio')">
+        <div class="resim r4"></div>
+        <div class="bilgi-kutu"><div><div class="ad">Web Studio</div><div class="not">Kodla oyun yap</div></div></div>
+      </div>
       
       <div class="kart" onclick="window.sunuculariAc()" style="background:#1a1a2e;">
         <div class="resim" style="background:linear-gradient(135deg,#2b2b40,#111);display:flex;align-items:center;justify-content:center;">
@@ -114,7 +117,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#16161a;color:#fff;f
   </div>
 </section>
 
-<!-- Sunucular Ekranı -->
 <section id="sunucular" class="ekran">
   <div class="ustcubuk">
     <div class="sol">
@@ -167,9 +169,13 @@ let kullaniciSatinAlinanlar = [];
 
 function $(id) { return document.getElementById(id); }
 const ekranlar = { ana: $("ana"), sunucular: $("sunucular"), yukleniyor: $("yukleniyor"), oyun: $("oyun") };
-window.ekran = function(ad) { for (const k in ekranlar) ekranlar[k].classList.toggle("aktif", k === ad); };
 
-// --- KULLANICI BAKİYESİ VE GÜNLÜK ÖDÜL ---
+// EKRAN GEÇİŞİNİ GLOBAL YAPTIK
+window.ekran = function(ad) { 
+    for (const k in ekranlar) ekranlar[k].classList.toggle("aktif", k === ad); 
+};
+
+// GİRİŞ DURUMU VE BAKİYE
 onAuthStateChanged(auth, async (user) => {
     if (user) {
         kullaniciUid = user.uid;
@@ -182,7 +188,6 @@ onAuthStateChanged(auth, async (user) => {
             kullaniciSatinAlinanlar = data.satinAlinanlar || [];
             $("cuzdanBakiye").innerText = kullaniciGobox;
 
-            // Günlük Ödül Kontrolü
             const sonGunluk = data.sonGunluk ? data.sonGunluk.toDate() : null;
             const simdi = new Date();
             
@@ -197,6 +202,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 });
 
+// GÜNLÜK ÖDÜL GLOBAL YAPILDI
 window.gunlukOdulAl = async () => {
     if (!kullaniciUid) return;
     try {
@@ -215,7 +221,7 @@ window.gunlukOdulAl = async () => {
     }
 };
 
-// --- SUNUCULAR LİSTESİ VE SATIN ALMA ---
+// SUNUCULARI AÇ GLOBAL YAPILDI
 window.sunuculariAc = async function() {
     window.ekran("sunucular");
     const listeDiv = $("oyunListe");
@@ -234,7 +240,6 @@ window.sunuculariAc = async function() {
             let fiyatHTML = '<span class="ucretsiz-etiket">Ücretsiz</span>';
             let oyunFiyat = 0;
 
-            // Eğer oyunun bir Gobox ID'si varsa, fiyatını çekelim
             if (oyun.goboxId) {
                 const gameDoc = await getDoc(doc(db, "creator_games", oyun.goboxId));
                 if (gameDoc.exists()) {
@@ -243,7 +248,6 @@ window.sunuculariAc = async function() {
                 }
             }
 
-            // Oyuncu daha önce almış mı?
             const sahipMi = kullaniciSatinAlinanlar.includes(document.id);
             const butonYazi = sahipMi ? "Oyna" : (oyunFiyat > 0 ? "Satın Al" : "Oyna");
 
@@ -265,12 +269,10 @@ window.sunuculariAc = async function() {
 };
 
 window.oyunuBaslat = async function(docId, fiyat) {
-    // Zaten satın alınmışsa direkt başlat
     if (kullaniciSatinAlinanlar.includes(docId) || fiyat === 0) {
-        return oyunuYukle(docId);
+        return window.oyunuYukle(docId);
     }
 
-    // Satın alma işlemi
     if (kullaniciGobox < fiyat) {
         return gosterBildirim("Yetersiz Gobox bakiyesi!", true);
     }
@@ -287,13 +289,12 @@ window.oyunuBaslat = async function(docId, fiyat) {
         $("cuzdanBakiye").innerText = kullaniciGobox;
         
         gosterBildirim("Oyun başarıyla satın alındı!");
-        oyunuYukle(docId);
+        window.oyunuYukle(docId);
     } catch(e) {
         gosterBildirim("Satın alma başarısız!", true);
     }
 };
 
-// Oyunu IFrame içine yükle
 window.oyunuYukle = async function(docId) {
     window.ekran("yukleniyor");
     try {
@@ -327,13 +328,12 @@ window.oyunuYukle = async function(docId) {
     } catch(e) { window.ekran("ana"); }
 };
 
-// Orijinal Sabit Oyunlar İçin
-document.querySelectorAll(".kart[data-url]").forEach(k => {
-  k.addEventListener("click", async () => {
+// ORİJİNAL OYUNLARI AÇ GLOBAL YAPILDI
+window.oyunAc = async function(url) {
     window.ekran("yukleniyor");
     const bar = $("bar"); let p = 0; bar.style.width = "0%";
     const zamanlayici = setInterval(() => { p = Math.min(p + 6, 90); bar.style.width = p + "%"; }, 150);
-    const istek = fetch(k.dataset.url + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.text());
+    const istek = fetch(url + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.text());
     const sonuc = await Promise.allSettled([istek, new Promise(r => setTimeout(r, 1000))]);
     clearInterval(zamanlayici); bar.style.width = "100%";
 
@@ -342,12 +342,14 @@ document.querySelectorAll(".kart[data-url]").forEach(k => {
       $("cerceve").sandbox = "allow-scripts allow-forms allow-pointer-lock allow-popups allow-same-origin";
       $("cerceve").srcdoc = sonuc[0].value;
       window.ekran("oyun");
-    } else { window.ekran("ana"); alert("Oyun yüklenemedi."); }
-  });
-});
+    } else { 
+        window.ekran("ana"); 
+        alert("Oyun yüklenemedi."); 
+    }
+};
 
 let bildirimTimer;
-function gosterBildirim(mesaj, hata = false) {
+window.gosterBildirim = function(mesaj, hata = false) {
     const b = document.getElementById("bildirim");
     b.innerText = mesaj; b.className = "aktif" + (hata ? " hata" : "");
     clearTimeout(bildirimTimer); bildirimTimer = setTimeout(() => b.className = "", 3000);
