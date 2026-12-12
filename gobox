@@ -1,1 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>robloxgo.gobox.creator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0b0b12;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;flex-direction:column}
+.ust{width:100%;background:#15151c;padding:15px 30px;position:fixed;top:0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
+.logo{font-weight:900;font-size:20px}.logo span{color:#e2231a}
+.kutu{background:#1a1a21;padding:30px;border-radius:12px;width:90%;max-width:500px;border:1px solid #333;margin-top:60px}
+h2{margin-bottom:20px;color:#4ade80;text-align:center}
+input, textarea, button{width:100%;padding:12px;margin-bottom:15px;border-radius:6px;outline:none;font-size:14px}
+input, textarea{background:#0e0e12;border:1px solid #333;color:#fff}
+button{background:#28a745;color:#fff;border:none;font-weight:bold;cursor:pointer}
+button:hover{background:#218838}
+.sil-btn{background:#dc3545;padding:6px 10px;width:auto;margin:0}
+.oyun-item{background:#0e0e12;padding:15px;border-radius:6px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;border:1px solid #222}
+.sifre-kutu{display:none}
+.aktif{display:block}
+</style>
+</head>
+<body>
 
+<div class="ust">
+    <div class="logo">robloxgo<span>.</span>gobox.creator</div>
+    <button id="cikisBtn" style="width:auto;padding:8px 15px;background:#333" onclick="cikisYap()">Çıkış</button>
+</div>
+
+<!-- Giriş Ekranı -->
+<div class="kutu" id="girisKutusu">
+    <h2>Creator Girişi</h2>
+    <input type="text" id="gAd" placeholder="Kullanıcı Adı">
+    <input type="password" id="gSifre" placeholder="Şifre">
+    <button onclick="girisYap()">Giriş Yap</button>
+</div>
+
+<!-- Sözleşme Ekranı -->
+<div class="kutu sifre-kutu" id="sozlesmeKutusu">
+    <h2>Geliştirici Sözleşmesi</h2>
+    <p style="font-size:13px;color:#888;margin-bottom:15px;line-height:1.5">robloxgo.gobox.creator sistemine hoş geldiniz. Burada oluşturduğunuz oyunlar için %5 platform komisyonu kesilecektir. Kurallara uymayan, zararlı içerik barındıran oyunların ID'si sistem tarafından silinir. Onaylıyor musunuz?</p>
+    <button onclick="sozlesmeOnayla()">Okudum, Kabul Ediyorum</button>
+</div>
+
+<!-- Panel Ekranı -->
+<div class="kutu sifre-kutu" id="panelKutusu">
+    <h2>Oyun Oluştur</h2>
+    <input type="text" id="oyunAdi" placeholder="Oyunun Adı">
+    <textarea id="oyunAciklama" placeholder="Oyunun Açıklaması" rows="3"></textarea>
+    <input type="number" id="oyunFiyat" placeholder="Gobox Fiyatı (Örn: 100)">
+    <button onclick="oyunOlustur()">Oluştur ve ID Al</button>
+    <hr style="border-color:#333;margin:20px 0">
+    <h2>Oyunların</h2>
+    <div id="oyunListesi"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = initializeApp({ apiKey: "AIzaSyAFZWYdn2e5kiW3GKMgxiLg3dLumEX18XU", authDomain: "robloxgo-e32ee.firebaseapp.com", projectId: "robloxgo-e32ee", storageBucket: "robloxgo-e32ee.firebasestorage.app", messagingSenderId: "253952550476", appId: "1:253952550476:web:e59168182e0a612a79b6e9" });
+const auth = getAuth(app); const db = getFirestore(app);
+
+let suankiKullanici = null;
+
+onAuthStateChanged(auth, user => {
+    if (user) {
+        suankiKullanici = user.email.replace("@robloxgo.app", "");
+        document.getElementById("girisKutusu").style.display = "none";
+        document.getElementById("cikisBtn").style.display = "block";
+        sozlesmeKontrol();
+    } else {
+        suankiKullanici = null;
+        document.getElementById("girisKutusu").style.display = "block";
+        document.getElementById("sozlesmeKutusu").style.display = "none";
+        document.getElementById("panelKutusu").style.display = "none";
+        document.getElementById("cikisBtn").style.display = "none";
+    }
+});
+
+function girisYap() {
+    const ad = document.getElementById("gAd").value.toLowerCase().trim();
+    const sifre = document.getElementById("gSifre").value;
+    signInWithEmailAndPassword(auth, ad + "@robloxgo.app", sifre).catch(() => alert("Hatalı giriş!"));
+}
+
+function sozlesmeKontrol() {
+    if(localStorage.getItem("gobox_sozlesme_" + suankiKullanici)) {
+        panelAc();
+    } else {
+        document.getElementById("sozlesmeKutusu").style.display = "block";
+    }
+}
+
+function sozlesmeOnayla() {
+    localStorage.setItem("gobox_sozlesme_" + suankiKullanici, "ok");
+    document.getElementById("sozlesmeKutusu").style.display = "none";
+    panelAc();
+}
+
+async function panelAc() {
+    document.getElementById("panelKutusu").style.display = "block";
+    oyunlariYukle();
+}
+
+async function oyunOlustur() {
+    const ad = document.getElementById("oyunAdi").value;
+    const aciklama = document.getElementById("oyunAciklama").value;
+    const fiyat = parseInt(document.getElementById("oyunFiyat").value);
+
+    if(!ad || !fiyat) return alert("Lütfen isim ve fiyat girin!");
+    
+    // %5 komisyon kesintisi
+    const kesinti = fiyat * 0.05;
+    const netFiyat = fiyat - kesinti;
+
+    try {
+        const docRef = await addDoc(collection(db, "creator_games"), {
+            sahip: suankiKullanici, ad: ad, aciklama: aciklama, fiyat: fiyat, netKazanc: netFiyat, tarih: new Date()
+        });
+        alert("Oyun oluşturuldu! ID: " + docRef.id + "\nBu ID'yi Studio'daki Gobox kutusuna girin.");
+        oyunlariYukle();
+    } catch(e) { alert("Hata: " + e.message); }
+}
+
+async function oyunlariYukle() {
+    const liste = document.getElementById("oyunListesi");
+    liste.innerHTML = "Yükleniyor...";
+    const q = query(collection(db, "creator_games"), where("sahip", "==", suankiKullanici));
+    const snap = await getDocs(q);
+    liste.innerHTML = "";
+    snap.forEach(d => {
+        const o = d.data();
+        liste.innerHTML += `
+            <div class="oyun-item">
+                <div><b>${o.ad}</b><br><small style="color:#888">ID: ${d.id} | Fiyat: ${o.fiyat} Gobox</small></div>
+                <button class="sil-btn" onclick="oyunSil('${d.id}')">Sil</button>
+            </div>
+        `;
+    });
+}
+
+async function oyunSil(id) {
+    if(!confirm("Bu oyunu silerseniz ID geçersiz olur ve oyun ücretsiz (Free) olur. Onaylıyor musunuz?")) return;
+    await deleteDoc(doc(db, "creator_games", id));
+    oyunlariYukle();
+}
+
+window.girisYap = girisYap; window.sozlesmeOnayla = sozlesmeOnayla; window.oyunOlustur = oyunOlustur; window.oyunSil = oyunSil; window.cikisYap = () => signOut(auth);
+</script>
+</body>
+</html>
