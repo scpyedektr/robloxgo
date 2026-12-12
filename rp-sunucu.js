@@ -19,7 +19,7 @@ const BINA = {
   is:      { x: 1500, y: 1500, w: 200, h: 140, ad: "İş Merkezi" },
   kiyafet: { x: 500,  y: 1000, w: 180, h: 140, ad: "Kıyafetçi" },
   suc:     { x: 500,  y: 1500, w: 180, h: 140, ad: "Sokak" },
-  parkur:  { x: 2100, y: 900,  w: 140, h: 120, ad: "Parkur" }
+  parkur:  { x: 2100, y: 600,  w: 140, h: 120, ad: "Parkur" }
 };
 const HAPIS_NOKTA = { x: 1100, y: 1080 };
 const CIKIS_NOKTA = { x: 1100, y: 1220 };
@@ -32,7 +32,7 @@ const PARKUR_ODUL = 5000;
 const PARKUR_SURE_MS = 60000;
 const PARKUR_HEDEF_SAYISI = 6;
 const PARKUR_YARICAP = 34;
-const PARKUR_ALAN = { x: 2000, y: 700, w: 500, h: 400 };
+const PARKUR_ALAN = { x: 1950, y: 800, w: 450, h: 350 };
 
 const odalar = new Map();
 let sayac = 1;
@@ -183,7 +183,7 @@ function parkurBaslat(oda, p) {
     baslangic: Date.now()
   };
   p.x = PARKUR.x + PARKUR.w / 2;
-  p.y = PARKUR.y + PARKUR.h + 40;
+  p.y = PARKUR.y + PARKUR.h + 30;
   bildir(p, "Parkur başladı! " + PARKUR_HEDEF_SAYISI + " hedefe ulaş, +$" + PARKUR_ODUL);
 }
 
@@ -266,13 +266,14 @@ function etkilesim(oda, p, tur, id) {
 
   if (tur === "bina") {
     const b = BINA[id];
-    if (!b || kutuMesafe(p, b) > 60) return;
-    const simdi = Date.now();
-
+    if (!b) return;
     if (id === "parkur") {
+      if (kutuMesafe(p, b) > 80) return;
       parkurBaslat(oda, p);
       return;
     }
+    if (kutuMesafe(p, b) > 60) return;
+    const simdi = Date.now();
 
     if (id === "karakol") {
       p.rol = p.rol === "polis" ? "vatandas" : "polis";
