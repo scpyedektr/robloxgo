@@ -268,7 +268,7 @@ function etkilesim(oda, p, tur, id) {
     const b = BINA[id];
     if (!b) return;
     if (id === "parkur") {
-      if (kutuMesafe(p, b) > 80) return;
+      if (kutuMesafe(p, b) > 150) return;
       parkurBaslat(oda, p);
       return;
     }
