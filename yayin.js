@@ -1,7 +1,4 @@
-// robloxgo - iki oyun sunucusunu ve tünellerini otomatik çalıştırır, adresleri GitHub'a yazar
-// Zombi oyunu: server.js (port 8080) -> adres.txt
-// RP oyunu:   rp-sunucu.js (port 8081) -> adres-rp.txt
-// Korku:      horror-sunucu.js (port 8083) -> adres-horror.txt
+// robloxgo - sunucuları ve tünelleri otomatik çalıştırır, adresleri GitHub'a yazar
 // Tüm olaylar yayin-log.txt dosyasına yazılır.
 const { spawn, execSync } = require("child_process");
 const fs = require("fs");
@@ -14,7 +11,9 @@ const OYUNLAR = [
   { etiket: "zombi", dosya: "server.js", port: 8080, adres: "adres.txt" },
   { etiket: "rp", dosya: "rp-sunucu.js", port: 8081, adres: "adres-rp.txt" },
   { etiket: "pvp", dosya: "pvp-sunucu.js", port: 8082, adres: "adres-pvp.txt" },
-  { etiket: "korku", dosya: "horror-sunucu.js", port: 8083, adres: "adres-horror.txt" }
+  { etiket: "korku", dosya: "horror-sunucu.js", port: 8083, adres: "adres-horror.txt" },
+  { etiket: "hesap", dosya: "hesap-sunucu.js", port: 8084, adres: "adres-hesap.txt" },
+  { etiket: "arkadaşlar", dosya: "friends-sunucu.js", port: 8085, adres: "adres-friends.txt" }
 ];
 
 function log(...args) {
@@ -80,6 +79,7 @@ function sunucuBaslat(oyun) {
 }
 
 function tunelBaslat(oyun) {
+  // Cloudflare'in 429 hatasına takılmamak için tünelleri sırayla açıyoruz
   const t = spawn("cloudflared", ["tunnel", "--url", "http://localhost:" + oyun.port], {
     cwd: DIR,
     stdio: ["ignore", "pipe", "pipe"]
@@ -102,19 +102,29 @@ function tunelBaslat(oyun) {
   t.on("error", e => log("[" + oyun.etiket + "] cloudflared başlatılamadı:", e.message));
   t.on("exit", code => {
     log("[" + oyun.etiket + "] tünel kapandı (kod " + code + "), 5 sn sonra yeniden açılıyor.");
-    setTimeout(() => tunelBaslat(oyun), 5000);
+    
+    // 429 hatası (Rate Limit) yediğimizde hemen tekrar denemek yerine 3 dakika bekliyoruz
+    const beklemeSuresi = 180000; // 3 dakika
+    setTimeout(() => tunelBaslat(oyun), beklemeSuresi);
   });
 }
 
-// Adres dosyaları yoksa oluştur (ilk GitHub gönderimi için)
+// Adres dosyaları yoksa oluştur
 for (const o of OYUNLAR) {
   const yol = path.join(DIR, o.adres);
   if (!fs.existsSync(yol)) fs.writeFileSync(yol, "");
 }
 
 log("=== robloxgo yayın programı başlıyor ===");
+
+// Sunucuları başlat
 for (const oyun of OYUNLAR) {
   sunucuBaslat(oyun);
-  setTimeout(() => tunelBaslat(oyun), 1500);
 }
+
+// Tünelleri aralarında 5'er saniye bırakarak sırayla başlat (Cloudflare'i boğmamak için)
+OYUNLAR.forEach((oyun, index) => {
+  setTimeout(() => tunelBaslat(oyun), 2000 + (index * 5000)); 
+});
+
 setInterval(githubaYaz, 60000);
