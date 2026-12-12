@@ -496,7 +496,7 @@ function yakinHesapla() {
   }
 
   for (const [k, b] of Object.entries(BINA)) {
-    const menzil = k === "parkur" ? 80 : 60;
+    const menzil = k === "parkur" ? 150 : 60;
     if (kutuMesafe(me.x, me.y, b) < menzil) {
       if (k === "parkur") {
         if (me.parkur) yakin = { tur: null, yazi: "Parkurda: " + me.parkur.index + "/" + me.parkur.toplam };
@@ -876,14 +876,21 @@ function oyuncuListesi() {
 window.addEventListener("keydown", e => {
   if (document.activeElement === mesajKutusu) return;
   if ($("panel").classList.contains("aktif")) return;
+  
   if (e.key === "Enter" && screens.oyun.classList.contains("aktif")) {
     e.preventDefault();
     mesajKutusu.focus();
     return;
   }
+  
   const k = e.key.toLowerCase();
   keys[k] = true;
-  if (k === "e") etkilesimEt();
+  
+  if (k === "e") {
+    e.preventDefault();
+    etkilesimEt();
+  }
+  
   if (k === "c") panelAc();
   if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) e.preventDefault();
 });
@@ -905,7 +912,10 @@ joyEl.addEventListener("pointerdown", e => { joy.on = true; joyEl.setPointerCapt
 joyEl.addEventListener("pointermove", e => { if (joy.on) joyHareket(e); });
 joyEl.addEventListener("pointerup", joyBitir);
 joyEl.addEventListener("pointercancel", joyBitir);
-$("e-btn").addEventListener("pointerdown", e => { e.preventDefault(); etkilesimEt(); });
+
+// Mobil E butonu dokunma algılaması düzeltildi
+$("e-btn").addEventListener("touchstart", e => { e.preventDefault(); etkilesimEt(); });
+$("e-btn").addEventListener("mousedown", e => { e.preventDefault(); etkilesimEt(); });
 
 // ---------- Sohbet ----------
 mesajKutusu.addEventListener("keydown", e => {
