@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>robloxgo Studio - Pro</title>
+<!-- CodeMirror (Kod Editörü) -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
@@ -115,8 +116,7 @@ iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
             <span>Canlı Önizleme</span>
             <span style="color:#4ade80;">● Hazır</span>
         </div>
-        <!-- 'allow-modals' eklendi, böylece iframe içinde alert/prompt çalışabilir -->
-        <iframe id="onizlemeFrame" sandbox="allow-scripts allow-forms allow-pointer-lock allow-modals"></iframe>
+        <iframe id="onizlemeFrame" sandbox="allow-scripts allow-forms allow-pointer-lock allow-modals allow-popups"></iframe>
     </div>
 </div>
 
@@ -244,8 +244,14 @@ window.goboxKaydet = () => {
 };
 
 window.goboxCreatorGit = () => {
-    // Ana menüye mesaj atarak yeni sekmede açmasını sağlıyoruz (Sandbox engelini aşmak için)
-    parent.postMessage({ type: "dis-link", url: "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/gobox" }, "*");
+    // Sandbox engelini aşmak için görünmez bir link oluşturup tıklıyoruz
+    const link = document.createElement("a");
+    link.href = "https://raw.githubusercontent.com/scpyedektr/robloxgo/main/gobox";
+    link.target = "_blank";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    document.getElementById("goboxModal").classList.remove("aktif");
 };
 
 // --- SİSTEM TARAYICI ---
